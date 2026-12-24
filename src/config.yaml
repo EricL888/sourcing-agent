@@ -11,7 +11,7 @@ metadata:
   title:
     default: DHD Sourcing | China Sourcing Agent
     template: '%s — DHD Sourcing'
-  description: 'China sourcing agent based in Qingdao. Supplier sourcing, private label customization, AQL 2.5 quality inspection, warehousing and global shipping.'
+  description: 'China sourcing agent for Yiwu, Guangzhou and Shenzhen suppliers. Factory sourcing, private label customization, AQL 2.5 quality inspection, warehousing and global shipping.'
   robots:
     index: true
     follow: true

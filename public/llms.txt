@@ -1,10 +1,11 @@
 # DHD Sourcing
 
-> Qingdao-based China sourcing agent helping global e-commerce sellers, wholesalers, and brands find verified Chinese factories, manage private label customization, run AQL 2.5 quality inspection, consolidate cargo, and ship worldwide.
+> China sourcing agent (headquartered in Qingdao) helping global e-commerce sellers, wholesalers, and brands find verified factories in Yiwu, Guangzhou, Shenzhen and other industrial clusters, manage private label customization, run AQL 2.5 quality inspection, consolidate cargo, and ship worldwide.
 
 ## Key Information
 - Website: https://dhd-mfg.com
-- Location: Qingdao, Shandong, China
+- Headquarters: Qingdao, Shandong, China
+- Sourcing regions: Yiwu, Guangzhou, Shenzhen, Foshan, Ningbo, Shandong
 - Email: eric@dhd-mfg.com
 - WhatsApp: +86 171 5607 6767
 - Pricing Plans:

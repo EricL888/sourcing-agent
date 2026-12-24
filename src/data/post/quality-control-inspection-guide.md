@@ -33,4 +33,4 @@ Consider upgrading to piece-by-piece inspection when:
 2. A first-time factory showed minor defects in pre-production samples.
 3. Strict marketplace rules (like Amazon FBA) make even small defect rates costly.
 
-Want our Qingdao inspection team to check an upcoming order? [Contact us today](/contact).
+Want our inspection team to check an upcoming order? [Contact us today](/contact).

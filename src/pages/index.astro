@@ -32,7 +32,7 @@ const orgSchema = {
   url: SITE?.site,
   logo: new URL('/logo.png', SITE?.site).toString(),
   description:
-    'Qingdao-based China sourcing agent providing supplier verification, 1688 purchasing, private label customization, AQL 2.5 quality inspection, warehousing, Amazon FBA prep, and global shipping.',
+    'China sourcing agent sourcing from Yiwu, Guangzhou, Shenzhen and other industrial clusters, providing supplier verification, 1688 purchasing, private label customization, AQL 2.5 quality inspection, warehousing, Amazon FBA prep, and global shipping.',
   foundingDate: '2021',
   email: 'eric@dhd-mfg.com',
   telephone: '+86-171-5607-6767',
@@ -58,9 +58,9 @@ const orgSchema = {
   <StructuredData slot="head" schema={[websiteSchema, orgSchema]} />
 
   <Hero
-    tagline="Qingdao-Based China Sourcing Agent"
+    tagline="Yiwu · Guangzhou · Shenzhen Sourcing"
     title="China Sourcing Made Easier and Safer"
-    subtitle={`${BRAND} helps you find verified factories, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
+    subtitle={`${BRAND} helps you find verified factories in Yiwu, Guangzhou, Shenzhen and beyond, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
     actions={[
       {
         variant: 'primary',
@@ -84,7 +84,7 @@ const orgSchema = {
 
   <SocialProof
     items={[
-      { value: 'Since 2021', label: 'Qingdao, China', icon: 'tabler:building' },
+      { value: 'Since 2021', label: 'China Sourcing', icon: 'tabler:building' },
       { value: '20+', label: 'Full-Time Specialists', icon: 'tabler:users' },
       { value: '$0 Fee', label: 'Pro Plan Sourcing', icon: 'tabler:star' },
       { value: 'AQL 2.5', label: 'Standard Inspection', icon: 'tabler:shield-check' },
@@ -158,6 +158,47 @@ const orgSchema = {
         description: 'New product development, factory audits, tooling supervision, and scheduled lead-time control.',
         icon: 'tabler:building',
         href: getPermalink('/services/product-development'),
+      },
+    ]}
+  />
+
+  <Features2
+    id="clusters"
+    tagline="Industrial Clusters"
+    title="Source from Yiwu, Guangzhou and China's Leading Export Hubs"
+    subtitle="Each region has its own strengths. We match your product to the cluster where suitable suppliers are concentrated."
+    columns={3}
+    items={[
+      {
+        title: 'Yiwu: Small Commodities',
+        description:
+          'Gifts, toys, accessories, stationery and household goods, with many mixed-SKU wholesale suppliers.',
+        icon: 'tabler:building-store',
+      },
+      {
+        title: 'Guangzhou: Fashion & Beauty',
+        description: 'Apparel, bags, leather goods and cosmetics. Home of the Canton Fair.',
+        icon: 'tabler:tie',
+      },
+      {
+        title: 'Shenzhen: Electronics',
+        description: 'Consumer electronics, phone accessories and smart devices, with a deep component supply chain.',
+        icon: 'tabler:sparkles',
+      },
+      {
+        title: 'Foshan: Home & Building',
+        description: 'Furniture, ceramics, bathroom fixtures and building materials.',
+        icon: 'tabler:home-star',
+      },
+      {
+        title: 'Ningbo: Appliances & Daily Goods',
+        description: 'Small home appliances, stationery and plastic products, close to a major export port.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Shandong: Industrial & Textiles',
+        description: 'Hardware, tools, rubber products and textiles, served by the port of Qingdao.',
+        icon: 'tabler:building-factory',
       },
     ]}
   />
@@ -286,7 +327,7 @@ const orgSchema = {
     id="team"
     isReversed
     tagline="Meet Your Team in China"
-    title="Dedicated Specialists on the Ground in Qingdao"
+    title="Dedicated Sourcing Specialists in China"
     items={[
       {
         title: '1-on-1 Sourcing Specialist',
@@ -298,8 +339,7 @@ const orgSchema = {
       },
       {
         title: 'Nationwide Factory Network',
-        description:
-          'Based in Qingdao with supplier access across Yiwu, Shenzhen, Guangzhou, Ningbo, and Shandong hubs.',
+        description: 'Supplier access across Yiwu, Guangzhou, Shenzhen, Ningbo, Foshan, and Shandong.',
       },
     ]}
     image={{
@@ -429,7 +469,7 @@ const orgSchema = {
   <CallToAction
     layout="banner"
     title="Ready to Import from China?"
-    subtitle="Get factory-direct quotes, local quality inspection, and reliable shipping from our Qingdao team."
+    subtitle="Get factory-direct quotes, local quality inspection, and reliable shipping from our China sourcing team."
     actions={[
       { variant: 'primary', text: 'Get a Free Quote', href: '#inquiry' },
       { text: 'Compare Pricing Plans', href: getPermalink('/pricing') },

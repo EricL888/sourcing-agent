@@ -30,4 +30,4 @@ Never approve mass production from photos alone. Order samples from 2–3 shortl
 
 Schedule an **AQL 2.5 pre-shipment inspection** (or 1-by-1 check for strict SKUs) once 100% of goods are produced and at least 80% packed. Catching defects in China is fast and inexpensive; discovering them after customs clearance is not.
 
-Need help managing suppliers or consolidating shipments in Qingdao? [Request a free quote](/contact).
+Need help managing suppliers or consolidating shipments in China? [Request a free quote](/contact).
