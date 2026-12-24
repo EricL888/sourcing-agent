@@ -3,16 +3,74 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 24, 2026
+_Last updated_: June 1, 2023
 
-DHD Sourcing ("we", "our", or "us") collects the details you submit through our inquiry form (name, email, phone/WhatsApp, country, service interest, and message) solely to respond to your inquiry and provide sourcing, inspection, and logistics services.
+DHD Sourcing ("we", "our", or "us") is committed to protecting the privacy and commercial confidentiality of visitors, clients, and business partners who access our website or use our China sourcing, quality control, warehousing, and logistics services.
 
-## How Your Information Is Processed
+This Privacy Policy explains how we collect, use, store, and protect your information.
 
-- **Form Processing**: Our website contact forms are processed via Web3Forms to deliver your inquiry securely to our team.
-- **No Data Selling**: We never sell, rent, or trade your personal or product sourcing information with third parties.
-- **Confidentiality**: Product designs, target prices, and supplier inquiries are kept strictly confidential.
+## 1. Information We Collect
 
-## Your Rights & Contact
+When you interact with our website or engage our services, we may collect:
 
-To access, update, or request deletion of your data, please email **eric@dhd-mfg.com**.
+- **Contact & Business Information**: Your name, company name, business email address, phone or WhatsApp number, and destination country or region.
+- **Sourcing & Order Details**: Product links, images, technical drawings, specifications, target quantities, customization requirements, shipping addresses, and supplier information you voluntarily submit.
+- **Technical & Usage Information**: Standard, non-personally-identifying technical data such as browser type, device type, referring pages, and approximate region, used solely to maintain website performance and security.
+
+## 2. How We Use Your Information
+
+We use the information we collect only for legitimate business purposes, including to:
+
+- Review sourcing requests and prepare product, customization, and freight quotations;
+- Communicate with you regarding inquiries, samples, production progress, inspections, and shipments;
+- Coordinate with manufacturers, inspection personnel, warehouses, and international logistics providers to fulfill your orders;
+- Maintain accounting, billing, and trade compliance records;
+- Improve our website usability, security, and customer service quality.
+
+## 3. Confidentiality & Product Protection
+
+We understand that product concepts, target pricing, packaging artwork, and supplier contacts are commercially sensitive. We treat all sourcing briefs and project files as confidential business information and share them strictly on a need-to-know basis with vetted partners required to evaluate quotes or execute your orders. Non-disclosure agreements (NDA / NNN) are available upon request before sharing proprietary designs.
+
+## 4. Information Sharing & Service Providers
+
+We **do not** sell, rent, or trade your personal or business information to third parties for marketing purposes. We may share necessary information only with:
+
+- **Operational & Communications Providers**: Trusted third-party providers that support website hosting, secure inquiry delivery, email correspondence, and file storage under confidentiality obligations;
+- **Supply Chain Partners**: Factories, packaging printers, freight forwarders, and customs brokers strictly as required to quote, manufacture, inspect, or deliver your goods;
+- **Legal & Regulatory Authorities**: Where required to comply with applicable laws, customs regulations, or valid legal processes.
+
+## 5. Data Security & Retention
+
+We apply reasonable administrative and technical safeguards to protect submitted information against unauthorized access, alteration, or disclosure. We retain inquiry and transaction records only for as long as necessary to provide our services, resolve potential disputes, and satisfy applicable tax, accounting, or customs record-keeping requirements.
+
+## 6. International Transfers
+
+Because DHD Sourcing operates from Qingdao, China and serves international buyers worldwide, your information may be transferred to and processed in China or other jurisdictions where our logistics and service partners operate. By submitting an inquiry or placing an order, you acknowledge this cross-border processing for the purpose of delivering requested services.
+
+## 7. Your Rights & Choices
+
+Depending on your jurisdiction, you may request to:
+
+- Access the personal information we hold about you;
+- Correct inaccurate or outdated contact details;
+- Request deletion of your inquiry data, subject to legal or order-record retention requirements;
+- Opt out of non-essential follow-up emails at any time.
+
+To exercise any of these rights, please contact us using the details below.
+
+## 8. Third-Party Links & Business Use
+
+Our website may link to external resources or platforms (such as messaging services or industry references) whose privacy practices are governed by their own policies. Our website and services are intended for business users aged 18 and older; we do not knowingly collect information from minors.
+
+## 9. Changes to This Policy
+
+We may revise this Privacy Policy from time to time to reflect operational or regulatory updates. Any changes will be posted on this page with an updated revision date.
+
+## 10. Contact Us
+
+If you have any questions about this Privacy Policy or how your data is handled, please contact:
+
+- **Company**: DHD Sourcing
+- **Location**: Qingdao, Shandong, China
+- **Email**: [eric@dhd-mfg.com](mailto:eric@dhd-mfg.com)
+- **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767)
