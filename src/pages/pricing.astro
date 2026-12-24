@@ -1,23 +1,141 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Services & Pricing',
+  description:
+    'Transparent China sourcing pricing: Pro Plan ($0 service fee) when we source your supplier, or Basic Plan (5%, min. $100) for managing your existing supplier.',
+};
 ---
-<Layout metadata={{ title: 'Services & Pricing' }}>
-  <Hero title="Services & Pricing" subtitle="Two simple plans, depending on who supplies your goods." actions={[{ variant: 'primary', text: 'Get a free quote', href: '/contact' }]} />
-  <Features columns={2} items={[
-    { title: 'Pro Plan: $0 service fee', description: 'We find the supplier. Costs are included in the unit price. AQL 2.5 inspection, replacement or compensation for quality issues, 2 months free warehousing.', icon: 'tabler:star' },
-    { title: 'Basic Plan: 5% (min. $100)', description: 'You use your own supplier. Order follow-up, AQL 2.5 inspection, 1 month free warehousing. Quality losses are borne by you or your supplier.', icon: 'tabler:users' },
-  ]} />
-  <Features title="Our services" columns={2} items={[
-    { title: 'Sourcing & Purchasing', description: 'Supplier search, samples, production follow-up and shipping.', icon: 'tabler:search' },
-    { title: 'Dropshipping', description: 'We store, pack and ship orders to your customers.', icon: 'tabler:truck' },
-    { title: 'Photos & Designs', description: 'Product photos from $3 each, plus packaging and logo design.', icon: 'tabler:camera' },
-    { title: 'Extra Service', description: 'Factory audits, 1-by-1 inspection and warehousing.', icon: 'tabler:plus' },
-  ]} />
-  <FAQs title="FAQ" items={[
-    { title: 'Is there a fee for low-value orders?', description: 'Each product should average at least $500. Otherwise a $25 handling fee applies to each product below that.' },
-    { title: 'Is 100% inspection included?', description: 'AQL 2.5 is free. Higher ratios or 1-by-1 inspection are quoted separately.' },
-  ]} />
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Pricing' }]} />
+
+  <HeroText
+    tagline="Transparent Pricing"
+    title="Simple Plans for Every Stage of Importing"
+    subtitle="Pay $0 service fee when we source your supplier, or a flat 5% commission when you already have your own factory."
+    callToAction={{ text: 'Get a Free Quote', href: getPermalink('/contact') }}
+    callToAction2={{ text: 'Payment Methods', href: getPermalink('/payment') }}
+  />
+
+  <Pricing
+    currency=""
+    prices={[
+      {
+        title: 'Pro Plan',
+        subtitle: 'We find and manage the right factory for you',
+        price: '$0',
+        period: 'service fee',
+        note: 'Our margin is included transparently in the unit price',
+        hasRibbon: true,
+        ribbonTitle: 'Popular',
+        highlight: true,
+        items: [
+          { description: 'Supplier sourcing & price negotiation' },
+          { description: 'Sample consolidation & quality check' },
+          { description: 'Free AQL 2.5 pre-shipment inspection' },
+          { description: 'Replacement or compensation for quality issues' },
+          { description: '2 months free warehousing in China' },
+        ],
+        callToAction: { text: 'Start with Pro Plan', href: getPermalink('/contact') },
+      },
+      {
+        title: 'Basic Plan',
+        subtitle: 'You already have your own Chinese supplier',
+        price: '5%',
+        period: 'min. $100 / order',
+        note: 'Ideal for order follow-up, QC & consolidation',
+        items: [
+          { description: 'Use your own existing Chinese factory' },
+          { description: 'Production schedule follow-up' },
+          { description: 'Free AQL 2.5 pre-shipment inspection' },
+          { description: 'Quality losses borne by you or your supplier' },
+          { description: '1 month free warehousing in China' },
+        ],
+        callToAction: { text: 'Start with Basic Plan', href: getPermalink('/contact') },
+      },
+    ]}
+  />
+
+  <Comparison
+    title="Detailed Plan Comparison"
+    firstColumnLabel="Feature"
+    columns={[
+      { title: 'Pro Plan', subtitle: '$0 Service Fee', highlight: true },
+      { title: 'Basic Plan', subtitle: '5% (min. $100)' },
+    ]}
+    rows={[
+      { label: 'Supplier Search & Verification', values: [true, 'Client provides supplier'] },
+      { label: 'Order & Production Follow-Up', values: [true, true] },
+      { label: 'AQL 2.5 Pre-Shipment Inspection', values: ['Included (Free)', 'Included (Free)'] },
+      { label: '1-by-1 Full Inspection', values: ['Optional add-on', 'Optional add-on'] },
+      {
+        label: 'Defective Goods Compensation',
+        values: ['Covered (replace/refund)', 'Client / supplier responsibility'],
+      },
+      { label: 'Free Warehousing', values: ['2 months', '1 month'] },
+      { label: 'Multi-Factory Consolidation', values: [true, true] },
+    ]}
+  />
+
+  <Features2
+    title="Optional Value-Added Services"
+    columns={3}
+    items={[
+      {
+        title: 'Product Photography',
+        description: 'Starting from $3 per photo (white background or lifestyle shots) in our studio.',
+        icon: 'tabler:camera',
+        href: getPermalink('/services/photography-design'),
+      },
+      {
+        title: 'Factory Audits & 1-by-1 QC',
+        description: 'On-site factory verification or 100% unit inspection quoted transparently per SKU.',
+        icon: 'tabler:shield-check',
+        href: getPermalink('/services/quality-control'),
+      },
+      {
+        title: 'Custom Packaging & FBA Prep',
+        description: 'Logo design, FNSKU labeling, kitting, and multi-vendor repackaging.',
+        icon: 'tabler:box',
+        href: getPermalink('/services/amazon-fba'),
+      },
+    ]}
+  />
+
+  <FAQs
+    title="Pricing & Billing FAQ"
+    schema
+    items={[
+      {
+        title: 'Is there a fee for low-value orders?',
+        description:
+          'Each product SKU should average at least $500. Otherwise, a $25 handling fee applies per product below $500.',
+      },
+      {
+        title: 'Is 100% (1-by-1) inspection included for free?',
+        description:
+          'Standard AQL 2.5 sampling inspection is free on both plans. Higher inspection ratios or 1-by-1 full inspection are quoted separately based on order volume and complexity.',
+      },
+      {
+        title: 'Are there any hidden charges in the Pro Plan?',
+        description:
+          'No. You see the exact unit price, sample fee, and shipping cost upfront before placing any order.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Not sure which plan fits your order?"
+    actions={[{ variant: 'primary', text: 'Ask Our Team', href: getPermalink('/contact') }]}
+  />
 </Layout>

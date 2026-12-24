@@ -1,0 +1,55 @@
+---
+const KEY = 'YOUR_WEB3FORMS_KEY'; // 全站只需填这一处
+const {
+  title = 'Send us your sourcing request',
+  subject = 'New inquiry',
+  next = '/thank-you',
+  full = true,
+} = Astro.props;
+const field = 'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4';
+---
+
+<section id="inquiry" class="mx-auto max-w-xl px-4 py-16 scroll-mt-20">
+  <h2 class="mb-6 text-center text-3xl font-bold">{title}</h2>
+  <form data-lead data-next={next} action="https://api.web3forms.com/submit" method="POST" class="grid gap-4">
+    <input type="hidden" name="access_key" value={KEY} />
+    <input type="hidden" name="subject" value={subject} />
+    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" />
+    <input class={field} name="name" placeholder="Name" aria-label="Name" required />
+    <input class={field} name="email" type="email" placeholder="Email" aria-label="Email" required />
+    {
+      full && (
+        <>
+          <input class={field} name="phone" placeholder="Phone / WhatsApp" aria-label="Phone" />
+          <input class={field} name="country" placeholder="Country" aria-label="Country" />
+          <select class={field} name="stage" aria-label="Business stage">
+            <>
+              <option>Sourcing my first product</option>
+              <option>Expanding my product line</option>
+              <option>Improving my supply chain</option>
+            </>
+          </select>
+          <select class={field} name="plan" aria-label="Supplier">
+            <>
+              <option>Find new suppliers</option>
+              <option>Manage my suppliers</option>
+            </>
+          </select>
+          <textarea class={field} name="message" rows="5" placeholder="Details" aria-label="Details" required />
+        </>
+      )
+    }
+    <button class="btn-primary" type="submit">Submit</button>
+    <p data-error class="hidden text-center text-red-600">Sending failed. Please email eric@dhd-mfg.com.</p>
+  </form>
+</section>
+<script>
+  document.addEventListener('submit', async (e) => {
+    const f = e.target as HTMLFormElement;
+    if (!f.matches('form[data-lead]')) return;
+    e.preventDefault();
+    const res = await fetch(f.action, { method: 'POST', body: new FormData(f) }).catch(() => null);
+    if (res?.ok) location.href = f.dataset.next!;
+    else f.querySelector('[data-error]')!.classList.remove('hidden');
+  });
+</script>

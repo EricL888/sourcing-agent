@@ -1,0 +1,59 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Product Photography & Packaging Design',
+  description:
+    'Affordable studio product photography from $3 per photo, short product videos, and custom packaging & logo design directly in China.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Photography & Design' },
+    ]}
+  />
+
+  <HeroText
+    tagline="Creative Studio in China"
+    title="Product Photography, Video & Packaging Design"
+    subtitle="Get listing-ready visuals before your bulk cargo even leaves China—saving shipping costs and weeks of launch time."
+    callToAction={{ text: 'Request Media & Design', href: getPermalink('/contact') }}
+  />
+
+  <Features2
+    title="Visual & Design Services"
+    columns={3}
+    items={[
+      {
+        title: 'Product Photography (from $3/photo)',
+        description: 'Clean white-background e-commerce photos, detail close-ups, and lifestyle shots.',
+        icon: 'tabler:camera',
+      },
+      {
+        title: 'Product Videography',
+        description: 'Short product demo clips and unboxing videos tailored for Amazon, Shopify, and TikTok.',
+        icon: 'tabler:carousel-horizontal',
+      },
+      {
+        title: 'Logo & Packaging Design',
+        description: 'Print-ready box dielines, inserts, instruction manuals, and brand identity refreshes.',
+        icon: 'tabler:template',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Prepare your product launch visuals early"
+    actions={[{ variant: 'primary', text: 'Book Photography or Design', href: getPermalink('/contact') }]}
+  />
+</Layout>

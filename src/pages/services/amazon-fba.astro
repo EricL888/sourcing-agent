@@ -1,0 +1,65 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Amazon FBA Prep & Shipping Service',
+  description:
+    'Complete Amazon FBA prep in China: FNSKU labeling, bundling, polybag suffocation warnings, inspection, and DDP delivery to Amazon warehouses.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Amazon FBA Prep' },
+    ]}
+  />
+
+  <HeroText
+    tagline="For Amazon Sellers"
+    title="Amazon FBA Prep & China-to-FBA Shipping"
+    subtitle="Avoid costly third-party US/EU prep centers. Get your inventory inspected, labeled, bundled, and shipped straight to Amazon fulfillment centers from China."
+    callToAction={{ text: 'Get FBA Sourcing Quote', href: getPermalink('/contact') }}
+  />
+
+  <Features
+    title="Included FBA Prep Capabilities"
+    columns={2}
+    items={[
+      {
+        title: 'FNSKU & Carton Barcode Labeling',
+        description: 'Accurate SKU barcode printing and Amazon outer box label application before dispatch.',
+        icon: 'tabler:brand-amazon',
+      },
+      {
+        title: 'Bundling, Kitting & Polybagging',
+        description: 'Combine products from different suppliers into retail sets with suffocation warning bags.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Compliance & Packaging Check',
+        description: 'Verify carton weight/dimension limits, drop resistance, and required product warnings.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'DDP Air & Sea to FBA',
+        description:
+          'Customs-cleared door-to-warehouse delivery straight into US, UK, EU, Canada, or Australia FBA centers.',
+        icon: 'tabler:truck',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Ship FBA-ready inventory straight from China"
+    actions={[{ variant: 'primary', text: 'Send Your FBA Request', href: getPermalink('/contact') }]}
+  />
+</Layout>

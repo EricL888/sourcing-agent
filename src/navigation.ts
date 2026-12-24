@@ -1,30 +1,76 @@
-import { getPermalink } from './utils/permalinks';
-
-const home = (id: string) => getPermalink('/') + '#' + id;
+import { getBlogPermalink, getPermalink } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    { text: 'Who We Help', href: home('who') },
-    { text: 'How It Works', href: home('process') },
-    { text: 'Services', href: home('services') },
+    {
+      text: 'Services',
+      links: [
+        { text: 'All Services', href: getPermalink('/services') },
+        { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
+        { text: 'Quality Control & Inspection', href: getPermalink('/services/quality-control') },
+        { text: 'Private Label & Packaging', href: getPermalink('/services/private-label') },
+        { text: 'Product Development', href: getPermalink('/services/product-development') },
+        { text: 'Shipping & Consolidation', href: getPermalink('/services/shipping-consolidation') },
+        { text: 'Amazon FBA Prep', href: getPermalink('/services/amazon-fba') },
+        { text: 'Dropshipping', href: getPermalink('/services/dropshipping') },
+        { text: 'Photography & Design', href: getPermalink('/services/photography-design') },
+      ],
+    },
+    { text: 'Products', href: getPermalink('/products') },
     { text: 'Pricing', href: getPermalink('/pricing') },
+    {
+      text: 'Resources',
+      links: [
+        { text: 'Case Studies', href: getPermalink('/case-studies') },
+        { text: 'Payment Information', href: getPermalink('/payment') },
+        { text: 'Sourcing Blog', href: getBlogPermalink() },
+      ],
+    },
     { text: 'About', href: getPermalink('/about') },
   ],
-  actions: [{ text: 'Get a Quote', href: home('inquiry') }],
+  actions: [{ text: 'Get a Quote', href: getPermalink('/contact') }],
 };
 
 export const footerData = {
   links: [
     {
+      title: 'Services',
+      links: [
+        { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
+        { text: 'Quality Control', href: getPermalink('/services/quality-control') },
+        { text: 'Private Label', href: getPermalink('/services/private-label') },
+        { text: 'Product Development', href: getPermalink('/services/product-development') },
+        { text: 'Shipping & Consolidation', href: getPermalink('/services/shipping-consolidation') },
+      ],
+    },
+    {
+      title: 'Solutions',
+      links: [
+        { text: 'Amazon FBA Prep', href: getPermalink('/services/amazon-fba') },
+        { text: 'Dropshipping', href: getPermalink('/services/dropshipping') },
+        { text: 'Photography & Design', href: getPermalink('/services/photography-design') },
+        { text: 'Product Categories', href: getPermalink('/products') },
+        { text: 'Case Studies', href: getPermalink('/case-studies') },
+      ],
+    },
+    {
       title: 'Company',
       links: [
-        { text: 'Why Us', href: home('why') },
-        { text: 'Services', href: home('services') },
-        { text: 'Contact', href: getPermalink('/contact') },
+        { text: 'About Us', href: getPermalink('/about') },
+        { text: 'Pricing', href: getPermalink('/pricing') },
+        { text: 'Payment Info', href: getPermalink('/payment') },
+        { text: 'Sourcing Blog', href: getBlogPermalink() },
+        { text: 'Contact Us', href: getPermalink('/contact') },
       ],
     },
   ],
-  secondaryLinks: [{ text: 'Privacy Policy', href: getPermalink('/privacy') }],
-  socialLinks: [],
-  footNote: 'DHD Sourcing. All rights reserved.',
+  secondaryLinks: [
+    { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Terms', href: getPermalink('/terms') },
+  ],
+  socialLinks: [
+    { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: 'https://wa.me/8617156076767' },
+    { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:eric@dhd-mfg.com' },
+  ],
+  footNote: '© DHD Sourcing · Qingdao, Shandong, China. All rights reserved.',
 };

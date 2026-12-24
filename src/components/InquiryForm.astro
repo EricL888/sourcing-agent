@@ -1,16 +1,72 @@
 ---
-const FORM_KEY = 'YOUR_WEB3FORMS_KEY'; // 只需在这里填一次
-const field = 'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4';
+import { getCanonical } from '~/utils/permalinks';
+
+export interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  id = 'inquiry',
+  title = 'Send us your sourcing request',
+  subtitle = 'Share your product details, target price, or supplier requirements. Our team in Qingdao will reply within 1 business day.',
+} = Astro.props;
+
+const FORM_KEY = 'YOUR_WEB3FORMS_KEY'; // Replace with your Web3Forms Access Key
+const redirectUrl = String(getCanonical('/thank-you'));
+const field =
+  'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-default';
 ---
-<section id="inquiry" class="mx-auto max-w-xl px-4 py-16 scroll-mt-20">
-  <h2 class="mb-6 text-center text-3xl font-bold">Send us your sourcing request</h2>
-  <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4">
-    <input type="hidden" name="access_key" value={FORM_KEY} />
-    <input class={field} name="name" placeholder="Name" aria-label="Name" required />
-    <input class={field} name="email" type="email" placeholder="Email" aria-label="Email" required />
-    <input class={field} name="phone" placeholder="Phone / WhatsApp" aria-label="Phone" />
-    <input class={field} name="country" placeholder="Country" aria-label="Country" />
-    <textarea class={field} name="message" rows="5" placeholder="What do you want to source?" aria-label="Details" required></textarea>
-    <button class="btn-primary" type="submit">Submit inquiry</button>
-  </form>
+
+<section id={id} class="mx-auto max-w-2xl px-4 py-16 scroll-mt-20">
+  <div class="rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-lg">
+    <div class="mb-6 text-center">
+      <h2 class="text-3xl font-bold font-heading text-heading">{title}</h2>
+      {subtitle && <p class="mt-2 text-muted">{subtitle}</p>}
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4">
+      <input type="hidden" name="access_key" value={FORM_KEY} />
+      <input type="hidden" name="subject" value="New Sourcing Inquiry - DHD Sourcing" />
+      <input type="hidden" name="from_name" value="DHD Sourcing Website" />
+      <input type="hidden" name="redirect" value={redirectUrl} />
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <input class={field} name="name" placeholder="Your Name *" aria-label="Name" required />
+        <input class={field} name="email" type="email" placeholder="Work Email *" aria-label="Email" required />
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <input class={field} name="phone" placeholder="Phone / WhatsApp" aria-label="Phone or WhatsApp" />
+        <input class={field} name="country" placeholder="Destination Country" aria-label="Country" />
+      </div>
+
+      <select class={field} name="service" aria-label="Service needed">
+        <option value="Find new suppliers (Pro Plan)">Find new suppliers (Pro Plan - $0 fee)</option>
+        <option value="Manage my existing suppliers (Basic Plan)">Manage my existing suppliers (Basic Plan - 5%)</option
+        >
+        <option value="Private Label & Custom Packaging">Private Label & Custom Packaging</option>
+        <option value="Quality Control / Factory Audit">Quality Control / Factory Audit</option>
+        <option value="Amazon FBA Prep & Shipping">Amazon FBA Prep & Shipping</option>
+        <option value="Dropshipping Fulfillment">Dropshipping Fulfillment</option>
+        <option value="Product Photography & Design">Product Photography & Design</option>
+      </select>
+
+      <textarea
+        class={field}
+        name="message"
+        rows="5"
+        placeholder="Tell us what you want to source (product links/descriptions, quantity, customization, target price)..."
+        aria-label="Details"
+        required></textarea>
+
+      <button class="btn-primary w-full" type="submit">Submit Sourcing Request</button>
+      <p class="text-center text-xs text-muted">
+        Free quote with no obligation. Your information is handled under our{' '}
+        <a href="/privacy" class="underline hover:text-primary">Privacy Policy</a>.
+      </p>
+    </form>
+  </div>
 </section>

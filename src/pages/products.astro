@@ -1,0 +1,140 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Product Categories We Source',
+  description:
+    'Explore 20+ product categories sourced from verified China industrial clusters by DHD Sourcing: home supplies, electronics, apparel, packaging, furniture, and more.',
+};
+
+const categories = [
+  {
+    title: 'Home & Kitchen Supplies',
+    description: 'Cookware, organizers, storage, tableware, and daily essentials.',
+    icon: 'tabler:home-star',
+  },
+  {
+    title: 'Packaging & Boxes',
+    description: 'Corrugated mailers, rigid gift boxes, pouches, and eco packaging.',
+    icon: 'tabler:box',
+  },
+  {
+    title: 'Apparel & Textiles',
+    description: 'T-shirts, hoodies, activewear, socks, towels, and home fabrics.',
+    icon: 'tabler:tie',
+  },
+  {
+    title: 'Bags & Luggage',
+    description: 'Backpacks, totes, cosmetic bags, travel pouches, and diaper bags.',
+    icon: 'tabler:briefcase',
+  },
+  {
+    title: 'Consumer Electronics',
+    description: 'Audio accessories, chargers, smart gadgets, and phone cases.',
+    icon: 'tabler:writing',
+  },
+  {
+    title: 'Beauty & Personal Care',
+    description: 'Makeup brushes, cosmetic containers, grooming tools, and mirrors.',
+    icon: 'tabler:wand',
+  },
+  {
+    title: 'Pet Supplies',
+    description: 'Pet toys, leashes, collars, bowls, grooming tools, and beds.',
+    icon: 'tabler:heart',
+  },
+  {
+    title: 'Toys & Games',
+    description: 'Plush toys, wooden educational toys, puzzles, and party favors.',
+    icon: 'tabler:gift',
+  },
+  {
+    title: 'Sports & Fitness',
+    description: 'Resistance bands, yoga mats, water bottles, and gym gear.',
+    icon: 'tabler:trending-up',
+  },
+  {
+    title: 'Outdoor & Camping',
+    description: 'Tents, coolers, hiking accessories, and portable gear.',
+    icon: 'tabler:world',
+  },
+  {
+    title: 'Furniture & Decor',
+    description: 'Chairs, desks, wall panels, lamps, and modern home decor.',
+    icon: 'tabler:building',
+  },
+  {
+    title: 'Lighting & LED',
+    description: 'Indoor fixtures, LED strips, solar lights, and decorative lamps.',
+    icon: 'tabler:sparkles',
+  },
+  {
+    title: 'Hardware & Tools',
+    description: 'Hand tools, toolboxes, fasteners, and DIY hardware kits.',
+    icon: 'tabler:settings',
+  },
+  { title: 'Garden Supplies', description: 'Planters, hoses, garden tools, and artificial turf.', icon: 'tabler:sun' },
+  {
+    title: 'Office & Stationery',
+    description: 'Notebooks, pens, desk organizers, and promotional gifts.',
+    icon: 'tabler:article',
+  },
+  {
+    title: 'Jewelry & Accessories',
+    description: 'Stainless steel jewelry, sunglasses, hats, and scarves.',
+    icon: 'tabler:star',
+  },
+  {
+    title: 'Mom & Baby Supplies',
+    description: 'Silicone feeding sets, bibs, nursery organizers, and strollers.',
+    icon: 'tabler:users',
+  },
+  {
+    title: 'Automotive Accessories',
+    description: 'Seat covers, car organizers, cleaners, and exterior parts.',
+    icon: 'tabler:truck',
+  },
+  {
+    title: 'Industrial & MRO',
+    description: 'PPE gear, safety shoes, machinery parts, and building materials.',
+    icon: 'tabler:building-factory',
+  },
+  {
+    title: 'Custom Promotional Goods',
+    description: 'Branded merchandise, event swag, and seasonal retail lines.',
+    icon: 'tabler:shopping-cart',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Products' }]} />
+
+  <HeroText
+    tagline="Industrial Cluster Coverage"
+    title="Product Categories We Source from China"
+    subtitle="From Shandong manufacturing hubs to Yiwu, Shenzhen, Guangzhou, and Ningbo—tell us what you need and we match you with specialized factories."
+    callToAction={{ text: 'Request Sourcing Quote', href: getPermalink('/contact') }}
+  />
+
+  <Features2
+    title="20+ Supported Categories"
+    subtitle="Cannot see your exact item below? Send us a product link or photo—we source almost all non-restricted physical goods."
+    columns={4}
+    items={categories.map((cat) => ({
+      ...cat,
+      href: getPermalink('/contact'),
+    }))}
+  />
+
+  <CallToAction
+    title="Have a specific product in mind?"
+    subtitle="Send us a photo, link, or specification sheet and receive factory quotes within 48 hours."
+    actions={[{ variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') }]}
+  />
+</Layout>

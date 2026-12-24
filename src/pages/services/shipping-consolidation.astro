@@ -1,0 +1,62 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Shipping, Warehousing & Cargo Consolidation',
+  description:
+    'Combine goods from multiple Chinese suppliers in our warehouse with up to 2 months free storage, and ship via sea FCL/LCL, air freight, or DDP.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Shipping & Consolidation' },
+    ]}
+  />
+
+  <HeroText
+    tagline="Global Logistics"
+    title="Warehousing, Cargo Consolidation & Worldwide Shipping"
+    subtitle="Buying from multiple suppliers? Ship everything to our China warehouse first, inspect together, and save significantly on international freight."
+    callToAction={{ text: 'Get a Shipping Quote', href: getPermalink('/contact') }}
+  />
+
+  <Features2
+    title="Logistics & Warehouse Solutions"
+    columns={3}
+    items={[
+      {
+        title: '1–2 Months Free Warehousing',
+        description:
+          '2 months free storage on Pro Plan (1 month on Basic Plan) while waiting for all factory orders to finish.',
+        icon: 'tabler:building-warehouse',
+      },
+      {
+        title: 'Multi-Factory Consolidation',
+        description:
+          'Combine cartons from several vendors into one LCL/FCL container or unified air shipment with one packing list.',
+        icon: 'tabler:package',
+      },
+      {
+        title: 'Sea, Air, Express & DDP',
+        description:
+          'Flexible Incoterms (EXW, FOB, CIF, DDP door-to-door) with customs documentation and clearance handled.',
+        icon: 'tabler:truck',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Optimize your China freight costs"
+    actions={[{ variant: 'primary', text: 'Request Freight Quote', href: getPermalink('/contact') }]}
+  />
+</Layout>

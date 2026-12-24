@@ -1,0 +1,64 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Product Development & OEM/ODM',
+  description:
+    'Develop new products in China from concept and CAD files to 3D prototypes, custom molds, pilot runs, and mass production.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Product Development' },
+    ]}
+  />
+
+  <HeroText
+    tagline="OEM / ODM Manufacturing"
+    title="New Product Development & Custom Tooling"
+    subtitle="Bring original product concepts from sketches or 3D files into scalable mass manufacturing with NDA protection and tooling oversight."
+    callToAction={{ text: 'Discuss Your Project', href: getPermalink('/contact') }}
+  />
+
+  <Steps
+    title="From Concept to Mass Production"
+    items={[
+      {
+        title: '1. Technical Feasibility & NNN/NDA',
+        description:
+          'Protect your IP with bilingual agreements and evaluate tooling costs across specialized OEM factories.',
+        icon: 'tabler:lock-open',
+      },
+      {
+        title: '2. 3D Prototyping & Functional Samples',
+        description:
+          'Validate ergonomics, materials, and tolerances via CNC or 3D-printed prototypes before cutting steel molds.',
+        icon: 'tabler:settings',
+      },
+      {
+        title: '3. Tooling, Pilot Run & Mass Production',
+        description: 'Verify T1 mold samples, conduct a pilot run, and lock golden samples for ongoing QC.',
+        icon: 'tabler:building-factory',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2194&q=80',
+      alt: 'Technical product drawings and industrial development plan',
+    }}
+  />
+
+  <CallToAction
+    title="Have a new product idea?"
+    actions={[{ variant: 'primary', text: 'Send Specs for Assessment', href: getPermalink('/contact') }]}
+  />
+</Layout>

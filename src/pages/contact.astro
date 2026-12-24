@@ -1,8 +1,50 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Contact Us',
+  description:
+    'Contact DHD Sourcing in Qingdao, China via inquiry form, email (eric@dhd-mfg.com), or WhatsApp (+86 171 5607 6767).',
+};
 ---
-<Layout metadata={{ title: 'Contact Us' }}>
-  <InquiryForm />
-  <p class="pb-16 text-center">Email: <a class="underline" href="mailto:eric@dhd-mfg.com">eric@dhd-mfg.com</a><br />WhatsApp: <a class="underline" href="https://wa.me/8617156076767">+86 171 5607 6767</a><br />Qingdao, Shandong, China</p>
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Contact' }]} />
+
+  <HeroText
+    tagline="Get in Touch"
+    title="Start Your China Sourcing Inquiry"
+    subtitle="Send us your product requirements or existing supplier details. We reply within 1 business day."
+  />
+
+  <InquiryForm id="inquiry" title="Send Us Your Request" subtitle="" />
+
+  <Features2
+    title="Direct Contact Channels"
+    columns={3}
+    items={[
+      {
+        title: 'Email',
+        description: 'eric@dhd-mfg.com',
+        icon: 'tabler:mail',
+        href: 'mailto:eric@dhd-mfg.com',
+      },
+      {
+        title: 'WhatsApp',
+        description: '+86 171 5607 6767',
+        icon: 'tabler:brand-whatsapp',
+        href: 'https://wa.me/8617156076767',
+      },
+      {
+        title: 'Office Location',
+        description: 'Qingdao, Shandong, China',
+        icon: 'tabler:building',
+      },
+    ]}
+  />
 </Layout>

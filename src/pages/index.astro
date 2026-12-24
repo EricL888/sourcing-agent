@@ -1,91 +1,404 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 import Steps from '~/components/widgets/Steps.astro';
-import Stats from '~/components/widgets/Stats.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Content from '~/components/widgets/Content.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+import { getPermalink } from '~/utils/permalinks';
 
-const BRAND = 'DHD Sourcing'; // 改成你的公司名
+const BRAND = SITE?.name || 'DHD Sourcing';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: BRAND,
+  url: SITE?.site,
+  email: 'eric@dhd-mfg.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Qingdao',
+    addressRegion: 'Shandong',
+    addressCountry: 'CN',
+  },
+};
 ---
 
 <Layout metadata={{ title: `China Sourcing Agent | ${BRAND}`, ignoreTitleTemplate: true }}>
-  <Fragment slot="announcement" />
+  <StructuredData slot="head" schema={orgSchema} />
 
   <Hero
-    title="Sourcing from China, made simple"
-    subtitle={`${BRAND} finds suppliers, follows up production, checks quality and arranges shipping, so you can focus on selling.`}
+    tagline="Qingdao-Based China Sourcing Agent"
+    title="China Sourcing Made Easier and Safer"
+    subtitle={`${BRAND} helps you find verified factories, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
     actions={[
-      { variant: 'primary', text: 'Find new suppliers', href: '#inquiry' },
-      { text: 'Manage my suppliers', href: '#inquiry' },
+      { variant: 'primary', text: 'Find New Suppliers', href: '#inquiry', icon: 'tabler:search' },
+      { text: 'Manage My Suppliers', href: '#inquiry', icon: 'tabler:building-factory' },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80',
+      alt: 'DHD Sourcing team coordinating China supplier quotes and production orders',
+    }}
+  />
+
+  <SocialProof
+    items={[
+      { value: 'Since 2021', label: 'Qingdao, China', icon: 'tabler:building' },
+      { value: '20+', label: 'Full-Time Specialists', icon: 'tabler:users' },
+      { value: '$0 Fee', label: 'Pro Plan Sourcing', icon: 'tabler:star' },
+      { value: 'AQL 2.5', label: 'Standard Inspection', icon: 'tabler:shield-check' },
     ]}
   />
 
   <Features
-    id="who"
-    title="Who we help"
+    id="how-we-help"
+    tagline="Flexible Sourcing Support"
+    title="How We Can Help You Source from China"
+    subtitle="Whether you are launching a private label brand, testing small-batch stock, or managing existing factories, we adapt to your stage."
     columns={2}
     items={[
-      { title: 'Amazon sellers', description: 'Logo printing, custom packaging and product upgrades, from prototype to production.', icon: 'tabler:brand-amazon' },
-      { title: 'Dropshippers', description: 'Factory-level pricing and order fulfilment shipped from China.', icon: 'tabler:world' },
-      { title: 'Retailers', description: 'Many SKUs from several factories, coordinated by one team.', icon: 'tabler:building-store' },
-      { title: 'Enterprises', description: 'Planned lead times and quality control for larger projects.', icon: 'tabler:building' },
+      {
+        title: '1. You already know the exact product',
+        description:
+          'Send us product links, photos, or specs. We source multiple verified factories, benchmark pricing, and arrange samples.',
+        icon: 'tabler:search',
+        callToAction: { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
+      },
+      {
+        title: '2. You only have a category idea',
+        description:
+          'We recommend winning SKUs from industrial clusters across China—whether you need ready-to-ship wholesale or bulk OEM runs.',
+        icon: 'tabler:sparkles',
+        callToAction: { text: 'Browse 20+ Categories', href: getPermalink('/products') },
+      },
+      {
+        title: '3. You want private label or custom design',
+        description:
+          'Add your logo, custom packaging, mold upgrades, or product development with clear MOQ, tooling cost, and lead-time estimates.',
+        icon: 'tabler:wand',
+        callToAction: { text: 'Private Label & Design', href: getPermalink('/services/private-label') },
+      },
+      {
+        title: '4. You already have suppliers in China',
+        description:
+          'Hand over production follow-up, quality inspection, multi-factory cargo consolidation in our warehouse, and export logistics.',
+        icon: 'tabler:building-warehouse',
+        callToAction: { text: 'Basic Plan (5%)', href: getPermalink('/pricing') },
+      },
+    ]}
+  />
+
+  <Features2
+    id="who"
+    tagline="Who We Support"
+    title="Tailored for E-Commerce, Retail & Enterprises"
+    columns={4}
+    items={[
+      {
+        title: 'Amazon FBA Sellers',
+        description: 'Custom packaging, FNSKU labeling, bundling, AQL inspection, and direct DDP shipping to FBA.',
+        icon: 'tabler:brand-amazon',
+        href: getPermalink('/services/amazon-fba'),
+      },
+      {
+        title: 'Dropshippers',
+        description: 'Factory-direct pricing, custom brand inserts, quality checks, and global parcel fulfillment.',
+        icon: 'tabler:world',
+        href: getPermalink('/services/dropshipping'),
+      },
+      {
+        title: 'Retailers & Wholesalers',
+        description: 'Multi-SKU sourcing across different factories consolidated into single sea or air shipments.',
+        icon: 'tabler:building-store',
+        href: getPermalink('/services/shipping-consolidation'),
+      },
+      {
+        title: 'Brands & Enterprises',
+        description: 'New product development, factory audits, tooling supervision, and scheduled lead-time control.',
+        icon: 'tabler:building',
+        href: getPermalink('/services/product-development'),
+      },
     ]}
   />
 
   <Steps
     id="process"
-    title="How it works"
+    tagline="End-to-End Workflow"
+    title="How Our Sourcing Process Works"
     items={[
-      { title: '1. Send your request', description: 'Tell us the product, quantity and target price.', icon: 'tabler:send' },
-      { title: '2. Compare quotes', description: 'We shortlist factories and send you options.', icon: 'tabler:list-check' },
-      { title: '3. Sample and produce', description: 'Approve a sample; we follow up production.', icon: 'tabler:package' },
-      { title: '4. Inspect and ship', description: 'We check the goods and arrange delivery.', icon: 'tabler:truck' },
+      {
+        title: '1. Submit your inquiry',
+        description: 'Share product links, images, target quantity, and customization needs. No upfront fee.',
+        icon: 'tabler:send',
+      },
+      {
+        title: '2. Compare factory quotes & samples',
+        description: 'We verify manufacturers, negotiate unit prices and MOQs, and consolidate samples for approval.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: '3. Production follow-up & AQL inspection',
+        description: 'We track factory schedules, check packaging, and inspect goods before balance payment.',
+        icon: 'tabler:package',
+      },
+      {
+        title: '4. Warehousing, consolidation & shipping',
+        description:
+          'Store goods up to 2 months free, combine shipments from multiple factories, and deliver door-to-door.',
+        icon: 'tabler:truck',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80',
+      alt: 'Prepared cartons and e-commerce inventory ready for inspection and shipping',
+    }}
+  />
+
+  <Comparison
+    id="plans"
+    tagline="Simple & Transparent"
+    title="Two Sourcing Plans to Match Your Needs"
+    subtitle="Choose zero service fee when we source your supplier, or a flat 5% fee when we manage your existing factory."
+    firstColumnLabel="Plan Comparison"
+    columns={[
+      {
+        title: 'Pro Plan',
+        subtitle: '$0 Service Fee',
+        highlight: true,
+        callToAction: { text: 'Start with Pro Plan', href: '#inquiry' },
+      },
+      {
+        title: 'Basic Plan',
+        subtitle: '5% (Min. $100 / order)',
+        callToAction: { text: 'Start with Basic Plan', href: '#inquiry' },
+      },
+    ]}
+    rows={[
+      { label: 'Supplier Sourcing & Negotiation', values: [true, 'Use your own supplier'] },
+      { label: 'Service Fee', values: ['$0 (included in unit quote)', '5% of product value (min. $100)'] },
+      { label: 'Production Follow-Up', values: [true, true] },
+      { label: 'AQL 2.5 Quality Inspection', values: ['Included (Free)', 'Included (Free)'] },
+      { label: 'Quality Issue Compensation', values: ['Replacement or compensation', 'Borne by you or supplier'] },
+      { label: 'Free Warehousing', values: ['Up to 2 months', 'Up to 1 month'] },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Comparison>
+
+  <Projects
+    id="cases"
+    tagline="What We Have Done"
+    title="Recent Sourcing & Customization Cases"
+    subtitle="Examples of how our local team handles factory sourcing, packaging upgrades, and quality control."
+    callToAction={{ text: 'View All Case Studies', href: getPermalink('/case-studies'), variant: 'secondary' }}
+    items={[
+      {
+        title: 'Private Label Home & Kitchen Packaging Upgrade',
+        description:
+          'Sourced 3 factories, replaced generic polybags with custom color boxes and barcode labels, and cut unit cost by 14%.',
+        tags: ['Private Label', 'Amazon FBA', 'Custom Packaging'],
+        result: '14% lower landed cost',
+        href: getPermalink('/case-studies'),
+        image: {
+          src: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2194&q=80',
+          alt: 'Packaging design blueprints and product specifications',
+        },
+      },
+      {
+        title: 'Multi-Factory Consolidation for Retail Chain',
+        description:
+          'Coordinated 5 suppliers across Shandong and Zhejiang into our warehouse for unified QC and one 40HQ container shipment.',
+        tags: ['Consolidation', 'Quality Control', 'Sea Freight'],
+        result: 'Saved $2,800+ in freight',
+        href: getPermalink('/case-studies'),
+        image: {
+          src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+          alt: 'Commercial logistics and corporate sourcing hub',
+        },
+      },
+      {
+        title: '1-by-1 Defect Catch Before Balance Payment',
+        description:
+          'Pre-shipment inspection flagged cosmetic scratches on 12% of an order; factory reworked all faulty units prior to loading.',
+        tags: ['Quality Inspection', 'Rework Control'],
+        result: '0% defective shipment',
+        href: getPermalink('/case-studies'),
+        image: {
+          src: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
+          alt: 'Sourcing specialists reviewing inspection standards',
+        },
+      },
     ]}
   />
 
-  <Features
-    id="why"
-    title="Why work with us"
+  <Content
+    id="team"
+    isReversed
+    tagline="Meet Your Team in China"
+    title="Dedicated Specialists on the Ground in Qingdao"
     items={[
-      { title: 'Quality checks', description: 'Inspection before goods leave China.', icon: 'tabler:shield-check' },
-      { title: 'Transparent pricing', description: 'Compare our product quotes before you decide.', icon: 'tabler:coin' },
-      { title: 'Packaging support', description: 'Repacking, bundling and labelling.', icon: 'tabler:box' },
+      {
+        title: '1-on-1 Sourcing Specialist',
+        description: 'A dedicated English-speaking agent handles every quote, sample, and factory negotiation.',
+      },
+      {
+        title: 'In-House Design, Photography & QC',
+        description: 'Product photos starting from $3 each, packaging design, and trained on-site inspectors.',
+      },
+      {
+        title: 'Nationwide Factory Network',
+        description:
+          'Based in Qingdao with supplier access across Yiwu, Shenzhen, Guangzhou, Ningbo, and Shandong hubs.',
+      },
     ]}
-  />
-
-  <Stats
-    stats={[{ title: 'Founded', amount: '2021' }, { title: 'Team members', amount: '20' }]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
+      alt: 'Sourcing manager communicating with suppliers and international buyers',
+    }}
+    callToAction={{ text: 'Learn More About Us', href: getPermalink('/about') }}
   />
 
   <Features
     id="services"
-    title="Value-added services"
-    columns={2}
+    tagline="Value-Added Services"
+    title="Everything You Need Under One Roof"
+    columns={3}
     items={[
-      { title: 'Factory audit', description: 'On-site supplier assessment.', icon: 'tabler:building-factory' },
-      { title: 'Product inspection', description: 'Find defects before shipping.', icon: 'tabler:search' },
-      { title: 'Warehousing', description: 'Store goods in China until you are ready.', icon: 'tabler:building-warehouse' },
-      { title: 'Product photography', description: 'Images for your listings.', icon: 'tabler:camera' },
+      {
+        title: 'Factory Audit',
+        description: 'On-site verification of business licenses, production lines, capacity, and compliance.',
+        icon: 'tabler:building-factory',
+        callToAction: { text: 'Details', href: getPermalink('/services/quality-control') },
+      },
+      {
+        title: 'Product Inspection',
+        description: 'Free AQL 2.5 sampling or optional 1-by-1 full inspection before goods leave China.',
+        icon: 'tabler:shield-check',
+        callToAction: { text: 'Details', href: getPermalink('/services/quality-control') },
+      },
+      {
+        title: 'Warehousing & Consolidation',
+        description: '1–2 months free storage in China to combine shipments from multiple factories.',
+        icon: 'tabler:building-warehouse',
+        callToAction: { text: 'Details', href: getPermalink('/services/shipping-consolidation') },
+      },
+      {
+        title: 'Amazon FBA Prep',
+        description: 'FNSKU labeling, polybagging, kitting, carton compliance, and DDP shipping.',
+        icon: 'tabler:brand-amazon',
+        callToAction: { text: 'Details', href: getPermalink('/services/amazon-fba') },
+      },
+      {
+        title: 'Photography & Packaging Design',
+        description: 'Studio product photography from $3/image, lifestyle videos, and custom packaging.',
+        icon: 'tabler:camera',
+        callToAction: { text: 'Details', href: getPermalink('/services/photography-design') },
+      },
+      {
+        title: 'Dropshipping Fulfillment',
+        description: 'Direct order processing, custom inserts, and tracked international parcel delivery.',
+        icon: 'tabler:world',
+        callToAction: { text: 'Details', href: getPermalink('/services/dropshipping') },
+      },
+    ]}
+  />
+
+  <Testimonials
+    id="testimonials"
+    tagline="Client Feedback"
+    title="Trusted by Importers & E-Commerce Brands"
+    subtitle="Sample feedback layout—replace with verified reviews from your own clients."
+    testimonials={[
+      {
+        testimonial:
+          'DHD Sourcing helped us consolidate three separate factory orders and caught a labeling error before shipping to Amazon FBA. Huge relief having a team on the ground.',
+        rating: 5,
+        name: 'Daniel M.',
+        job: 'Amazon Brand Owner, USA (Sample)',
+        image: {
+          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+          alt: 'Client portrait',
+        },
+      },
+      {
+        testimonial:
+          'Transparent pricing and fast replies. Using the Pro Plan saved us from paying extra agent commissions while still getting full AQL inspection reports.',
+        rating: 5,
+        name: 'Hannah K.',
+        job: 'E-Commerce Founder, UK (Sample)',
+        image: {
+          src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+          alt: 'Client portrait',
+        },
+      },
+      {
+        testimonial:
+          'We already had our own supplier in Shandong but needed someone to manage quality checks and container loading. The Basic Plan worked smoothly.',
+        rating: 5,
+        name: 'Lucas R.',
+        job: 'Wholesale Importer, Australia (Sample)',
+        image: {
+          src: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+          alt: 'Client portrait',
+        },
+      },
     ]}
   />
 
   <FAQs
-    title="FAQ"
+    id="faq"
+    tagline="FAQ"
+    title="Frequently Asked Questions"
+    schema
     items={[
-      { title: 'How do you charge?', description: 'Pro Plan: $0 service fee. Basic Plan: 5% of product value, minimum $100.' },
-      { title: 'Is there a low-value order fee?', description: 'A $25 fee applies per product when the average is under $500 per product.' },
-      { title: 'Can I use my own supplier?', description: 'Yes, with our Basic Plan.' },
+      {
+        title: 'How do you charge for sourcing?',
+        description:
+          'Pro Plan: $0 service fee when we find your supplier (our margin is built into the transparent unit quote, with quality issue compensation and 2 months free warehousing). Basic Plan: 5% of product value (min. $100) when you use your own supplier.',
+      },
+      {
+        title: 'Is there a minimum order value or low-value order fee?',
+        description:
+          'Each product line should average at least $500. Otherwise, a $25 handling fee applies per product below $500.',
+      },
+      {
+        title: 'Can I use my own Chinese supplier?',
+        description:
+          'Yes. With our Basic Plan (5%, min. $100), we manage order follow-up, perform free AQL 2.5 inspection, provide 1 month free warehousing, and arrange shipping for your existing supplier.',
+      },
+      {
+        title: 'What quality inspection is included?',
+        description:
+          'Standard AQL 2.5 pre-shipment inspection is included free on both plans. Higher sampling ratios, 1-by-1 full inspection, and on-site factory audits can be added upon request.',
+      },
+      {
+        title: 'How do I pay for orders and samples?',
+        description:
+          'We support T/T bank wire transfer, Wise, and PayPal (for smaller sample orders). See our Payment Information page for full details.',
+      },
     ]}
   />
 
   <InquiryForm />
 
   <CallToAction
-    title="Ready to import from China?"
-    subtitle="Wholesale or customise products with a local team on your side."
-    actions={[{ variant: 'primary', text: 'Get a quote', href: '#inquiry' }]}
+    layout="banner"
+    title="Ready to Import from China?"
+    subtitle="Get factory-direct quotes, local quality inspection, and reliable shipping from our Qingdao team."
+    actions={[
+      { variant: 'primary', text: 'Get a Free Quote', href: '#inquiry' },
+      { text: 'Compare Pricing Plans', href: getPermalink('/pricing') },
+    ]}
   />
 </Layout>

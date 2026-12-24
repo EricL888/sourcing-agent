@@ -1,0 +1,66 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Private Label & Custom Packaging',
+  description:
+    'Customize products in China with your logo, custom color boxes, woven labels, thank-you inserts, and low-MOQ private label solutions.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Private Label & Packaging' },
+    ]}
+  />
+
+  <HeroText
+    tagline="Brand Customization"
+    title="Private Label & Custom Packaging Services"
+    subtitle="Turn generic wholesale products into a recognizable retail or Amazon brand with flexible MOQs and factory-level printing."
+    callToAction={{ text: 'Customize Your Product', href: getPermalink('/contact') }}
+    callToAction2={{ text: 'Packaging Design Service', href: getPermalink('/services/photography-design') }}
+  />
+
+  <Features
+    title="Customization Options We Coordinate"
+    columns={2}
+    items={[
+      {
+        title: 'Logo Printing & Engraving',
+        description: 'Silk screen, laser engraving, heat transfer, embossing, and woven brand tags.',
+        icon: 'tabler:artboard',
+      },
+      {
+        title: 'Custom Retail Packaging',
+        description: 'Color boxes, rigid gift boxes, custom mailers, hangtags, and protective inserts.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Color, Material & Size Tweaks',
+        description: 'Pantone color matching, fabric upgrades, and accessory bundling across suppliers.',
+        icon: 'tabler:adjustments-horizontal',
+      },
+      {
+        title: 'Low-MOQ Brand Launches',
+        description:
+          'When factories require high MOQs for custom boxes, we coordinate separate print runs and repack at our warehouse.',
+        icon: 'tabler:rocket',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Launch your private label line from China"
+    actions={[{ variant: 'primary', text: 'Get Customization Quote', href: getPermalink('/contact') }]}
+  />
+</Layout>

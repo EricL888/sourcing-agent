@@ -1,0 +1,86 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Quality Control & Factory Audit',
+  description:
+    'Free AQL 2.5 pre-shipment inspection, 1-by-1 full unit inspection, and on-site Chinese factory audits before balance payment.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Quality Control' },
+    ]}
+  />
+
+  <HeroText
+    tagline="Risk Protection"
+    title="China Quality Control & Factory Audits"
+    subtitle="Never pay final balance blindly. Our trained inspectors check product appearance, function, dimensions, and packaging before shipment."
+    callToAction={{ text: 'Book an Inspection', href: getPermalink('/contact') }}
+    callToAction2={{ text: 'View Pricing', href: getPermalink('/pricing') }}
+  />
+
+  <Features2
+    title="Three Levels of Quality Protection"
+    columns={3}
+    items={[
+      {
+        title: 'AQL 2.5 Inspection (Free)',
+        description:
+          'Included on both Pro and Basic plans. Random sampling checking workmanship, specs, labeling, and drop tests.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '1-by-1 Full Inspection',
+        description:
+          'Piece-by-piece verification in our warehouse or at the factory for high-value or strict e-commerce SKUs.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: 'On-Site Factory Audit',
+        description:
+          'Verify genuine production capability, equipment, quality systems, and social/safety compliance before ordering.',
+        icon: 'tabler:building-factory',
+      },
+    ]}
+  />
+
+  <Content
+    title="What Our Inspection Report Covers"
+    items={[
+      {
+        title: 'Quantity & Assortment Verification',
+        description: 'Confirm exact carton counts, SKU ratios, and barcode scans.',
+      },
+      {
+        title: 'Visual & Functional Testing',
+        description: 'Check dimensions, materials, seams, electronics power-on, and safety.',
+      },
+      {
+        title: 'Packaging & Shipping Marks',
+        description: 'Ensure export cartons meet sea/air durability and FBA standards.',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
+      alt: 'Quality control team reviewing defect tolerances and packaging checklists',
+    }}
+  />
+
+  <CallToAction
+    title="Protect your next China shipment"
+    actions={[{ variant: 'primary', text: 'Request Quality Control', href: getPermalink('/contact') }]}
+  />
+</Layout>

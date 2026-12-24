@@ -1,0 +1,83 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Sourcing & Purchasing Service',
+  description:
+    'Find verified manufacturers in China, source from 1688 and industrial hubs, confirm samples, and manage production follow-up.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Sourcing & Purchasing' },
+    ]}
+  />
+
+  <HeroText
+    tagline="Core Service"
+    title="Supplier Sourcing, 1688 Purchasing & Production Follow-Up"
+    subtitle="Skip unreliable middlemen. We identify real manufacturers across China, negotiate transparent factory prices, and oversee every production milestone."
+    callToAction={{ text: 'Start Sourcing', href: getPermalink('/contact') }}
+    callToAction2={{ text: 'Compare Plans', href: getPermalink('/pricing') }}
+  />
+
+  <Content
+    isReversed
+    title="Why Source Through a Local China Agent?"
+    items={[
+      {
+        title: 'Direct Manufacturers & 1688 Access',
+        description:
+          'We cross-check business licenses and source directly from domestic Chinese B2B networks and industrial hubs.',
+      },
+      {
+        title: 'Consolidated Sample Shipping',
+        description:
+          'Order samples from multiple factories to our warehouse first—we inspect and forward them in one parcel.',
+      },
+      {
+        title: 'Dedicated Production Follow-Up',
+        description: 'Weekly factory check-ins keep lead times on track and catch material or printing errors early.',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      alt: 'Sourcing specialist comparing supplier quotes and specifications',
+    }}
+  />
+
+  <Steps2
+    title="Purchasing Workflow"
+    subtitle="From initial RFQ to factory dispatch."
+    items={[
+      {
+        title: 'Supplier Shortlisting & Benchmarking',
+        description: 'We collect quotes from 3–5 qualified factories and verify MOQ, certifications, and capacity.',
+      },
+      {
+        title: 'Sample Confirmation',
+        description: 'Physical samples are checked at our Qingdao office against your reference before bulk deposit.',
+      },
+      {
+        title: 'Bulk Production & Dispatch',
+        description: 'We manage factory payment schedules, AQL inspection, and cargo handover.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Ready to get factory-direct quotes?"
+    actions={[{ variant: 'primary', text: 'Send Your Product Request', href: getPermalink('/contact') }]}
+  />
+</Layout>

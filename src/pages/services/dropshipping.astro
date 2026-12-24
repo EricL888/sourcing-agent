@@ -1,0 +1,55 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'China Dropshipping Fulfillment Agent',
+  description:
+    'Factory-direct sourcing, custom packaging, warehousing, quality checks, and global parcel fulfillment for Shopify and WooCommerce stores.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: 'Dropshipping' },
+    ]}
+  />
+
+  <HeroText
+    tagline="E-Commerce Fulfillment"
+    title="Branded China Dropshipping & Order Fulfillment"
+    subtitle="Move beyond slow AliExpress suppliers. Source directly from verified factories, store stock in China, and ship tracked parcels worldwide."
+    callToAction={{ text: 'Apply for Dropshipping', href: getPermalink('/contact') }}
+  />
+
+  <Steps2
+    title="How Our Dropshipping Fulfillment Works"
+    items={[
+      {
+        title: 'Source Better Factory Pricing',
+        description: 'Replace retail marketplace prices with direct factory quotes and better quality stability.',
+      },
+      {
+        title: 'Custom Brand Packaging & Inserts',
+        description: 'Include branded mailers, stickers, or thank-you cards so customers remember your store.',
+      },
+      {
+        title: 'Fast Global Shipping Lines',
+        description: 'Tracked express parcel routes to North America, Europe, Australia, and other key markets.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Scale your store with reliable fulfillment"
+    actions={[{ variant: 'primary', text: 'Talk to Our Fulfillment Team', href: getPermalink('/contact') }]}
+  />
+</Layout>

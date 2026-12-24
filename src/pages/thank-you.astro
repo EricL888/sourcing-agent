@@ -1,0 +1,40 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Thank You for Your Inquiry',
+  description: 'We have received your China sourcing request and will reply within 1 business day.',
+  robots: { index: false, follow: false },
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    badge="Inquiry Received"
+    title="Thank You! We Have Received Your Request"
+    subtitle="Our sourcing team in Qingdao is reviewing your product details and will reach out within 1 business day."
+    callToAction={{ text: 'Back to Home', href: getPermalink('/') }}
+    callToAction2={{ text: 'Explore Services', href: getPermalink('/services') }}
+  />
+
+  <Steps2
+    title="What Happens Next"
+    items={[
+      {
+        title: '1. Specialist Assignment',
+        description: 'An English-speaking sourcing agent familiar with your category reviews your specs.',
+      },
+      {
+        title: '2. Factory Quotations',
+        description: 'We shortlist verified suppliers and send unit prices, MOQs, and shipping estimates.',
+      },
+      {
+        title: '3. Need Faster Reply?',
+        description: 'Message us directly on WhatsApp at +86 171 5607 6767 or email eric@dhd-mfg.com.',
+      },
+    ]}
+  />
+</Layout>

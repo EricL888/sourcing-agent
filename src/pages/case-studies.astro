@@ -1,0 +1,97 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Client Case Studies',
+  description:
+    'Real-world China sourcing, custom packaging, AQL inspection, and container consolidation examples from DHD Sourcing.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Case Studies' }]} />
+
+  <HeroText
+    tagline="Proven Execution"
+    title="How We Help Clients Source, Customize & Ship"
+    subtitle="Sample case studies showing our workflow across private label launches, quality inspection, and multi-factory consolidation."
+    callToAction={{ text: 'Discuss Your Project', href: getPermalink('/contact') }}
+  />
+
+  <Projects
+    columns={3}
+    items={[
+      {
+        title: 'Amazon Private Label Packaging & Bundling',
+        description:
+          'Matched a US seller with two factories, custom-printed rigid retail boxes, applied FNSKU barcodes, and shipped DDP to FBA.',
+        tags: ['Private Label', 'FBA Prep', 'DDP'],
+        result: '14% unit cost reduction',
+        image: {
+          src: 'https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80',
+          alt: 'Packed private label cartons',
+        },
+      },
+      {
+        title: '5-Factory Consolidation into One 40HQ Container',
+        description:
+          'Stored orders from 5 different factories up to 5 weeks free, unified export documents, and loaded a single container.',
+        tags: ['Consolidation', 'Warehousing', 'Sea Freight'],
+        result: 'Saved $2,800+ in logistics',
+        image: {
+          src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+          alt: 'Commercial sourcing operations',
+        },
+      },
+      {
+        title: 'Pre-Shipment QC Caught 12% Cosmetic Defects',
+        description:
+          'Our inspector identified finish scratches during AQL sampling and held balance payment until the factory replaced defective units.',
+        tags: ['Quality Control', 'AQL 2.5'],
+        result: '100% compliant shipment',
+        image: {
+          src: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
+          alt: 'Quality inspection review',
+        },
+      },
+    ]}
+  />
+
+  <Testimonials
+    title="Client Reviews"
+    testimonials={[
+      {
+        testimonial:
+          'Having a dedicated Qingdao team check samples and manage factory timelines saved us months of trial and error.',
+        rating: 5,
+        name: 'Sarah T.',
+        job: 'Retail Buyer, Canada (Sample)',
+      },
+      {
+        testimonial:
+          'Their consolidation warehouse allowed us to mix 8 SKUs from 4 provinces into one smooth sea shipment.',
+        rating: 5,
+        name: 'Mark L.',
+        job: 'Wholesale Distributor, Germany (Sample)',
+      },
+      {
+        testimonial:
+          'Studio product photos cost a fraction of local agency rates and were ready before our container even arrived.',
+        rating: 5,
+        name: 'Kevin W.',
+        job: 'Shopify Brand Founder, USA (Sample)',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Want results like these for your supply chain?"
+    actions={[{ variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') }]}
+  />
+</Layout>

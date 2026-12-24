@@ -1,11 +1,121 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Stats from '~/components/widgets/Stats.astro';
+import Content from '~/components/widgets/Content.astro';
+import Timeline from '~/components/widgets/Timeline.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'About DHD Sourcing',
+  description:
+    'Founded in 2021 in Qingdao, Shandong, DHD Sourcing is a 20-person China sourcing agency helping global businesses source, inspect, and import safely.',
+};
 ---
-<Layout metadata={{ title: 'About Us' }}>
-  <Hero title="About DHD Sourcing" subtitle="Founded in 2021 in Qingdao, Shandong, our team of 20 helps businesses source and import from China." />
-  <Stats stats={[{ title: 'Founded', amount: '2021' }, { title: 'Team members', amount: '20' }]} />
-  <CallToAction title="Talk to our team" actions={[{ variant: 'primary', text: 'Contact us', href: '/contact' }]} />
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'About' }]} />
+
+  <Hero
+    tagline="About DHD Sourcing"
+    title="Your On-the-Ground Sourcing Partner in Qingdao, China"
+    subtitle="Founded in 2021 in Qingdao, Shandong, our team of 20 specialists helps global e-commerce sellers, wholesalers, and brands import directly from Chinese factories with confidence."
+    actions={[
+      { variant: 'primary', text: 'Contact Our Team', href: getPermalink('/contact') },
+      { text: 'Explore Services', href: getPermalink('/services') },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1580481072645-022f9a6dbf27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      alt: 'DHD Sourcing workspace in Qingdao, China',
+    }}
+  />
+
+  <Stats
+    stats={[
+      { title: 'Founded', amount: '2021' },
+      { title: 'Team Members', amount: '20' },
+      { title: 'Free Warehousing', amount: '2 Mo.' },
+      { title: 'Pro Service Fee', amount: '$0' },
+    ]}
+  />
+
+  <Content
+    isReversed
+    title="How Our Team Is Structured"
+    items={[
+      {
+        title: 'Sourcing & Negotiation Specialists',
+        description: 'Locate verified manufacturers across Shandong, Zhejiang, Guangdong, and Jiangsu industrial hubs.',
+      },
+      {
+        title: 'Quality Control & Packing Team',
+        description:
+          'Inspect incoming samples and bulk orders under AQL 2.5 standards and handle multi-factory consolidation.',
+      },
+      {
+        title: 'Creative & Logistics Coordinators',
+        description:
+          'Support product photography, custom packaging design, customs documentation, and sea/air/DDP freight.',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80',
+      alt: 'DHD Sourcing team collaborating on supplier orders',
+    }}
+  />
+
+  <Timeline
+    title="Our Journey"
+    items={[
+      {
+        date: '2021',
+        title: 'Founded in Qingdao, Shandong',
+        description: 'Started to help overseas importers bridge language, factory verification, and shipping hurdles.',
+      },
+      {
+        date: '2022–2024',
+        title: 'Expanded Warehousing, QC & FBA Prep',
+        description:
+          'Added dedicated consolidation storage, in-house product photography, and Amazon FBA labeling workflows.',
+      },
+      {
+        date: 'Today',
+        title: '20 Specialists Serving Global Buyers',
+        description:
+          'Supporting Amazon brands, dropshippers, retailers, and enterprises worldwide with transparent Pro & Basic plans.',
+        highlight: true,
+      },
+    ]}
+  />
+
+  <Features2
+    title="Why Clients Choose DHD Sourcing"
+    columns={3}
+    items={[
+      {
+        title: 'Zero Hidden Markups',
+        description: 'Clear unit pricing and transparent fee structure with Pro ($0 fee) and Basic (5%) options.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Quality Accountability',
+        description:
+          'Free AQL 2.5 inspection before final balance payment, plus replacement/compensation under Pro Plan.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Fast Local Communication',
+        description: 'Direct access via email and WhatsApp (+86 171 5607 6767) with English-speaking agents.',
+        icon: 'tabler:brand-whatsapp',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Talk to our Qingdao sourcing team"
+    actions={[{ variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') }]}
+  />
 </Layout>

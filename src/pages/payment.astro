@@ -1,0 +1,88 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Payment Methods & Terms',
+  description:
+    'Learn how payments work with DHD Sourcing: T/T wire transfer, Wise, PayPal for samples, deposit and balance milestones.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Payment Information' }]} />
+
+  <HeroText
+    tagline="Safe & Transparent Billing"
+    title="Payment Methods & Order Milestones"
+    subtitle="Clear payment terms protect your cash flow—never pay 100% upfront before inspection."
+    callToAction={{ text: 'Request Proforma Invoice', href: getPermalink('/contact') }}
+  />
+
+  <Features2
+    title="Accepted Payment Methods"
+    columns={3}
+    items={[
+      {
+        title: 'T/T Bank Wire Transfer',
+        description: 'Recommended for bulk production orders in USD, EUR, or RMB with lowest transaction fees.',
+        icon: 'tabler:building',
+      },
+      {
+        title: 'Wise (TransferWise)',
+        description: 'Fast, low-FX-fee international transfers ideal for small and medium wholesale orders.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'PayPal',
+        description: 'Convenient for sample purchases and small initial orders.',
+        icon: 'tabler:shopping-cart',
+      },
+    ]}
+  />
+
+  <Steps
+    title="Standard Order Payment Schedule"
+    items={[
+      {
+        title: '1. Sample Payment (Upfront)',
+        description: 'Covers sample production and express courier shipping to your address.',
+      },
+      {
+        title: '2. Production Deposit (30%–50%)',
+        description: 'Paid once sample and Proforma Invoice are approved to start factory production.',
+      },
+      {
+        title: '3. Final Balance (After Inspection)',
+        description: 'Remaining balance and shipping cost paid after goods pass AQL 2.5 quality control.',
+      },
+    ]}
+  />
+
+  <FAQs
+    title="Payment FAQ"
+    items={[
+      {
+        title: 'Do I pay factories directly or pay DHD Sourcing?',
+        description:
+          'You pay DHD Sourcing under one consolidated invoice, and we handle domestic RMB settlements with each factory—reducing wire fees and supplier risk.',
+      },
+      {
+        title: 'Do you offer credit payment terms for repeat buyers?',
+        description:
+          'Established repeat clients with consistent order history can apply for tailored payment terms upon review.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Ready to get started?"
+    actions={[{ variant: 'primary', text: 'Contact Our Team', href: getPermalink('/contact') }]}
+  />
+</Layout>
