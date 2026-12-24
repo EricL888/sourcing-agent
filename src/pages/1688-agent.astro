@@ -1,0 +1,212 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: '1688 Sourcing Agent — Buy Directly from 1688.com',
+  description:
+    'Trusted 1688 sourcing agent in Qingdao, China. Overcome language and Alipay barriers, verify real factories, inspect goods with AQL 2.5, consolidate orders, and ship globally.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: getPermalink('/') },
+      { text: 'Services', href: getPermalink('/services') },
+      { text: '1688 Sourcing Agent' },
+    ]}
+  />
+
+  <Hero
+    tagline="1688.com Purchasing & Fulfillment"
+    title="1688 Sourcing Made Simple and Safe"
+    subtitle="Access China's largest wholesale marketplace at real factory prices. DHD Sourcing handles supplier verification, RMB payments, AQL 2.5 inspection, consolidation, and worldwide shipping."
+    actions={[
+      { variant: 'primary', text: 'Send 1688 Links for a Quote', href: '#inquiry', icon: 'tabler:search' },
+      { text: 'Compare Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      alt: 'Sourcing specialist reviewing 1688 supplier links and factory quotes',
+    }}
+  />
+
+  <SocialProof
+    items={[
+      { value: '1688.com', label: 'Direct Factory Access', icon: 'tabler:building-factory' },
+      { value: '$0 / 5%', label: 'Pro & Basic Plans', icon: 'tabler:star' },
+      { value: 'AQL 2.5', label: 'Free Quality Check', icon: 'tabler:shield-check' },
+      { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
+    ]}
+  />
+
+  <Features2
+    tagline="Why Use a 1688 Agent?"
+    title="4 Barriers When Buying on 1688 Yourself — Solved"
+    subtitle="1688.com is built for domestic Chinese trade. Our Qingdao team removes the friction so you buy like a local."
+    columns={2}
+    items={[
+      {
+        title: '1. Chinese-Only Interface & Communication',
+        description:
+          'Most 1688 sellers do not speak English. We negotiate prices, MOQs, materials, and customization specs directly in Chinese.',
+        icon: 'tabler:writing',
+      },
+      {
+        title: '2. Alipay & Domestic RMB Payment Limits',
+        description:
+          '1688 requires Chinese bank accounts or verified Alipay. Pay DHD Sourcing in USD or EUR via T/T, Wise, or PayPal, and we settle in RMB.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: '3. Trading Companies Posing as Factories',
+        description:
+          'Not every 1688 shop is a real manufacturer. We check business licenses, production capacity, and samples to verify true sources.',
+        icon: 'tabler:search',
+      },
+      {
+        title: '4. No Export QC or Multi-Shop Consolidation',
+        description:
+          '1688 sellers ship domestically in thin cartons. We receive orders at our warehouse, run AQL 2.5 inspection, repack, and combine shipments.',
+        icon: 'tabler:package',
+      },
+    ]}
+  />
+
+  <Steps
+    title="How Our 1688 Purchasing Process Works"
+    items={[
+      {
+        title: '1. Send 1688 links or product photos',
+        description:
+          'Share URLs from 1688.com (or product images if you want us to find better suppliers) and your quantity.',
+        icon: 'tabler:send',
+      },
+      {
+        title: '2. Factory check & transparent quote',
+        description:
+          'We confirm stock, real unit prices, customization options, and domestic/international freight estimates.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: '3. Purchasing, warehousing & AQL inspection',
+        description:
+          'We pay the seller in RMB, receive all items in our warehouse, and perform free AQL 2.5 quality checks.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '4. Repacking, labeling & global shipping',
+        description:
+          'Add FNSKU labels or custom boxes if needed, consolidate multi-shop parcels, and ship via sea, air, or DDP.',
+        icon: 'tabler:truck',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80',
+      alt: 'Consolidated 1688 wholesale orders packed for international shipping',
+    }}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Side-by-Side"
+    title="Buying on 1688 Yourself vs. With DHD Sourcing"
+    firstColumnLabel="1688 Purchasing Factor"
+    columns={[
+      { title: 'With DHD Sourcing', subtitle: 'Pro ($0) or Basic (5%)', highlight: true },
+      { title: 'DIY on 1688.com', subtitle: 'Self-managed' },
+    ]}
+    rows={[
+      { label: 'English Support & Negotiation', values: [true, false] },
+      { label: 'International Payment (T/T, Wise, PayPal)', values: [true, 'RMB / Alipay only'] },
+      { label: 'Real Factory Verification', values: [true, false] },
+      { label: 'Multi-Supplier Consolidation', values: ['1–2 months free storage', false] },
+      { label: 'AQL 2.5 Pre-Shipment Inspection', values: ['Included (Free)', false] },
+      { label: 'Private Label, FNSKU & Repacking', values: [true, 'Limited / domestic cartons'] },
+    ]}
+  />
+
+  <Features
+    title="Who Uses Our 1688 Sourcing Service?"
+    columns={3}
+    items={[
+      {
+        title: 'E-Commerce & Market Testing',
+        description:
+          'Test trending SKUs from multiple 1688 suppliers in one consolidated order before committing to high MOQs.',
+        icon: 'tabler:shopping-cart',
+      },
+      {
+        title: 'Amazon FBA & Brand Owners',
+        description:
+          'Turn generic 1688 products into private label goods with custom packaging, inserts, and FNSKU labeling.',
+        icon: 'tabler:brand-amazon',
+      },
+      {
+        title: 'Wholesalers & Retailers',
+        description:
+          'Source dozens of SKUs across different shops, store free in our warehouse, and load a single container.',
+        icon: 'tabler:building-store',
+      },
+    ]}
+  />
+
+  <FAQs
+    title="1688 Sourcing Agent FAQ"
+    schema
+    items={[
+      {
+        title: 'How do your fees work for 1688 orders?',
+        description:
+          'Choose our Pro Plan ($0 service fee when we source and quote the supplier, including 2 months free warehousing and quality compensation) or Basic Plan (5% of product value, minimum $100, when you provide exact 1688 links, with 1 month free warehousing).',
+      },
+      {
+        title: 'Is there a minimum order requirement?',
+        description:
+          'Each product SKU should average at least $500; otherwise, a $25 handling fee applies per product below $500.',
+      },
+      {
+        title: 'Can you verify if a 1688 seller is a real factory?',
+        description:
+          'Yes. We check Chinese business registration, production scope, and sample quality—and can arrange an on-site factory audit when needed.',
+      },
+      {
+        title: 'Can you combine orders from different 1688 stores into one shipment?',
+        description:
+          'Yes. Every 1688 seller ships to our warehouse first. We inspect, consolidate, and repack your goods into one air or sea shipment to save freight.',
+      },
+      {
+        title: 'How do I pay for 1688 orders without a Chinese bank account?',
+        description:
+          'You pay DHD Sourcing in USD or EUR via T/T bank transfer, Wise, or PayPal (for samples), and we pay the 1688 suppliers in RMB.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    title="Send Your 1688 Links for a Free Quote"
+    subtitle="Paste your 1688.com URLs or product descriptions below. We will verify suppliers and reply within 1 business day."
+  />
+
+  <CallToAction
+    title="Ready to source directly from 1688?"
+    subtitle="Stop paying inflated middleman prices—let our Qingdao team buy, inspect, and ship for you."
+    actions={[
+      { variant: 'primary', text: 'Request Free Quote', href: '#inquiry' },
+      { text: 'View Pricing Details', href: getPermalink('/pricing') },
+    ]}
+  />
+</Layout>
