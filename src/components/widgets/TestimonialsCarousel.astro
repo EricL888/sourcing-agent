@@ -1,0 +1,257 @@
+---
+import { Icon } from 'astro-icon/components';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Button from '~/components/ui/Button.astro';
+import Image from '~/components/common/Image.astro';
+import type { Testimonials as Props } from '~/types';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  testimonials = [],
+  callToAction,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
+
+  {
+    testimonials.length > 0 && (
+      <aw-testimonials-carousel
+        class="block"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={title || 'Client testimonials'}
+      >
+        <div class="grid grid-cols-2 items-center gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <div
+            data-aw-track
+            class="relative col-span-2 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 py-2 [scrollbar-width:none] md:col-span-1 md:order-2 [&::-webkit-scrollbar]:hidden"
+          >
+            {testimonials.map(({ title: itemTitle, testimonial, name, job, image, rating, logo }) => (
+              <article
+                data-aw-slide
+                class="flex shrink-0 basis-full snap-start flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 md:basis-[calc(50%-0.75rem)] md:p-8"
+              >
+                {(rating || logo) && (
+                  <div class="flex items-center justify-between gap-4 pb-4">
+                    {rating ? (
+                      <div class="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Icon
+                            name="tabler:star-filled"
+                            class:list={[
+                              'h-4 w-4',
+                              star <= Math.round(rating) ? 'text-amber-400' : 'text-gray-300 dark:text-slate-600',
+                            ]}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <span />
+                    )}
+                    {logo &&
+                      (typeof logo === 'string' ? (
+                        <Icon name={logo} class="h-6 w-auto text-muted" />
+                      ) : (
+                        <Image class="h-6 w-auto" height={24} layout="fixed" format="webp" {...logo} />
+                      ))}
+                  </div>
+                )}
+
+                {itemTitle && <h3 class="pb-4 text-lg font-medium leading-6 text-heading">{itemTitle}</h3>}
+
+                {testimonial && (
+                  <blockquote class="flex-auto">
+                    <p class="leading-relaxed text-muted before:content-['“'] after:content-['”']">{testimonial}</p>
+                  </blockquote>
+                )}
+
+                <hr class="my-5 border-slate-200 dark:border-slate-700" />
+
+                <div class="flex items-center">
+                  {image && (
+                    <div class="h-10 w-10 shrink-0 rounded-full border border-slate-200 dark:border-slate-600">
+                      {typeof image === 'string' ? (
+                        <Fragment set:html={image} />
+                      ) : (
+                        <Image
+                          class="h-10 w-10 min-h-full min-w-full rounded-full border border-slate-200 object-cover dark:border-slate-600"
+                          width={40}
+                          height={40}
+                          layout="fixed"
+                          format="webp"
+                          {...image}
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  <div class:list={['grow', image ? 'ml-3 rtl:ml-0 rtl:mr-3' : '']}>
+                    {name && <p class="text-base font-semibold text-heading">{name}</p>}
+                    {job && <p class="text-xs text-muted">{job}</p>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            data-aw-prev
+            aria-label="Previous testimonial"
+            class="order-2 inline-flex h-11 w-11 items-center justify-center justify-self-end rounded-full border border-gray-300 bg-page text-heading shadow-sm transition hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-600 md:order-1"
+          >
+            <Icon name="tabler:chevron-left" class="h-5 w-5 rtl:rotate-180" />
+          </button>
+
+          <button
+            type="button"
+            data-aw-next
+            aria-label="Next testimonial"
+            class="order-3 inline-flex h-11 w-11 items-center justify-center justify-self-start rounded-full border border-gray-300 bg-page text-heading shadow-sm transition hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-600 md:order-3"
+          >
+            <Icon name="tabler:chevron-right" class="h-5 w-5 rtl:rotate-180" />
+          </button>
+        </div>
+
+        {testimonials.length > 1 && (
+          <div class="mt-6 flex items-center justify-center gap-2" data-aw-dots>
+            {testimonials.map((_, index) => (
+              <button
+                type="button"
+                data-aw-dot={index}
+                data-active={index === 0 ? '' : undefined}
+                aria-label={`Go to testimonial ${index + 1}`}
+                aria-current={index === 0 ? 'true' : 'false'}
+                class="h-2.5 w-2.5 cursor-pointer rounded-full bg-gray-300 transition-all hover:bg-primary/60 data-[active]:w-6 data-[active]:bg-primary dark:bg-slate-600"
+              />
+            ))}
+          </div>
+        )}
+      </aw-testimonials-carousel>
+    )
+  }
+
+  {
+    callToAction && (
+      <div class="mx-auto mt-8 flex w-fit justify-center font-medium md:mt-12">
+        <Button {...callToAction} />
+      </div>
+    )
+  }
+</WidgetWrapper>
+
+<script>
+  class AwTestimonialsCarousel extends HTMLElement {
+    private track: HTMLElement | null = null;
+    private slides: HTMLElement[] = [];
+    private dots: HTMLButtonElement[] = [];
+    private rafId = 0;
+
+    private getStep(): number {
+      if (!this.track || this.slides.length === 0) return 0;
+      const styles = window.getComputedStyle(this.track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      return this.slides[0].getBoundingClientRect().width + gap;
+    }
+
+    private getMaxScroll(): number {
+      if (!this.track) return 0;
+      return Math.max(0, this.track.scrollWidth - this.track.clientWidth);
+    }
+
+    private getBehavior(): ScrollBehavior {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
+    private syncDots = () => {
+      if (!this.track || this.dots.length === 0) return;
+      const step = this.getStep();
+      if (step <= 0) return;
+      const maxScroll = this.getMaxScroll();
+      const maxStop = Math.min(this.dots.length - 1, Math.round(maxScroll / step));
+      const activeIndex =
+        this.track.scrollLeft >= maxScroll - 4
+          ? maxStop
+          : Math.min(maxStop, Math.max(0, Math.round(this.track.scrollLeft / step)));
+
+      this.dots.forEach((dot, index) => {
+        dot.hidden = index > maxStop;
+        const active = index === activeIndex;
+        dot.toggleAttribute('data-active', active);
+        dot.setAttribute('aria-current', String(active));
+      });
+    };
+
+    private onScroll = () => {
+      if (this.rafId) return;
+      this.rafId = window.requestAnimationFrame(() => {
+        this.rafId = 0;
+        this.syncDots();
+      });
+    };
+
+    private moveBy = (direction: -1 | 1) => {
+      if (!this.track) return;
+      const step = this.getStep();
+      if (step <= 0) return;
+      const maxScroll = this.getMaxScroll();
+      const behavior = this.getBehavior();
+
+      if (direction === 1) {
+        if (this.track.scrollLeft >= maxScroll - 4) {
+          this.track.scrollTo({ left: 0, behavior });
+        } else {
+          this.track.scrollTo({ left: Math.min(maxScroll, this.track.scrollLeft + step), behavior });
+        }
+      } else if (this.track.scrollLeft <= 4) {
+        this.track.scrollTo({ left: maxScroll, behavior });
+      } else {
+        this.track.scrollTo({ left: Math.max(0, this.track.scrollLeft - step), behavior });
+      }
+    };
+
+    connectedCallback() {
+      this.track = this.querySelector<HTMLElement>('[data-aw-track]');
+      if (!this.track) return;
+      this.slides = Array.from(this.querySelectorAll<HTMLElement>('[data-aw-slide]'));
+      this.dots = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-aw-dot]'));
+
+      this.querySelector('[data-aw-prev]')?.addEventListener('click', () => this.moveBy(-1));
+      this.querySelector('[data-aw-next]')?.addEventListener('click', () => this.moveBy(1));
+
+      this.dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          if (!this.track) return;
+          const index = Number(dot.dataset.awDot ?? 0);
+          const step = this.getStep();
+          const maxScroll = this.getMaxScroll();
+          this.track.scrollTo({ left: Math.min(maxScroll, Math.max(0, index * step)), behavior: this.getBehavior() });
+        });
+      });
+
+      this.track.addEventListener('scroll', this.onScroll, { passive: true });
+      window.addEventListener('resize', this.syncDots);
+      this.syncDots();
+    }
+
+    disconnectedCallback() {
+      this.track?.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.syncDots);
+      if (this.rafId) window.cancelAnimationFrame(this.rafId);
+    }
+  }
+
+  if (!customElements.get('aw-testimonials-carousel')) {
+    customElements.define('aw-testimonials-carousel', AwTestimonialsCarousel);
+  }
+</script>

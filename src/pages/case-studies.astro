@@ -3,7 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Projects from '~/components/widgets/Projects.astro';
-import Testimonials from '~/components/widgets/Testimonials.astro';
+import TestimonialsCarousel from '~/components/widgets/TestimonialsCarousel.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 
@@ -63,29 +63,32 @@ const metadata = {
     ]}
   />
 
-  <Testimonials
+  <TestimonialsCarousel
     title="Client Reviews"
     testimonials={[
       {
         testimonial:
-          'Having a dedicated Qingdao team check samples and manage factory timelines saved us months of trial and error.',
-        rating: 5,
-        name: 'Sarah T.',
-        job: 'Retail Buyer, Canada (Sample)',
+          "Working with DHD Sourcing has been a great experience. Marc is reliable, attentive to product quality, and always provides honest feedback. It's great to have a sourcing partner we can trust. Highly recommended!",
+        name: 'Iconic Retail',
+        job: 'Retail Business Owner',
       },
       {
         testimonial:
-          'Their consolidation warehouse allowed us to mix 8 SKUs from 4 provinces into one smooth sea shipment.',
-        rating: 5,
-        name: 'Mark L.',
-        job: 'Wholesale Distributor, Germany (Sample)',
+          "I've worked with DHD Sourcing for over a year, and Christina has always been reliable and helpful. We've completed three orders this year, and I'm looking forward to continuing our partnership.",
+        name: 'Bilal Mussa',
+        job: 'E-commerce Business Owner',
       },
       {
         testimonial:
-          'Studio product photos cost a fraction of local agency rates and were ready before our container even arrived.',
-        rating: 5,
-        name: 'Kevin W.',
-        job: 'Shopify Brand Founder, USA (Sample)',
+          "DHD Sourcing helped me quickly find a new factory when my original supplier faced production delays. Their production follow-up and quality control saved me time and money. I'm very happy with the results!",
+        name: 'Steve',
+        job: 'Founder of MyWifeQuitHerJob',
+      },
+      {
+        testimonial:
+          "I've worked with DHD Sourcing for several years. Sarah provides excellent communication and helps me source quality products at competitive prices. From sourcing and packing to shipping arrangements, they handle everything and save me so much time.",
+        name: 'Janelle Thompson',
+        job: 'Online Store Owner',
       },
     ]}
   />

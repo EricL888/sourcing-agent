@@ -8,7 +8,7 @@ import Steps from '~/components/widgets/Steps.astro';
 import Comparison from '~/components/widgets/Comparison.astro';
 import Projects from '~/components/widgets/Projects.astro';
 import Content from '~/components/widgets/Content.astro';
-import Testimonials from '~/components/widgets/Testimonials.astro';
+import TestimonialsCarousel from '~/components/widgets/TestimonialsCarousel.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -314,44 +314,34 @@ const orgSchema = {
     ]}
   />
 
-  <Testimonials
+  <TestimonialsCarousel
     id="testimonials"
     tagline="Client Feedback"
     title="Trusted by Importers & E-Commerce Brands"
-    subtitle="Sample feedback layout—replace with verified reviews from your own clients."
     testimonials={[
       {
         testimonial:
-          'DHD Sourcing helped us consolidate three separate factory orders and caught a labeling error before shipping to Amazon FBA. Huge relief having a team on the ground.',
-        rating: 5,
-        name: 'Daniel M.',
-        job: 'Amazon Brand Owner, USA (Sample)',
-        image: {
-          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
-          alt: 'Client portrait',
-        },
+          "Working with DHD Sourcing has been a great experience. Marc is reliable, attentive to product quality, and always provides honest feedback. It's great to have a sourcing partner we can trust. Highly recommended!",
+        name: 'Iconic Retail',
+        job: 'Retail Business Owner',
       },
       {
         testimonial:
-          'Transparent pricing and fast replies. Using the Pro Plan saved us from paying extra agent commissions while still getting full AQL inspection reports.',
-        rating: 5,
-        name: 'Hannah K.',
-        job: 'E-Commerce Founder, UK (Sample)',
-        image: {
-          src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-          alt: 'Client portrait',
-        },
+          "I've worked with DHD Sourcing for over a year, and Christina has always been reliable and helpful. We've completed three orders this year, and I'm looking forward to continuing our partnership.",
+        name: 'Bilal Mussa',
+        job: 'E-commerce Business Owner',
       },
       {
         testimonial:
-          'We already had our own supplier in Shandong but needed someone to manage quality checks and container loading. The Basic Plan worked smoothly.',
-        rating: 5,
-        name: 'Lucas R.',
-        job: 'Wholesale Importer, Australia (Sample)',
-        image: {
-          src: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
-          alt: 'Client portrait',
-        },
+          "DHD Sourcing helped me quickly find a new factory when my original supplier faced production delays. Their production follow-up and quality control saved me time and money. I'm very happy with the results!",
+        name: 'Steve',
+        job: 'Founder of MyWifeQuitHerJob',
+      },
+      {
+        testimonial:
+          "I've worked with DHD Sourcing for several years. Sarah provides excellent communication and helps me source quality products at competitive prices. From sourcing and packing to shipping arrangements, they handle everything and save me so much time.",
+        name: 'Janelle Thompson',
+        job: 'Online Store Owner',
       },
     ]}
   />
