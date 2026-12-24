@@ -49,7 +49,13 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) =>
+        !page.includes('/thank-you') &&
+        !page.includes('/decapcms') &&
+        !page.includes('/tag/') &&
+        !page.includes('/affiliates'),
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

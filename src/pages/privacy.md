@@ -3,7 +3,7 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: June 1, 2023
+_Last updated_: December 24, 2026
 
 DHD Sourcing ("we", "our", or "us") is committed to protecting the privacy and commercial confidentiality of visitors, clients, and business partners who access our website or use our China sourcing, quality control, warehousing, and logistics services.
 

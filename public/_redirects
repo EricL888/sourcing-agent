@@ -1,0 +1,4 @@
+# 仅保留新站自身的重复占位页重定向
+# GSC 显示旧站外部链接为 0，旧 EV 汽配 URL 一律自然返回 404，加速彻底去旧索引
+/cases /case-studies 301
+/cases/ /case-studies 301

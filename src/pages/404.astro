@@ -1,23 +1,29 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
-const title = `Error 404`;
+const metadata = {
+  title: 'Page Not Found (404)',
+  description:
+    'The page you are looking for has been moved or removed. Explore DHD Sourcing services and product categories.',
+  robots: { index: false, follow: true },
+};
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But don't worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
+<Layout metadata={metadata}>
+  <section class="flex items-center py-20 px-4">
+    <div class="container flex flex-col items-center justify-center mx-auto text-center max-w-2xl">
+      <p class="mb-4 font-bold text-8xl text-primary">404</p>
+      <h1 class="text-3xl font-bold font-heading md:text-4xl text-heading">Page Not Found</h1>
+      <p class="mt-4 mb-8 text-lg text-muted">
+        This page may have been removed or moved during our site update. Explore our China sourcing services or contact
+        our team directly.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href={getHomePermalink()} class="btn-primary">Back to Home</a>
+        <a href={getPermalink('/services')} class="btn-secondary">Explore Services</a>
+        <a href={getPermalink('/products')} class="btn-secondary">Product Categories</a>
+        <a href={getPermalink('/contact')} class="btn-secondary">Get a Quote</a>
       </div>
     </div>
   </section>

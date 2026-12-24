@@ -23,13 +23,27 @@ const orgSchema = {
   '@type': 'Organization',
   name: BRAND,
   url: SITE?.site,
+  logo: new URL('/favicon.svg', SITE?.site).toString(),
+  description:
+    'Qingdao-based China sourcing agent providing supplier verification, 1688 purchasing, private label customization, AQL 2.5 quality inspection, warehousing, Amazon FBA prep, and global shipping.',
+  foundingDate: '2021',
   email: 'eric@dhd-mfg.com',
+  telephone: '+86-171-5607-6767',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Qingdao',
     addressRegion: 'Shandong',
     addressCountry: 'CN',
   },
+  areaServed: 'Worldwide',
+  knowsAbout: [
+    'China Sourcing Agent',
+    '1688 Sourcing',
+    'Private Label Manufacturing',
+    'AQL 2.5 Quality Inspection',
+    'Amazon FBA Prep',
+    'Cargo Consolidation',
+  ],
 };
 ---
 

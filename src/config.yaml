@@ -1,6 +1,6 @@
 site:
   name: DHD Sourcing
-  site: 'https://dhdsourcing.com'
+  site: 'https://dhd-mfg.com'
   base: '/'
   trailingSlash: false
 
