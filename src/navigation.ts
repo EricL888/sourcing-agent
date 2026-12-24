@@ -37,6 +37,7 @@ export const footerData = {
       title: 'Services',
       links: [
         { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
+        { text: '1688 Sourcing Agent', href: getPermalink('/1688-agent') },
         { text: 'Quality Control', href: getPermalink('/services/quality-control') },
         { text: 'Private Label', href: getPermalink('/services/private-label') },
         { text: 'Product Development', href: getPermalink('/services/product-development') },

@@ -86,10 +86,11 @@ const metadata = {
         href: getPermalink('/services/photography-design'),
       },
       {
-        title: '20+ Product Categories',
-        description: 'See all industrial clusters and product lines we help global importers source across China.',
-        icon: 'tabler:layers-union',
-        href: getPermalink('/products'),
+        title: '1688 Sourcing Agent',
+        description:
+          'Buy directly from 1688.com factories with RMB settlement, factory verification, AQL 2.5 QC, and consolidation.',
+        icon: 'tabler:building-factory',
+        href: getPermalink('/1688-agent'),
       },
     ]}
   />
@@ -118,6 +119,9 @@ const metadata = {
   <CallToAction
     title="Need a custom sourcing solution?"
     subtitle="Tell us what products or services you need and we will prepare a tailored plan."
-    actions={[{ variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') }]}
+    actions={[
+      { variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') },
+      { text: 'Browse 20+ Categories', href: getPermalink('/products') },
+    ]}
   />
 </Layout>
