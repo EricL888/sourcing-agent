@@ -30,3 +30,7 @@
 - [About](https://dhd-mfg.com/about)
 - [Contact](https://dhd-mfg.com/contact)
 - [Blog](https://dhd-mfg.com/blog)
+
+## Sourcing Guides
+- [How to Import Products from China](https://dhd-mfg.com/blog/how-to-import-from-china)
+- [AQL 2.5 vs. 1-by-1 Inspection Guide](https://dhd-mfg.com/blog/quality-control-inspection-guide)

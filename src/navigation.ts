@@ -6,6 +6,7 @@ export const headerData = {
       text: 'Services',
       links: [
         { text: 'All Services', href: getPermalink('/services') },
+        { text: '1688 Sourcing Agent', href: getPermalink('/1688-agent') },
         { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
         { text: 'Quality Control & Inspection', href: getPermalink('/services/quality-control') },
         { text: 'Private Label & Packaging', href: getPermalink('/services/private-label') },

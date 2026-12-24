@@ -71,8 +71,15 @@ const articleSchema = {
   description: post.excerpt,
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
-  ...(post.author ? { author: { '@type': 'Person', name: post.author } } : {}),
-  publisher: { '@type': 'Organization', name: SITE?.name },
+  ...(post.author
+    ? { author: { '@type': post.author.toLowerCase().includes('team') ? 'Organization' : 'Person', name: post.author } }
+    : {}),
+  publisher: {
+    '@type': 'Organization',
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: { '@type': 'ImageObject', url: new URL('/logo.png', SITE?.site).toString() },
+  },
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),
   ...(post.category ? { articleSection: post.category.title } : {}),
   ...(post.tags?.length ? { keywords: post.tags.map((tag) => tag.title).join(', ') } : {}),

@@ -25,6 +25,7 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 
 export default defineConfig({
   output: 'static',
+  build: { format: 'file' },
 
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
@@ -54,7 +55,9 @@ export default defineConfig({
         !page.includes('/thank-you') &&
         !page.includes('/decapcms') &&
         !page.includes('/tag/') &&
-        !page.includes('/affiliates'),
+        !page.includes('/category/') &&
+        !page.includes('/affiliates') &&
+        !page.includes('/404'),
     }),
     mdx(),
     icon({

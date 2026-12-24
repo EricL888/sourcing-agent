@@ -43,7 +43,7 @@ const field =
         <input class={field} name="country" placeholder="Destination Country" aria-label="Country" />
       </div>
 
-      <select class={field} name="service" aria-label="Service needed">
+      <select class={field} name="service" aria-label="Service needed" data-inquiry-select>
         <option value="Find new suppliers (Pro Plan)">Find new suppliers (Pro Plan - $0 fee)</option>
         <option value="Manage my existing suppliers (Basic Plan)">Manage my existing suppliers (Basic Plan - 5%)</option
         >
@@ -70,3 +70,11 @@ const field =
     </form>
   </div>
 </section>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-select-service]');
+    const s = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
+    if (t?.dataset.selectService && s) s.value = t.dataset.selectService;
+  });
+</script>

@@ -18,12 +18,19 @@ import { getPermalink } from '~/utils/permalinks';
 
 const BRAND = SITE?.name || 'DHD Sourcing';
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: BRAND,
+  url: SITE?.site,
+};
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: BRAND,
   url: SITE?.site,
-  logo: new URL('/favicon.svg', SITE?.site).toString(),
+  logo: new URL('/logo.png', SITE?.site).toString(),
   description:
     'Qingdao-based China sourcing agent providing supplier verification, 1688 purchasing, private label customization, AQL 2.5 quality inspection, warehousing, Amazon FBA prep, and global shipping.',
   foundingDate: '2021',
@@ -48,19 +55,30 @@ const orgSchema = {
 ---
 
 <Layout metadata={{ title: `China Sourcing Agent | ${BRAND}`, ignoreTitleTemplate: true }}>
-  <StructuredData slot="head" schema={orgSchema} />
+  <StructuredData slot="head" schema={[websiteSchema, orgSchema]} />
 
   <Hero
     tagline="Qingdao-Based China Sourcing Agent"
     title="China Sourcing Made Easier and Safer"
     subtitle={`${BRAND} helps you find verified factories, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
     actions={[
-      { variant: 'primary', text: 'Find New Suppliers', href: '#inquiry', icon: 'tabler:search' },
-      { text: 'Manage My Suppliers', href: '#inquiry', icon: 'tabler:building-factory' },
+      {
+        variant: 'primary',
+        text: 'Find New Suppliers',
+        href: '#inquiry',
+        icon: 'tabler:search',
+        'data-select-service': 'Find new suppliers (Pro Plan)',
+      },
+      {
+        text: 'Manage My Suppliers',
+        href: '#inquiry',
+        icon: 'tabler:building-factory',
+        'data-select-service': 'Manage my existing suppliers (Basic Plan)',
+      },
     ]}
     image={{
       src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80',
-      alt: 'DHD Sourcing team coordinating China supplier quotes and production orders',
+      alt: 'Laptops on a desk during supplier sourcing work',
     }}
   />
 
@@ -188,12 +206,20 @@ const orgSchema = {
         title: 'Pro Plan',
         subtitle: '$0 Service Fee',
         highlight: true,
-        callToAction: { text: 'Start with Pro Plan', href: '#inquiry' },
+        callToAction: {
+          text: 'Start with Pro Plan',
+          href: '#inquiry',
+          'data-select-service': 'Find new suppliers (Pro Plan)',
+        },
       },
       {
         title: 'Basic Plan',
         subtitle: '5% (Min. $100 / order)',
-        callToAction: { text: 'Start with Basic Plan', href: '#inquiry' },
+        callToAction: {
+          text: 'Start with Basic Plan',
+          href: '#inquiry',
+          'data-select-service': 'Manage my existing suppliers (Basic Plan)',
+        },
       },
     ]}
     rows={[
