@@ -2,15 +2,13 @@
 import { ANALYTICS } from 'site:config';
 
 const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
-const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
-const scriptType = partytown ? 'text/partytown' : undefined;
 ---
 
-{id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
+{id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />}
 
 {
   id && (
-    <script is:inline id="ga-init" data-id={id} type={scriptType}>
+    <script is:inline id="ga-init" data-id={id}>
       (function () {
         const el = document.getElementById('ga-init');
         const gaId = el && el.dataset ? el.dataset.id : '';

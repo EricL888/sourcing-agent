@@ -65,6 +65,7 @@ analytics:
   vendors:
     googleAnalytics:
       id: 'G-QV9GLHZZDP'
+      partytown: false
 
 ui:
   theme: 'system'
