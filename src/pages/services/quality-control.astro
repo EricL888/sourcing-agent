@@ -28,7 +28,10 @@ const metadata = {
     tagline="Risk Protection"
     title="China Quality Control & Factory Audits"
     subtitle="Never pay final balance blindly. Our trained inspectors check product appearance, function, dimensions, and packaging before shipment."
-    callToAction={{ text: 'Book an Inspection', href: getPermalink('/contact') }}
+    callToAction={{
+      text: 'Book an Inspection',
+      href: getPermalink('/contact') + '?service=Quality%20Control%20/%20Factory%20Audit#inquiry',
+    }}
     callToAction2={{ text: 'View Pricing', href: getPermalink('/pricing') }}
   />
 
@@ -81,6 +84,12 @@ const metadata = {
 
   <CallToAction
     title="Protect your next China shipment"
-    actions={[{ variant: 'primary', text: 'Request Quality Control', href: getPermalink('/contact') }]}
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Request Quality Control',
+        href: getPermalink('/contact') + '?service=Quality%20Control%20/%20Factory%20Audit#inquiry',
+      },
+    ]}
   />
 </Layout>

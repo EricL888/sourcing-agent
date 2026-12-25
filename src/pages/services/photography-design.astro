@@ -27,7 +27,10 @@ const metadata = {
     tagline="Creative Studio in China"
     title="Product Photography, Video & Packaging Design"
     subtitle="Get listing-ready visuals before your bulk cargo even leaves China—saving shipping costs and weeks of launch time."
-    callToAction={{ text: 'Request Media & Design', href: getPermalink('/contact') }}
+    callToAction={{
+      text: 'Request Media & Design',
+      href: getPermalink('/contact') + '?service=Product%20Photography%20%26%20Design#inquiry',
+    }}
   />
 
   <Features2
@@ -54,6 +57,12 @@ const metadata = {
 
   <CallToAction
     title="Prepare your product launch visuals early"
-    actions={[{ variant: 'primary', text: 'Book Photography or Design', href: getPermalink('/contact') }]}
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Book Photography or Design',
+        href: getPermalink('/contact') + '?service=Product%20Photography%20%26%20Design#inquiry',
+      },
+    ]}
   />
 </Layout>

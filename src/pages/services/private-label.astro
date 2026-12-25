@@ -27,7 +27,10 @@ const metadata = {
     tagline="Brand Customization"
     title="Private Label & Custom Packaging Services"
     subtitle="Turn generic wholesale products into a recognizable retail or Amazon brand with flexible MOQs and factory-level printing."
-    callToAction={{ text: 'Customize Your Product', href: getPermalink('/contact') }}
+    callToAction={{
+      text: 'Customize Your Product',
+      href: getPermalink('/contact') + '?service=Private%20Label%20%26%20Custom%20Packaging#inquiry',
+    }}
     callToAction2={{ text: 'Packaging Design Service', href: getPermalink('/services/photography-design') }}
   />
 
@@ -61,6 +64,12 @@ const metadata = {
 
   <CallToAction
     title="Launch your private label line from China"
-    actions={[{ variant: 'primary', text: 'Get Customization Quote', href: getPermalink('/contact') }]}
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Get Customization Quote',
+        href: getPermalink('/contact') + '?service=Private%20Label%20%26%20Custom%20Packaging#inquiry',
+      },
+    ]}
   />
 </Layout>

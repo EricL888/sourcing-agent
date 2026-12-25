@@ -46,7 +46,10 @@ const metadata = {
           { description: 'Replacement or compensation for quality issues' },
           { description: '2 months free warehousing in China' },
         ],
-        callToAction: { text: 'Start with Pro Plan', href: getPermalink('/contact') },
+        callToAction: {
+          text: 'Start with Pro Plan',
+          href: getPermalink('/contact') + '?service=Find%20new%20suppliers%20%28Pro%20Plan%29#inquiry',
+        },
       },
       {
         title: 'Basic Plan',
@@ -61,7 +64,10 @@ const metadata = {
           { description: 'Quality losses borne by you or your supplier' },
           { description: '1 month free warehousing in China' },
         ],
-        callToAction: { text: 'Start with Basic Plan', href: getPermalink('/contact') },
+        callToAction: {
+          text: 'Start with Basic Plan',
+          href: getPermalink('/contact') + '?service=Manage%20my%20existing%20suppliers%20%28Basic%20Plan%29#inquiry',
+        },
       },
     ]}
   />

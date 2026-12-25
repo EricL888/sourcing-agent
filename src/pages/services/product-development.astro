@@ -27,7 +27,10 @@ const metadata = {
     tagline="OEM / ODM Manufacturing"
     title="New Product Development & Custom Tooling"
     subtitle="Bring original product concepts from sketches or 3D files into scalable mass manufacturing with NDA protection and tooling oversight."
-    callToAction={{ text: 'Discuss Your Project', href: getPermalink('/contact') }}
+    callToAction={{
+      text: 'Discuss Your Project',
+      href: getPermalink('/contact') + '?service=Product%20Development%20%28OEM/ODM%29#inquiry',
+    }}
   />
 
   <Steps
@@ -59,6 +62,12 @@ const metadata = {
 
   <CallToAction
     title="Have a new product idea?"
-    actions={[{ variant: 'primary', text: 'Send Specs for Assessment', href: getPermalink('/contact') }]}
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Send Specs for Assessment',
+        href: getPermalink('/contact') + '?service=Product%20Development%20%28OEM/ODM%29#inquiry',
+      },
+    ]}
   />
 </Layout>

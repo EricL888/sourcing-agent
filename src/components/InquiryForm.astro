@@ -50,6 +50,8 @@ const field =
         <option value="Private Label & Custom Packaging">Private Label & Custom Packaging</option>
         <option value="Quality Control / Factory Audit">Quality Control / Factory Audit</option>
         <option value="Amazon FBA Prep & Shipping">Amazon FBA Prep & Shipping</option>
+        <option value="Product Development (OEM/ODM)">Product Development (OEM/ODM)</option>
+        <option value="Shipping & Consolidation">Shipping & Consolidation</option>
         <option value="Dropshipping Fulfillment">Dropshipping Fulfillment</option>
         <option value="Product Photography & Design">Product Photography & Design</option>
       </select>
@@ -76,5 +78,12 @@ const field =
     const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-select-service]');
     const s = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
     if (t?.dataset.selectService && s) s.value = t.dataset.selectService;
+  });
+
+  // Preselect the service passed in the URL, e.g. /contact?service=...
+  document.addEventListener('astro:page-load', () => {
+    const wanted = new URLSearchParams(location.search).get('service');
+    const select = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
+    if (select && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted!;
   });
 </script>

@@ -28,7 +28,10 @@ const metadata = {
     tagline="Core Service"
     title="Supplier Sourcing, 1688 Purchasing & Production Follow-Up"
     subtitle="Skip unreliable middlemen. We identify real manufacturers across China, negotiate transparent factory prices, and oversee every production milestone."
-    callToAction={{ text: 'Start Sourcing', href: getPermalink('/contact') }}
+    callToAction={{
+      text: 'Start Sourcing',
+      href: getPermalink('/contact') + '?service=Find%20new%20suppliers%20%28Pro%20Plan%29#inquiry',
+    }}
     callToAction2={{ text: 'Compare Plans', href: getPermalink('/pricing') }}
   />
 
@@ -78,6 +81,12 @@ const metadata = {
 
   <CallToAction
     title="Ready to get factory-direct quotes?"
-    actions={[{ variant: 'primary', text: 'Send Your Product Request', href: getPermalink('/contact') }]}
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Send Your Product Request',
+        href: getPermalink('/contact') + '?service=Find%20new%20suppliers%20%28Pro%20Plan%29#inquiry',
+      },
+    ]}
   />
 </Layout>
