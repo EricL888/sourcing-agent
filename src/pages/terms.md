@@ -1,5 +1,6 @@
 ---
 title: 'Terms of Service'
+description: 'Review DHD Sourcing service terms covering quotations, Pro & Basic plans, quality inspection, warehousing, payments, and shipping.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

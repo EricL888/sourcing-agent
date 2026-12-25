@@ -1,5 +1,6 @@
 ---
 title: 'Privacy Policy'
+description: 'Read how DHD Sourcing collects, protects, and uses inquiry, product specification, and business contact information.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

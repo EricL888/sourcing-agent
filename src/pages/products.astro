@@ -128,7 +128,7 @@ const categories = [
     columns={4}
     items={categories.map((cat) => ({
       ...cat,
-      href: getPermalink('/contact'),
+      href: `${getPermalink('/contact')}?category=${encodeURIComponent(cat.title)}#inquiry`,
     }))}
   />
 

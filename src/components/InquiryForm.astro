@@ -51,13 +51,33 @@ const serviceOptions = [
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <input class={field} name="name" placeholder="Your Name *" aria-label="Name" required />
-        <input class={field} name="email" type="email" placeholder="Work Email *" aria-label="Email" required />
+        <input class={field} name="name" autocomplete="name" placeholder="Your Name *" aria-label="Name" required />
+        <input
+          class={field}
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="Work Email *"
+          aria-label="Email"
+          required
+        />
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <input class={field} name="phone" placeholder="Phone / WhatsApp" aria-label="Phone or WhatsApp" />
-        <input class={field} name="country" placeholder="Destination Country" aria-label="Country" />
+        <input
+          class={field}
+          name="phone"
+          autocomplete="tel"
+          placeholder="Phone / WhatsApp"
+          aria-label="Phone or WhatsApp"
+        />
+        <input
+          class={field}
+          name="country"
+          autocomplete="country-name"
+          placeholder="Destination Country"
+          aria-label="Country"
+        />
       </div>
 
       <select class={field} name="service" aria-label="Service needed" data-inquiry-select>
@@ -152,7 +172,9 @@ const serviceOptions = [
   });
 
   const syncAndResetForms = () => {
-    const wanted = new URLSearchParams(location.search).get('service');
+    const params = new URLSearchParams(location.search);
+    const wanted = params.get('service');
+    const category = params.get('category');
     document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]').forEach((form) => {
       delete form.dataset.submitting;
 
@@ -175,6 +197,11 @@ const serviceOptions = [
       const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');
       if (select && wanted && Array.from(select.options).some((o) => o.value === wanted)) {
         select.value = wanted;
+      }
+
+      const textarea = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+      if (category && textarea && !textarea.value.trim()) {
+        textarea.value = `Product category: ${category}\n`;
       }
     });
   };
