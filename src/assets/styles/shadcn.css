@@ -6,12 +6,12 @@
  * `--foreground`, `--card`, `--border` or `--ring`, exposed to Tailwind as
  * `bg-background`, `text-foreground`, `border-border`, `ring-ring`, etc.
  *
- * This file derives those variables from AstroWind's own `--aw-*` tokens
- * (see `src/components/CustomStyles.astro`), so re-theming AstroWind also
+ * This file derives those variables from the theme's own `--aw-*` tokens
+ * (see `src/components/CustomStyles.astro`), so re-theming the theme also
  * re-themes any shadcn-style component you drop in. Dark mode works through
- * the same `.dark` class AstroWind already toggles.
+ * the same `.dark` class the theme already toggles.
  *
- * Three names collide with existing AstroWind tokens and keep AstroWind's
+ * Three names collide with existing the theme tokens and keep the theme's
  * meaning: `primary`, `secondary` and `accent` are brand colours here (in
  * shadcn `secondary`/`accent` are subtle surfaces), and `muted` is a text
  * colour (`text-muted`) rather than a surface. Their `-foreground` pairs are
@@ -65,7 +65,7 @@
 
 /*
  * Expose the variables as Tailwind theme tokens. `primary`, `secondary`,
- * `accent` and `muted` are intentionally omitted: AstroWind already defines
+ * `accent` and `muted` are intentionally omitted: the theme already defines
  * them in `tailwind.css`.
  */
 @theme inline {
@@ -101,7 +101,7 @@
 
 /*
  * shadcn's `--radius` scale is NOT mapped onto Tailwind's `rounded-*` scale on
- * purpose: doing so would change the radius of every existing AstroWind
+ * purpose: doing so would change the radius of every existing the theme
  * component. `--radius` is still defined above for components that read it
  * directly.
  */

@@ -1,6 +1,6 @@
 services:
-  astrowind:
+  dhd-sourcing:
     build: .
-    container_name: astrowind
+    container_name: dhd-sourcing
     ports:
       - 8080:8080
