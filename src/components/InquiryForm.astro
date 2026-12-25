@@ -5,18 +5,34 @@ export interface Props {
   id?: string;
   title?: string;
   subtitle?: string;
+  defaultService?: string;
 }
 
 const {
   id = 'inquiry',
   title = 'Send us your sourcing request',
   subtitle = 'Share your product details, target price, or supplier requirements. Our team in China will reply within 1 business day.',
+  defaultService = 'Find new suppliers (Pro Plan)',
 } = Astro.props;
 
-const FORM_KEY = '4142ee29-8e27-4e13-b2f0-0e4649f619b4'; // Replace with your Web3Forms Access Key
+const FORM_KEY = '4142ee29-8e27-4e13-b2f0-0e4649f619b4';
 const redirectUrl = String(getCanonical('/thank-you'));
+const sourcePage = Astro.url.pathname || '/';
 const field =
   'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-default';
+
+const serviceOptions = [
+  { value: 'Find new suppliers (Pro Plan)', label: 'Find new suppliers (Pro Plan - $0 fee)' },
+  { value: 'Manage my existing suppliers (Basic Plan)', label: 'Manage my existing suppliers (Basic Plan - 5%)' },
+  { value: '1688 Sourcing', label: '1688.com Sourcing & Purchasing' },
+  { value: 'Private Label & Custom Packaging', label: 'Private Label & Custom Packaging' },
+  { value: 'Quality Control / Factory Audit', label: 'Quality Control / Factory Audit' },
+  { value: 'Amazon FBA Prep & Shipping', label: 'Amazon FBA Prep & Shipping' },
+  { value: 'Product Development (OEM/ODM)', label: 'Product Development (OEM/ODM)' },
+  { value: 'Shipping & Consolidation', label: 'Shipping & Consolidation' },
+  { value: 'Dropshipping Fulfillment', label: 'Dropshipping Fulfillment' },
+  { value: 'Product Photography & Design', label: 'Product Photography & Design' },
+];
 ---
 
 <section id={id} class="mx-auto max-w-2xl px-4 py-16 scroll-mt-20">
@@ -26,10 +42,11 @@ const field =
       {subtitle && <p class="mt-2 text-muted">{subtitle}</p>}
     </div>
 
-    <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4">
+    <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4" data-inquiry-form>
       <input type="hidden" name="access_key" value={FORM_KEY} />
-      <input type="hidden" name="subject" value="New Sourcing Inquiry - DHD Sourcing" />
+      <input type="hidden" name="subject" value="New Sourcing Inquiry - DHD Sourcing" data-inquiry-subject />
       <input type="hidden" name="from_name" value="DHD Sourcing Website" />
+      <input type="hidden" name="source_page" value={sourcePage} data-inquiry-source />
       <input type="hidden" name="redirect" value={redirectUrl} />
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -44,16 +61,13 @@ const field =
       </div>
 
       <select class={field} name="service" aria-label="Service needed" data-inquiry-select>
-        <option value="Find new suppliers (Pro Plan)">Find new suppliers (Pro Plan - $0 fee)</option>
-        <option value="Manage my existing suppliers (Basic Plan)">Manage my existing suppliers (Basic Plan - 5%)</option
-        >
-        <option value="Private Label & Custom Packaging">Private Label & Custom Packaging</option>
-        <option value="Quality Control / Factory Audit">Quality Control / Factory Audit</option>
-        <option value="Amazon FBA Prep & Shipping">Amazon FBA Prep & Shipping</option>
-        <option value="Product Development (OEM/ODM)">Product Development (OEM/ODM)</option>
-        <option value="Shipping & Consolidation">Shipping & Consolidation</option>
-        <option value="Dropshipping Fulfillment">Dropshipping Fulfillment</option>
-        <option value="Product Photography & Design">Product Photography & Design</option>
+        {
+          serviceOptions.map((opt) => (
+            <option value={opt.value} selected={defaultService === opt.value}>
+              {opt.label}
+            </option>
+          ))
+        }
       </select>
 
       <textarea
@@ -64,7 +78,30 @@ const field =
         aria-label="Details"
         required></textarea>
 
-      <button class="btn-primary w-full" type="submit">Submit Sourcing Request</button>
+      <button
+        class="btn-primary w-full inline-flex items-center justify-center gap-2"
+        type="submit"
+        data-inquiry-submit
+        data-default-label="Submit Sourcing Request"
+      >
+        <svg
+          data-submit-spinner
+          class="hidden h-5 w-5 animate-spin"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+        <span data-submit-label>Submit Sourcing Request</span>
+      </button>
+
       <p class="text-center text-xs text-muted">
         Free quote with no obligation. Your information is handled under our{' '}
         <a href="/privacy" class="underline hover:text-primary">Privacy Policy</a>.
@@ -80,10 +117,68 @@ const field =
     if (t?.dataset.selectService && s) s.value = t.dataset.selectService;
   });
 
-  // Preselect the service passed in the URL, e.g. /contact?service=...
-  document.addEventListener('astro:page-load', () => {
-    const wanted = new URLSearchParams(location.search).get('service');
-    const select = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
-    if (select && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted!;
+  document.addEventListener('submit', (e) => {
+    const form = (e.target as HTMLElement | null)?.closest<HTMLFormElement>('form[data-inquiry-form]');
+    if (!form) return;
+
+    if (form.dataset.submitting === 'true') {
+      e.preventDefault();
+      return;
+    }
+
+    form.dataset.submitting = 'true';
+
+    const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
+    if (sourceInput) {
+      sourceInput.value = `${location.pathname}${location.search}`;
+    }
+
+    const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');
+    const subjectInput = form.querySelector<HTMLInputElement>('[data-inquiry-subject]');
+    if (subjectInput && select) {
+      subjectInput.value = `New Inquiry [${select.value}] (${location.pathname}) - DHD Sourcing`;
+    }
+
+    const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
+    if (btn) {
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+      const label = btn.querySelector<HTMLElement>('[data-submit-label]');
+      const spinner = btn.querySelector<HTMLElement>('[data-submit-spinner]');
+      if (label) label.textContent = 'Submitting...';
+      if (spinner) spinner.classList.remove('hidden');
+    }
   });
+
+  const syncAndResetForms = () => {
+    const wanted = new URLSearchParams(location.search).get('service');
+    document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]').forEach((form) => {
+      delete form.dataset.submitting;
+
+      const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        const label = btn.querySelector<HTMLElement>('[data-submit-label]');
+        const spinner = btn.querySelector<HTMLElement>('[data-submit-spinner]');
+        if (label) label.textContent = btn.dataset.defaultLabel || 'Submit Sourcing Request';
+        if (spinner) spinner.classList.add('hidden');
+      }
+
+      const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
+      if (sourceInput) {
+        sourceInput.value = `${location.pathname}${location.search}`;
+      }
+
+      const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');
+      if (select && wanted && Array.from(select.options).some((o) => o.value === wanted)) {
+        select.value = wanted;
+      }
+    });
+  };
+
+  document.addEventListener('astro:page-load', syncAndResetForms);
+  window.addEventListener('pageshow', syncAndResetForms);
 </script>
