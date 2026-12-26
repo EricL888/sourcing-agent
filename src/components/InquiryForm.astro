@@ -56,6 +56,7 @@ const serviceOptions = [
       <input type="hidden" name="subject" value="New Sourcing Inquiry - DHD Sourcing" data-inquiry-subject />
       <input type="hidden" name="from_name" value="DHD Sourcing Website" />
       <input type="hidden" name="source_page" value={sourcePage} data-inquiry-source />
+      <input type="hidden" name="previous_page" value="" data-inquiry-prev />
       <input type="hidden" name="redirect" value={redirectUrl} />
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -180,6 +181,14 @@ const serviceOptions = [
     }
   };
 
+  const getPreviousPage = () => {
+    try {
+      return sessionStorage.getItem('dhd_prev_page') || document.referrer || '';
+    } catch {
+      return document.referrer || '';
+    }
+  };
+
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-select-service]');
     const s = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
@@ -197,6 +206,11 @@ const serviceOptions = [
 
     const errorBox = form.querySelector<HTMLElement>('[data-inquiry-error]');
     if (errorBox) errorBox.classList.add('hidden');
+
+    const prevInput = form.querySelector<HTMLInputElement>('[data-inquiry-prev]');
+    if (prevInput) {
+      prevInput.value = getPreviousPage();
+    }
 
     const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
     if (sourceInput) {
@@ -231,6 +245,19 @@ const serviceOptions = [
   });
 
   const syncAndResetForms = () => {
+    const currentRoute = `${location.pathname}${location.search}`;
+    let prevRoute = '';
+    try {
+      const storedCurrent = sessionStorage.getItem('dhd_curr_page');
+      if (storedCurrent && storedCurrent !== currentRoute) {
+        sessionStorage.setItem('dhd_prev_page', storedCurrent);
+      }
+      sessionStorage.setItem('dhd_curr_page', currentRoute);
+      prevRoute = sessionStorage.getItem('dhd_prev_page') || document.referrer || '';
+    } catch {
+      prevRoute = document.referrer || '';
+    }
+
     const params = new URLSearchParams(location.search);
     const wanted = params.get('service');
     const category = params.get('category');
@@ -244,7 +271,12 @@ const serviceOptions = [
 
       const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
       if (sourceInput) {
-        sourceInput.value = `${location.pathname}${location.search}`;
+        sourceInput.value = currentRoute;
+      }
+
+      const prevInput = form.querySelector<HTMLInputElement>('[data-inquiry-prev]');
+      if (prevInput) {
+        prevInput.value = prevRoute;
       }
 
       const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');

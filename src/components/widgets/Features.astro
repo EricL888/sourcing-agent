@@ -45,7 +45,7 @@ const columnsClass = getColumnsClass(columns);
                 {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
                 {callToAction && (
                   <div class:list={[{ 'mt-3': itemTitle || description }]}>
-                    <Button variant="link" {...callToAction} />
+                    <Button variant="link" icon="tabler:arrow-right" {...callToAction} />
                   </div>
                 )}
               </div>

@@ -10,7 +10,31 @@ import Features from '~/components/widgets/Features.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '1688 Sourcing Agent',
+  serviceType: '1688.com Purchasing & Fulfillment',
+  description:
+    'Trusted 1688 sourcing agent in China. Overcome language and Alipay barriers, verify real factories, inspect goods with AQL 2.5, consolidate orders, and ship globally.',
+  url: new URL('/1688-agent', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
+};
 
 const metadata = {
   title: '1688 Sourcing Agent — Buy Directly from 1688.com',
@@ -20,6 +44,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
   <Breadcrumbs
     bar
     items={[

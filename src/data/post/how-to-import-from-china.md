@@ -3,7 +3,7 @@ publishDate: 2026-12-20T00:00:00Z
 updateDate: 2026-12-26T00:00:00Z
 title: 'How to Import Products from China: A Step-by-Step Guide for Importers'
 excerpt: 'Learn how to verify Chinese manufacturers, compare samples, control quality before balance payment, and choose the right shipping terms.'
-image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80'
+image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80'
 imageAlt: 'Sourcing specialists reviewing supplier quotes and import plans'
 category: 'Sourcing Guides'
 tags:

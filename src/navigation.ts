@@ -29,7 +29,7 @@ export const headerData = {
     },
     { text: 'About', href: getPermalink('/about') },
   ],
-  actions: [{ text: 'Get a Quote', href: getPermalink('/contact') }],
+  actions: [{ variant: 'primary' as const, text: 'Get a Quote', href: getPermalink('/contact') }],
 };
 
 export const footerData = {

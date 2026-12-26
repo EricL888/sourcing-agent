@@ -180,34 +180,44 @@ const orgSchema = {
         description:
           'Gifts, toys, accessories, stationery and household goods, with many mixed-SKU wholesale suppliers.',
         icon: 'tabler:building-store',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Yiwu: Small Commodities')}#inquiry`,
       },
       {
         title: 'Guangzhou: Fashion & Beauty',
         description: 'Apparel, bags, leather goods and cosmetics. Home of the Canton Fair.',
         icon: 'tabler:tie',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Guangzhou: Fashion & Beauty')}#inquiry`,
       },
       {
         title: 'Shenzhen: Electronics',
         description: 'Consumer electronics, phone accessories and smart devices, with a deep component supply chain.',
         icon: 'tabler:sparkles',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Shenzhen: Electronics')}#inquiry`,
       },
       {
         title: 'Foshan: Home & Building',
         description: 'Furniture, ceramics, bathroom fixtures and building materials.',
         icon: 'tabler:home-star',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Foshan: Home & Building')}#inquiry`,
       },
       {
         title: 'Ningbo: Appliances & Daily Goods',
         description: 'Small home appliances, stationery and plastic products, close to a major export port.',
         icon: 'tabler:box',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Ningbo: Appliances & Daily Goods')}#inquiry`,
       },
       {
         title: 'Shandong: Industrial & Textiles',
         description: 'Hardware, tools, rubber products and textiles, served by the port of Qingdao.',
         icon: 'tabler:building-factory',
+        href: `${getPermalink('/contact')}?category=${encodeURIComponent('Shandong: Industrial & Textiles')}#inquiry`,
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Steps
     id="process"
@@ -313,8 +323,8 @@ const orgSchema = {
         result: 'Saved $2,800+ in freight',
         href: getPermalink('/case-studies'),
         image: {
-          src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
-          alt: 'Commercial logistics and corporate sourcing hub',
+          src: 'https://images.unsplash.com/photo-1494412685616-a5d310fbb07d?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Shipping containers stacked at an export port for consolidated sea freight',
         },
       },
       {
@@ -325,8 +335,8 @@ const orgSchema = {
         result: '0% defective shipment',
         href: getPermalink('/case-studies'),
         image: {
-          src: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
-          alt: 'Sourcing specialists reviewing inspection standards',
+          src: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Export cartons stacked on warehouse shelves for quality inspection',
         },
       },
     ]}
@@ -352,8 +362,8 @@ const orgSchema = {
       },
     ]}
     image={{
-      src: 'https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
-      alt: 'Sourcing manager communicating with suppliers and international buyers',
+      src: 'https://images.unsplash.com/photo-1531539427495-97c44a449837?auto=format&fit=crop&w=1200&q=80',
+      alt: 'DHD Sourcing specialists collaborating on supplier quotes and order plans',
     }}
     callToAction={{ text: 'Learn More About Us', href: getPermalink('/about') }}
   />

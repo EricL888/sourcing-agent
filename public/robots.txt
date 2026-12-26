@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /decapcms/
 Disallow: /thank-you
 
 Sitemap: https://dhd-mfg.com/sitemap-index.xml

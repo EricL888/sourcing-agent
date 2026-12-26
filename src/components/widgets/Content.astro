@@ -27,8 +27,6 @@ const {
 
 const columnsClass = getColumnsClass(columns);
 
-// `image.aspect` decides the crop: square by default, 4/3, portrait, or the
-// natural height without cropping (`auto`).
 const { aspect = '1/1', ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const aspectClass = {
   '4/3': 'aspect-[4/3] object-cover',
@@ -64,20 +62,12 @@ const aspectSize = {
   <div class="mx-auto max-w-7xl px-0 py-4 md:px-2">
     <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-16`}>
       <div class="md:basis-1/2 self-center">
-        {content && <div class="mb-12 text-lg dark:text-slate-400" set:html={content} />}
-
-        {
-          callToAction && (
-            <div class="mt-[-40px] mb-8 text-primary dark:text-orange-300">
-              <Button variant="link" {...callToAction} />
-            </div>
-          )
-        }
+        {content && <div class="mb-10 text-lg dark:text-slate-400" set:html={content} />}
 
         {
           items.length > 0 && (
             <div class:list={['grid mx-auto gap-y-4 md:gap-y-8 gap-8', columnsClass]}>
-              {items.map(({ title: itemTitle, description, icon, callToAction }) => (
+              {items.map(({ title: itemTitle, description, icon, callToAction: itemCta }) => (
                 <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
                   <div class="flex flex-row max-w-none">
                     <div class="flex justify-center">
@@ -98,20 +88,28 @@ const aspectSize = {
                           set:html={description}
                         />
                       )}
-                      {callToAction && (
+                      {itemCta && (
                         <div
                           class:list={[
                             { 'mt-3': itemTitle || description },
-                            'text-lg font-medium leading-6 dark:text-white ml-2 rtl:ml-0 rtl:mr-2',
+                            'text-lg font-medium leading-6 dark:text-orange-300 ml-2 rtl:ml-0 rtl:mr-2',
                           ]}
                         >
-                          <Button variant="link" {...callToAction} />
+                          <Button variant="link" icon="tabler:arrow-right" {...itemCta} />
                         </div>
                       )}
                     </div>
                   </div>
                 </div>
               ))}
+            </div>
+          )
+        }
+
+        {
+          callToAction && (
+            <div class="mt-8">
+              <Button variant="link" icon="tabler:arrow-right" {...callToAction} />
             </div>
           )
         }
