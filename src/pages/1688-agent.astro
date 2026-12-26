@@ -9,7 +9,6 @@ import Comparison from '~/components/widgets/Comparison.astro';
 import Features from '~/components/widgets/Features.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
@@ -225,14 +224,5 @@ const metadata = {
     defaultService="1688 Sourcing"
     title="Send Your 1688 Links for a Free Quote"
     subtitle="Paste your 1688.com URLs or product descriptions below. We will verify suppliers and reply within 1 business day."
-  />
-
-  <CallToAction
-    title="Ready to source directly from 1688?"
-    subtitle="Stop paying inflated middleman prices—let our China team buy, inspect, and ship for you."
-    actions={[
-      { variant: 'primary', text: 'Request Free Quote', href: '#inquiry' },
-      { text: 'View Pricing Details', href: getPermalink('/pricing') },
-    ]}
   />
 </Layout>
