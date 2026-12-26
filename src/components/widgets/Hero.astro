@@ -32,8 +32,8 @@ const imageWhole = imageAspect === 'auto';
   </div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+    <div class="pt-8 pb-4 md:pt-10 md:pb-6">
+      <div class="text-center pb-8 md:pb-10 max-w-5xl mx-auto">
         {
           badge && (
             <span class="inline-block mb-4 rounded-full border border-[#FFA64D]/50 bg-[#FFF5E8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B85D00] shadow-sm dark:bg-[#FFA64D]/15 dark:text-[#FFC478] dark:border-[#FFA64D]/35 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
@@ -96,7 +96,9 @@ const imageWhole = imageAspect === 'auto';
                 <Image
                   class:list={[
                     'mx-auto',
-                    imageWhole ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]' : 'rounded-md w-full',
+                    imageWhole
+                      ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]'
+                      : 'rounded-md w-full max-h-[480px] object-cover',
                   ]}
                   widths={[400, 768, 1024, 2040]}
                   sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"

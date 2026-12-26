@@ -7,12 +7,12 @@ import Features2 from '~/components/widgets/Features2.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Comparison from '~/components/widgets/Comparison.astro';
 import Projects from '~/components/widgets/Projects.astro';
-import Content from '~/components/widgets/Content.astro';
+
 import TestimonialsCarousel from '~/components/widgets/TestimonialsCarousel.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
@@ -131,39 +131,6 @@ const orgSchema = {
           'Hand over production follow-up, quality inspection, multi-factory cargo consolidation in our warehouse, and export logistics.',
         icon: 'tabler:building-warehouse',
         callToAction: { text: 'Basic Plan (5%)', href: getPermalink('/pricing') },
-      },
-    ]}
-  />
-
-  <Features2
-    id="who"
-    tagline="Who We Support"
-    title="Tailored for E-Commerce, Retail & Enterprises"
-    columns={4}
-    items={[
-      {
-        title: 'Amazon FBA Sellers',
-        description: 'Custom packaging, FNSKU labeling, bundling, AQL inspection, and direct DDP shipping to FBA.',
-        icon: 'tabler:brand-amazon',
-        href: getPermalink('/services/amazon-fba'),
-      },
-      {
-        title: 'Dropshippers',
-        description: 'Factory-direct pricing, custom brand inserts, quality checks, and global parcel fulfillment.',
-        icon: 'tabler:world',
-        href: getPermalink('/services/dropshipping'),
-      },
-      {
-        title: 'Retailers & Wholesalers',
-        description: 'Multi-SKU sourcing across different factories consolidated into single sea or air shipments.',
-        icon: 'tabler:building-store',
-        href: getPermalink('/services/shipping-consolidation'),
-      },
-      {
-        title: 'Brands & Enterprises',
-        description: 'New product development, factory audits, tooling supervision, and scheduled lead-time control.',
-        icon: 'tabler:building',
-        href: getPermalink('/services/product-development'),
       },
     ]}
   />
@@ -342,32 +309,6 @@ const orgSchema = {
     ]}
   />
 
-  <Content
-    id="team"
-    isReversed
-    tagline="Meet Your Team in China"
-    title="Dedicated Sourcing Specialists in China"
-    items={[
-      {
-        title: '1-on-1 Sourcing Specialist',
-        description: 'A dedicated English-speaking agent handles every quote, sample, and factory negotiation.',
-      },
-      {
-        title: 'In-House Design, Photography & QC',
-        description: 'Product photos starting from $3 each, packaging design, and trained on-site inspectors.',
-      },
-      {
-        title: 'Nationwide Factory Network',
-        description: 'Supplier access across Yiwu, Guangzhou, Shenzhen, Ningbo, Foshan, and Shandong.',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1531539427495-97c44a449837?auto=format&fit=crop&w=1200&q=80',
-      alt: 'DHD Sourcing specialists collaborating on supplier quotes and order plans',
-    }}
-    callToAction={{ text: 'Learn More About Us', href: getPermalink('/about') }}
-  />
-
   <Features
     id="services"
     tagline="Value-Added Services"
@@ -492,14 +433,4 @@ const orgSchema = {
   />
 
   <InquiryForm />
-
-  <CallToAction
-    layout="banner"
-    title="Ready to Import from China?"
-    subtitle="Get factory-direct quotes, local quality inspection, and reliable shipping from our China sourcing team."
-    actions={[
-      { variant: 'primary', text: 'Get a Free Quote', href: '#inquiry' },
-      { text: 'Compare Pricing Plans', href: getPermalink('/pricing') },
-    ]}
-  />
 </Layout>
