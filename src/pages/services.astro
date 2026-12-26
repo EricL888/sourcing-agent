@@ -1,127 +1,269 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'China Sourcing Services',
+  title: 'China Sourcing & Fulfillment Services',
   description:
-    'Complete China sourcing services from DHD Sourcing: supplier search, private label customization, product development, AQL quality control, FBA prep, dropshipping and shipping consolidation.',
+    'End-to-end China sourcing services: supplier search, 1688 purchasing, AQL 2.5 QC, private label, OEM/ODM, FBA prep, dropshipping, and consolidation.',
+};
+
+const servicesList = [
+  {
+    title: 'Sourcing & Purchasing',
+    description:
+      'Factory verification, 3–5 benchmarked quotes, consolidated sample review, and milestone-based production follow-up.',
+    icon: 'tabler:search',
+    href: getPermalink('/services/sourcing-purchasing'),
+  },
+  {
+    title: '1688 Sourcing Agent',
+    description:
+      'Buy directly from 1688.com manufacturers with RMB settlement, license checks, AQL 2.5 QC, and multi-shop consolidation.',
+    icon: 'tabler:building-factory',
+    href: getPermalink('/1688-agent'),
+  },
+  {
+    title: 'Quality Control & Audits',
+    description:
+      'Free AQL 2.5 sampling (24–48h photo/video reports), optional 1-by-1 full checks, and on-site factory audits.',
+    icon: 'tabler:shield-check',
+    href: getPermalink('/services/quality-control'),
+  },
+  {
+    title: 'Private Label & Packaging',
+    description:
+      'Logo printing, custom retail boxes, inserts, barcodes, and flexible low-MOQ warehouse repacking solutions.',
+    icon: 'tabler:tag',
+    href: getPermalink('/services/private-label'),
+  },
+  {
+    title: 'Product Development',
+    description:
+      'Bilingual NDA/NNN support, DFM review, 3D/CNC prototypes, tooling supervision, golden samples, and pilot runs.',
+    icon: 'tabler:wand',
+    href: getPermalink('/services/product-development'),
+  },
+  {
+    title: 'Shipping & Consolidation',
+    description:
+      'Combine multi-supplier orders with 1–2 months free warehousing, unified paperwork, and sea, air, express, or DDP freight.',
+    icon: 'tabler:truck',
+    href: getPermalink('/services/shipping-consolidation'),
+  },
+  {
+    title: 'Amazon FBA Prep',
+    description:
+      'FNSKU labeling, bundling, suffocation-warning polybags, carton compliance checks, and DDP straight to Amazon FBA.',
+    icon: 'tabler:brand-amazon',
+    href: getPermalink('/services/amazon-fba'),
+  },
+  {
+    title: 'Dropshipping Fulfillment',
+    description:
+      'Factory-direct pricing, custom inserts/mailers, quality review, and tracked global parcel lines for new and growing stores.',
+    icon: 'tabler:world',
+    href: getPermalink('/services/dropshipping'),
+  },
+  {
+    title: 'Photography & Design',
+    description:
+      'Studio product photos from $3/image, demo/unboxing clips, and print-ready packaging design before bulk cargo ships.',
+    icon: 'tabler:camera',
+    href: getPermalink('/services/photography-design'),
+  },
+];
+
+const catalogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'China Sourcing & Fulfillment Services',
+  url: new URL('/services', SITE?.site).toString(),
+  description: metadata.description,
+  mainEntity: {
+    '@type': 'OfferCatalog',
+    name: 'DHD Sourcing Service Catalog',
+    itemListElement: servicesList.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: item.title,
+        description: item.description,
+        url: new URL(item.href, SITE?.site).toString(),
+        provider: {
+          '@type': 'Organization',
+          name: SITE?.name || 'DHD Sourcing',
+          url: SITE?.site,
+        },
+        areaServed: 'Worldwide',
+      },
+    })),
+  },
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={catalogSchema} />
+
   <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Services' }]} />
 
   <HeroText
-    tagline="One-Stop Supply Chain"
+    badge="One-Stop China Supply Chain"
     title="China Sourcing & Fulfillment Services"
-    subtitle="From finding verified factories and developing custom products to AQL inspection, warehousing, and global shipping."
-    callToAction={{ text: 'Request a Free Quote', href: getPermalink('/contact') }}
-    callToAction2={{ text: 'View Pricing Plans', href: getPermalink('/pricing') }}
+    subtitle="From locating verified factories across China’s key industrial hubs to private label customization, AQL 2.5 inspection, warehousing, and worldwide shipping—work with one coordinated team for a single task or your entire supply chain."
+    callToAction={{ text: 'Get a Free Quote', href: '#inquiry', icon: 'tabler:search' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
+  />
+
+  <SocialProof
+    items={[
+      { value: '$0 / 5%', label: 'Pro & Basic Plans', icon: 'tabler:coin' },
+      { value: 'Free AQL 2.5', label: 'Standard Inspection', icon: 'tabler:shield-check' },
+      { value: '24–48 Hrs', label: 'QC Report Delivery', icon: 'tabler:clock' },
+      { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
+    ]}
   />
 
   <Features2
     id="core-services"
-    title="Explore Our Services"
-    subtitle="Click any service below to see workflow details, deliverables, and pricing structure."
+    tagline="Full-Stack Capabilities"
+    title="Explore All 9 Core Services"
+    subtitle="Click any service below to see detailed workflows, deliverables, comparisons, and FAQs."
     columns={3}
+    items={servicesList}
+  />
+
+  <Comparison
+    tagline="How Engagement Works"
+    title="Choose the Right Service Model for Your Order"
+    subtitle="Combine sourcing, quality control, customization, and logistics under the model that fits your stage."
+    firstColumnLabel="Engagement Feature"
+    columns={[
+      {
+        title: 'Pro Plan',
+        subtitle: '$0 Service Fee',
+        highlight: true,
+        callToAction: {
+          text: 'Start Pro Plan',
+          href: '#inquiry',
+          'data-select-service': 'Find new suppliers (Pro Plan)',
+        },
+      },
+      {
+        title: 'Basic Plan',
+        subtitle: '5% (Min. $100)',
+        callToAction: {
+          text: 'Start Basic Plan',
+          href: '#inquiry',
+          'data-select-service': 'Manage my existing suppliers (Basic Plan)',
+        },
+      },
+      {
+        title: 'Standalone Add-Ons',
+        subtitle: 'Quoted per project',
+        callToAction: { text: 'Request Scope', href: '#inquiry' },
+      },
+    ]}
+    rows={[
+      { label: 'Best For', values: ['Finding new factories', 'Your existing suppliers', 'Specific tasks / upgrades'] },
+      { label: 'Supplier Search & Negotiation', values: [true, 'Client provides factory', 'Optional'] },
+      { label: 'Production Follow-Up', values: [true, true, 'By project'] },
+      { label: 'AQL 2.5 Inspection', values: ['Included (Free)', 'Included (Free)', 'Available on request'] },
+      {
+        label: 'Quality Defect Liability',
+        values: ['Replace / compensate', 'Client / supplier', 'By inspection scope'],
+      },
+      { label: 'Free Consolidation Storage', values: ['Up to 2 months', 'Up to 1 month', 'Quoted if standalone'] },
+      { label: 'Custom Packaging / FBA / 1-by-1 QC', values: ['Quoted per SKU', 'Quoted per SKU', 'Quoted per SKU'] },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
+
+  <Steps2
+    tagline="Typical Execution Flow"
+    title="How Any Service Request Moves Forward"
+    subtitle="Clear milestones keep quality, cost, and timelines predictable."
     items={[
       {
-        title: 'Sourcing & Purchasing',
+        title: 'Share Your Product Brief or Task Scope',
         description:
-          'Factory verification, 1688/manufacturer sourcing, price negotiation, sample consolidation, and order follow-up.',
-        icon: 'tabler:search',
-        href: getPermalink('/services/sourcing-purchasing'),
+          'Send product links, specs, existing supplier details, or the specific service you need (such as QC, FBA prep, or photography).',
       },
       {
-        title: 'Quality Control & Audits',
+        title: 'Receive Transparent Quotes & Options',
         description:
-          'Factory audits, AQL 2.5 pre-shipment inspection, and optional 1-by-1 unit checks before balance payment.',
-        icon: 'tabler:shield-check',
-        href: getPermalink('/services/quality-control'),
+          'Within 1 business day we confirm scope, compare suitable factories or logistics routes, and quote any custom add-ons clearly upfront.',
       },
       {
-        title: 'Private Label & Packaging',
-        description: 'Logo printing, custom color boxes, barcodes, inserts, and low-MOQ brand customization.',
-        icon: 'tabler:tag',
-        href: getPermalink('/services/private-label'),
-      },
-      {
-        title: 'Product Development',
-        description: 'Turn product ideas into prototypes, custom molds, spec sheets, and mass production.',
-        icon: 'tabler:wand',
-        href: getPermalink('/services/product-development'),
-      },
-      {
-        title: 'Shipping & Consolidation',
+        title: 'Execute, Inspect & Document',
         description:
-          'Multi-supplier cargo consolidation, up to 2 months free warehousing, and sea, air, or DDP door-to-door freight.',
-        icon: 'tabler:truck',
-        href: getPermalink('/services/shipping-consolidation'),
+          'Our local teams oversee samples, customization, packaging, or pre-shipment inspection—delivering QC photo/video reports within 24–48 hours.',
       },
       {
-        title: 'Amazon FBA Prep',
+        title: 'Consolidate & Ship Worldwide',
         description:
-          'FNSKU labeling, polybagging, bundling, drop-testing, and direct delivery to Amazon FBA warehouses.',
-        icon: 'tabler:brand-amazon',
-        href: getPermalink('/services/amazon-fba'),
-      },
-      {
-        title: 'Dropshipping Fulfillment',
-        description:
-          'Store inventory in our China warehouse, add custom brand packaging, and ship daily global orders.',
-        icon: 'tabler:world',
-        href: getPermalink('/services/dropshipping'),
-      },
-      {
-        title: 'Photography & Design',
-        description:
-          'White-background & lifestyle product photography from $3/image, demo videos, and packaging design.',
-        icon: 'tabler:camera',
-        href: getPermalink('/services/photography-design'),
-      },
-      {
-        title: '1688 Sourcing Agent',
-        description:
-          'Buy directly from 1688.com factories with RMB settlement, factory verification, AQL 2.5 QC, and consolidation.',
-        icon: 'tabler:building-factory',
-        href: getPermalink('/1688-agent'),
+          'Stage goods free for 1–2 months depending on your plan, combine multi-factory orders, and dispatch via sea, air, express, or DDP.',
       },
     ]}
   />
 
-  <Steps
-    title="What Happens After You Contact Us"
+  <Note
+    variant="info"
+    title="Small Orders & Custom Work Welcome:"
+    description="Whether you need a small initial batch or multi-container supply, tell us what you are planning. SKUs averaging below $500 carry a flat $25 handling fee per SKU. Customized services (1-by-1 inspection, factory audits, FBA prep, packaging design, and dropshipping) are quoted transparently per SKU or project before work starts. Bilingual NDA/NNN agreements are available upon request."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Common Questions About Our Services"
+    schema
     items={[
       {
-        title: '1. Product brief & quote within 24–48h',
-        description: 'We review your target specs, quantity, and market compliance requirements.',
-        icon: 'tabler:send',
+        title: 'Can I bundle multiple services—such as sourcing, packaging, QC, and FBA prep—in one order?',
+        description:
+          'Yes. Most clients combine several services into one streamlined workflow so a single English-speaking agent coordinates your factory, custom boxes, inspection report, and final shipment together.',
       },
       {
-        title: '2. Sample verification & customization',
-        description: 'Approve physical samples, logo placement, and packaging artwork before bulk production.',
-        icon: 'tabler:box',
+        title: 'Do I have to use your sourcing service to book QC, photography, or consolidation?',
+        description:
+          'No. If you already have Chinese suppliers, our Basic Plan (5%, min. $100) covers order follow-up, free AQL 2.5 inspection, and 1 month of free warehousing. Standalone studio media and audits can also be booked directly.',
       },
       {
-        title: '3. Inspection & consolidated dispatch',
-        description: 'Receive detailed QC photos/reports and track your consolidated shipment to destination.',
-        icon: 'tabler:truck',
+        title: 'Why are add-on services quoted per SKU or project instead of one flat price?',
+        description:
+          'Handling effort varies widely between simple polybagging, multi-item kitting, electronics 1-by-1 testing, and lifestyle photography. Quoting per SKU or project keeps pricing fair and avoids overcharging simpler items.',
+      },
+      {
+        title: 'Are small test orders or new e-commerce brands accepted?',
+        description:
+          'Yes. We actively support newly launched stores and smaller pilot orders. Orders averaging $500 or more per SKU have no extra handling fee; SKUs below $500 simply carry a $25 handling fee per affected SKU.',
+      },
+      {
+        title: 'How do you protect proprietary product ideas and brand artwork?',
+        description:
+          'You retain 100% ownership of your original designs, artwork, and custom specs. We support signing bilingual NDA/NNN agreements upon request before sharing confidential files with vetted factories.',
       },
     ]}
   />
 
-  <CallToAction
-    title="Need a custom sourcing solution?"
-    subtitle="Tell us what products or services you need and we will prepare a tailored plan."
-    actions={[
-      { variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') },
-      { text: 'Browse 20+ Categories', href: getPermalink('/products') },
-    ]}
+  <InquiryForm
+    id="inquiry"
+    title="Tell Us Which Services You Need"
+    subtitle="Not sure whether Pro Plan, Basic Plan, or a standalone add-on fits best? Describe your product or order below and we will recommend the most practical option within 1 business day."
   />
 </Layout>

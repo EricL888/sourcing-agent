@@ -1,16 +1,60 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import Features from '~/components/widgets/Features.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Product Categories We Source',
+  title: 'Product Categories We Source from China',
   description:
-    'Explore 20+ product categories sourced from verified China industrial clusters by DHD Sourcing: home supplies, electronics, apparel, packaging, furniture, and more.',
+    'Explore 20+ product categories sourced from Yiwu, Guangzhou, Shenzhen, Foshan, Ningbo, and Shandong. Factory-direct quotes, small orders, and QC.',
 };
+
+const clusters = [
+  {
+    title: 'Yiwu: Small Commodities & Gifts',
+    description:
+      'Toys, party supplies, stationery, jewelry, accessories, and household essentials—ideal for mixed-SKU wholesale orders.',
+    icon: 'tabler:building-store',
+  },
+  {
+    title: 'Guangzhou: Fashion & Beauty',
+    description:
+      'Apparel, activewear, backpacks, leather goods, cosmetic containers, and beauty tools near China’s fashion hubs.',
+    icon: 'tabler:tie',
+  },
+  {
+    title: 'Shenzhen: Consumer Electronics',
+    description:
+      'Chargers, audio gear, smart home devices, LED gadgets, and phone accessories backed by deep component supply chains.',
+    icon: 'tabler:sparkles',
+  },
+  {
+    title: 'Foshan: Furniture & Home Building',
+    description: 'Indoor/outdoor furniture, lighting fixtures, ceramics, bathroom hardware, and modern interior decor.',
+    icon: 'tabler:home-star',
+  },
+  {
+    title: 'Ningbo: Appliances & Daily Goods',
+    description:
+      'Small home appliances, kitchenware, storage organizers, plastic goods, and office items near a major export port.',
+    icon: 'tabler:box',
+  },
+  {
+    title: 'Shandong: Hardware, Tools & Textiles',
+    description:
+      'Hand tools, industrial hardware, PPE, rubber products, pet supplies, and home fabrics served by the port of Qingdao.',
+    icon: 'tabler:building-factory',
+  },
+];
 
 const categories = [
   {
@@ -110,21 +154,66 @@ const categories = [
     icon: 'tabler:shopping-cart',
   },
 ];
+
+const productsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Product Categories We Source from China',
+  url: new URL('/products', SITE?.site).toString(),
+  description: metadata.description,
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Supported China Sourcing Product Categories',
+    numberOfItems: categories.length,
+    itemListElement: categories.map((cat, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: cat.title,
+      description: cat.description,
+    })),
+  },
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={productsSchema} />
+
   <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Products' }]} />
 
   <HeroText
-    tagline="Industrial Cluster Coverage"
+    badge="Industrial Cluster Coverage"
     title="Product Categories We Source from China"
-    subtitle="From Yiwu, Guangzhou and Shenzhen to Foshan, Ningbo, and Shandong—tell us what you need and we match you with specialized factories."
-    callToAction={{ text: 'Request Sourcing Quote', href: getPermalink('/contact') }}
+    subtitle="Every manufacturing region in China excels at different product lines. Click any category below to pre-fill an inquiry, and our local offices will match your specs with specialized factories—not generalist middlemen."
+    callToAction={{ text: 'Browse 20+ Categories', href: '#categories', icon: 'tabler:box' }}
+    callToAction2={{ text: 'Send Product Specs', href: '#inquiry', icon: 'tabler:search' }}
+  />
+
+  <SocialProof
+    items={[
+      { value: '20+', label: 'Supported Categories', icon: 'tabler:box' },
+      { value: '6 Hubs', label: 'Industrial Clusters', icon: 'tabler:building-factory' },
+      { value: 'Low-MOQ', label: 'Mixed SKUs Welcome', icon: 'tabler:rocket' },
+      { value: 'Free AQL 2.5', label: 'Pre-Shipment Check', icon: 'tabler:shield-check' },
+    ]}
   />
 
   <Features2
-    title="20+ Supported Categories"
-    subtitle="Cannot see your exact item below? Send us a product link or photo—we source almost all non-restricted physical goods."
+    tagline="Source From the Right Hub"
+    title="Which China Industrial Cluster Fits Your Product?"
+    subtitle="Matching your SKU to its true manufacturing cluster cuts unnecessary transport, middleman markups, and quality compromises."
+    columns={3}
+    items={clusters}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
+
+  <Features2
+    id="categories"
+    tagline="Product Directory"
+    title="20+ Supported Sourcing Categories"
+    subtitle="Click any category card to jump straight to our quote form with that category pre-filled."
     columns={4}
     items={categories.map((cat) => ({
       ...cat,
@@ -132,9 +221,86 @@ const categories = [
     }))}
   />
 
-  <CallToAction
-    title="Have a specific product in mind?"
-    subtitle="Send us a photo, link, or specification sheet and receive factory quotes within 48 hours."
-    actions={[{ variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') }]}
+  <Features
+    tagline="Quality & Benchmarking"
+    title="What We Verify Before Quoting Any Category"
+    subtitle="Every quote follows consistent checks so you compare real factory offers apples to apples."
+    columns={2}
+    items={[
+      {
+        title: 'Standardized Material & Spec Sheets',
+        description:
+          'We lock dimensions, materials, thickness, finish, and packaging specs upfront so suppliers cannot cut corners silently.',
+        icon: 'tabler:list-check',
+        callToAction: { text: 'Sourcing & Purchasing', href: getPermalink('/services/sourcing-purchasing') },
+      },
+      {
+        title: 'Real Factory & 1688 Source Checks',
+        description:
+          'Verify business registration scope, capacity, and domestic pricing across factories and 1688.com suppliers.',
+        icon: 'tabler:building-factory',
+        callToAction: { text: '1688 Sourcing Agent', href: getPermalink('/1688-agent') },
+      },
+      {
+        title: 'Low-MOQ Branding & Packaging Options',
+        description:
+          'Add logos, custom color boxes, inserts, or FNSKU barcodes—including separate box printing and warehouse repacking.',
+        icon: 'tabler:tag',
+        callToAction: { text: 'Private Label & Packaging', href: getPermalink('/services/private-label') },
+      },
+      {
+        title: 'Inspection & Consolidated Shipping Readiness',
+        description:
+          'Combine items from different clusters into one warehouse for free AQL 2.5 checks (24–48h reports) and unified freight.',
+        icon: 'tabler:shield-check',
+        callToAction: { text: 'Shipping & Consolidation', href: getPermalink('/services/shipping-consolidation') },
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Don’t See Your Exact Product?"
+    description="We source almost any standard physical product beyond the 20 categories listed above. Send us a photo, link, or target specification and our team will review feasibility and factory options within 1 business day. Small test orders are welcome ($25 handling fee per SKU below $500 average)."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Product Sourcing & Category Questions"
+    schema
+    items={[
+      {
+        title: 'What if my product is not listed in the 20 categories above?',
+        description:
+          'No problem at all. Send us product links, reference photos, or specifications—our regional teams across China will confirm availability, customization options, and shipping feasibility with you.',
+      },
+      {
+        title: 'Can I source products from different categories and cities in one single shipment?',
+        description:
+          'Yes. For example, you can buy home goods from Yiwu, bags from Guangzhou, and packaging boxes from another vendor—route everything to our warehouse (1–2 months free storage), inspect together, and ship as one consolidated order.',
+      },
+      {
+        title: 'Can I test a mixed-SKU or small initial order first?',
+        description:
+          'Yes. We welcome smaller test batches and growing brands. Product lines averaging $500 or more per SKU have no extra handling fee; SKUs below $500 simply carry a $25 handling fee per affected SKU.',
+      },
+      {
+        title: 'Do you help with custom logos, colors, or private label packaging across these categories?',
+        description:
+          'Yes. Most categories support logo printing, Pantone color matching, custom retail boxes, inserts, or FBA labeling—and we can print packaging separately and repack in our warehouse to help lower MOQs.',
+      },
+      {
+        title: 'How quickly will I get quotes after sending a product request?',
+        description:
+          'Our team responds within 1 business day to confirm specifications and requirements, then benchmarks suitable verified factories with transparent unit pricing, MOQs, and estimated lead times.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Find new suppliers (Pro Plan)"
+    title="Request Factory Quotes for Your Product"
+    subtitle="Paste product links, describe your category idea, or share your target quantity and destination country—we reply within 1 business day."
   />
 </Layout>
