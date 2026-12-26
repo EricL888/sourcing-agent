@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Product Development & OEM/ODM',
+  title: 'Product Development & OEM/ODM Manufacturing in China',
   description:
-    'Develop new products in China from concept and CAD files to 3D prototypes, custom molds, pilot runs, and mass production.',
+    'Develop custom products in China from idea or CAD to 3D prototypes, tooling, and mass production with bilingual NDA/NNN agreements and regional teams.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Product Development & OEM/ODM Manufacturing',
+  serviceType: 'OEM/ODM Product Development',
+  description: metadata.description,
+  url: new URL('/services/product-development', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,50 +56,223 @@ const metadata = {
   />
 
   <HeroText
-    tagline="OEM / ODM Manufacturing"
-    title="New Product Development & Custom Tooling"
-    subtitle="Bring original product concepts from sketches or 3D files into scalable mass manufacturing with NDA protection and tooling oversight."
-    callToAction={{
-      text: 'Discuss Your Project',
-      href: getPermalink('/contact') + '?service=Product%20Development%20%28OEM/ODM%29#inquiry',
-    }}
+    badge="OEM / ODM Manufacturing"
+    title="New Product Development & Custom Tooling in China"
+    subtitle="Bring original product concepts from sketches, reference samples, or CAD files into scalable manufacturing—supported by bilingual NDA/NNN agreements and our regional engineering and sourcing teams across China."
+    callToAction={{ text: 'Discuss Your Project', href: '#inquiry', icon: 'tabler:wand' }}
+    callToAction2={{ text: 'View Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
   />
 
-  <Steps
-    title="From Concept to Mass Production"
+  <SocialProof
+    items={[
+      { value: 'NDA / NNN', label: 'Bilingual IP Protection', icon: 'tabler:lock-open' },
+      { value: 'OEM / ODM', label: 'Custom & Modified Runs', icon: 'tabler:settings' },
+      { value: 'Free AQL 2.5', label: 'Pre-Shipment QC', icon: 'tabler:shield-check' },
+      { value: 'Nationwide', label: 'Regional China Offices', icon: 'tabler:building-factory' },
+    ]}
+  />
+
+  <Features2
+    tagline="Reduce Development Risk"
+    title="4 Challenges When Developing New Products — Solved"
+    subtitle="Turning an idea into a reliable, shippable product takes disciplined validation before cutting steel molds."
+    columns={2}
     items={[
       {
-        title: '1. Technical Feasibility & NNN/NDA',
+        title: '1. Protecting Ideas Before Quoting',
         description:
-          'Protect your IP with bilingual agreements and evaluate tooling costs across specialized OEM factories.',
+          'We support bilingual NDA/NNN agreements upon request before sharing your proprietary sketches, CAD files, or BOM details with vetted OEM factories.',
         icon: 'tabler:lock-open',
       },
       {
-        title: '2. 3D Prototyping & Functional Samples',
+        title: '2. Overpaying for Tooling Too Early',
         description:
-          'Validate ergonomics, materials, and tolerances via CNC or 3D-printed prototypes before cutting steel molds.',
+          'Whenever possible, we evaluate existing molds (ODM) or modular adjustments before recommending full custom tooling—saving upfront investment.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: '3. Tolerance & Material Surprises',
+        description:
+          '3D-printed or CNC prototypes validate ergonomics, fit, assembly, and finishes early so issues are fixed on paper rather than in mass production.',
         icon: 'tabler:settings',
       },
       {
-        title: '3. Tooling, Pilot Run & Mass Production',
-        description: 'Verify T1 mold samples, conduct a pilot run, and lock golden samples for ongoing QC.',
+        title: '4. Finding the Right Cluster Factory',
+        description:
+          'Through our offices across China’s key manufacturing hubs, we match your product to factories with the exact machinery and materials it requires.',
         icon: 'tabler:building-factory',
       },
     ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2194&q=80',
-      alt: 'Technical product drawings and industrial development plan',
-    }}
+  />
+
+  <Features
+    tagline="Clear Deliverables"
+    title="What We Coordinate From Concept to Pilot Run"
+    columns={2}
+    items={[
+      {
+        title: 'Feasibility & DFM Evaluation',
+        description:
+          'Review drawings or reference ideas with specialized factories to confirm material options, tooling quotes, estimated MOQs, and cost targets.',
+        icon: 'tabler:search',
+      },
+      {
+        title: '3D / CNC Functional Prototypes',
+        description:
+          'Produce and inspect physical prototypes through our local offices before committing to injection molds or die-casting tools.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Tooling & T1 Mold Sample Checks',
+        description:
+          'Track mold progress, inspect T1 trial samples for surface finish and fit, and manage revisions until dimensions match spec.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: 'Golden Sample Lock & Pilot Run',
+        description:
+          'Seal a signed reference sample to guide mass production, free AQL 2.5 pre-shipment inspection, and future repeat batches.',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+  />
+
+  <Comparison
+    tagline="Choose the Right Path"
+    title="ODM Modification vs. OEM Custom vs. New Tooling"
+    firstColumnLabel="Development Factor"
+    columns={[
+      { title: 'ODM (Modified)', subtitle: 'Fastest & lowest cost', highlight: true },
+      { title: 'OEM (To Spec)', subtitle: 'Existing parts/materials' },
+      { title: 'Custom Tooling', subtitle: 'Fully original mold' },
+    ]}
+    rows={[
+      {
+        label: 'Starting Point',
+        values: ['Existing factory product', 'Your specs / reference', 'CAD / 3D design files'],
+      },
+      { label: 'Upfront Tooling Cost', values: ['Minimal or none', 'Low to moderate', 'Quoted per mold project'] },
+      {
+        label: 'IP & Exclusivity',
+        values: ['Branded packaging/logo', 'Custom specs/finishes', '100% exclusive design'],
+      },
+      { label: 'Best For', values: ['Fast brand launches', 'Differentiated SKUs', 'Proprietary inventions'] },
+      { label: 'Cost Transparency', values: ['Quoted per project', 'Quoted per project', 'Quoted per project'] },
+    ]}
+  />
+
+  <Steps2
+    tagline="Development Workflow"
+    title="4 Milestones From Concept to Mass Production"
+    subtitle="Move step by step and approve each stage before funding the next."
+    items={[
+      {
+        title: 'Sign NDA/NNN & Review Project Brief',
+        description:
+          'Send sketches, reference photos, CAD files, target quantity, and budget. We execute a bilingual NDA/NNN if needed before factory outreach.',
+      },
+      {
+        title: 'Factory Matching & Tooling Quotes',
+        description:
+          'Our regional specialists shortlist qualified manufacturers and compare DFM feedback, material options, tooling fees, and MOQs.',
+      },
+      {
+        title: 'Prototyping, Mold Trial & Golden Sample',
+        description:
+          'Validate functional prototypes and T1 mold samples, refine details, and lock a physical golden sample prior to pilot or bulk runs.',
+      },
+      {
+        title: 'Pilot Run, Inspection & Global Dispatch',
+        description:
+          'Oversee production, run free AQL 2.5 checks (or optional 1-by-1 inspection quoted per SKU), and coordinate consolidated shipping.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Full IP Ownership & Transparent Quoting:"
+    description="You retain 100% ownership of your original designs, CAD drawings, logos, and custom specifications. Bilingual NDA/NNN agreements are available upon request. Because every development project is unique, prototyping, tooling, and pilot runs are quoted transparently per project before any work starts."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Product Development & OEM/ODM Questions"
+    schema
+    items={[
+      {
+        title: 'Will you sign a bilingual NDA or NNN agreement before I share my idea?',
+        description:
+          'Yes. We support signing bilingual NDA/NNN agreements upon request before sharing your confidential sketches, CAD files, or product concepts with factories.',
+      },
+      {
+        title: 'I only have rough sketches or reference photos—no CAD files yet. Can we still start?',
+        description:
+          'Yes. Share your sketches, reference links, target use case, and budget. We can discuss ODM modification options or coordinate technical drafting and prototyping support quoted per project.',
+      },
+      {
+        title: 'How are prototyping and custom mold tooling quoted?',
+        description:
+          'Every product differs in geometry, materials, and cavity count, so prototyping, tooling, and modification fees are quoted transparently per project after factory DFM evaluation.',
+      },
+      {
+        title: 'Who owns my custom design and specifications?',
+        description:
+          'You retain full ownership of your original designs, logos, brand assets, and proprietary specifications submitted to DHD Sourcing, as stated in our Terms of Service.',
+      },
+      {
+        title: 'Can I start with a smaller pilot run after sample approval?',
+        description:
+          'Yes. Many clients start with a manageable pilot batch to verify real customer feedback before scaling. Send us your target quantity and we will match factories willing to support it.',
+      },
+      {
+        title: 'How do you verify quality during the first production run?',
+        description:
+          'We lock an approved golden sample as the reference benchmark and perform free AQL 2.5 pre-shipment inspection (or optional 1-by-1 full inspection) with photo and video reports delivered within 24–48 hours.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Product Development (OEM/ODM)"
+    title="Share Your Product Development Brief"
+    subtitle="Tell us about your concept, modifications, or reference files. Need an NDA/NNN first? Just mention it in your message and we will reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Continue Building Your Product Line"
+    columns={3}
+    items={[
+      {
+        title: 'Private Label & Packaging',
+        description: 'Pair custom products with retail boxes, logos, inserts, and low-MOQ repacking.',
+        icon: 'tabler:tag',
+        href: getPermalink('/services/private-label'),
+      },
+      {
+        title: 'Quality Control & Audits',
+        description: 'Golden-sample checking, AQL 2.5 (free), 1-by-1 full inspection, and factory audits.',
+        icon: 'tabler:shield-check',
+        href: getPermalink('/services/quality-control'),
+      },
+      {
+        title: 'Privacy & Confidentiality Policy',
+        description: 'Review how we protect commercially sensitive product briefs and project artwork.',
+        icon: 'tabler:lock-open',
+        href: getPermalink('/privacy'),
+      },
+    ]}
   />
 
   <CallToAction
-    title="Have a new product idea?"
+    layout="banner"
+    title="Have a new product concept ready to build?"
+    subtitle="Bilingual NDA/NNN support and dedicated regional specialists across China."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Send Specs for Assessment',
-        href: getPermalink('/contact') + '?service=Product%20Development%20%28OEM/ODM%29#inquiry',
-      },
+      { variant: 'primary', text: 'Send Specs for Review', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

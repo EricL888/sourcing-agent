@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'China Dropshipping Fulfillment Agent',
+  title: 'China Dropshipping Fulfillment & Branded Shipping',
   description:
-    'Factory-direct sourcing, custom packaging, warehousing, quality checks, and global parcel fulfillment for Shopify and WooCommerce stores.',
+    'Factory-direct sourcing, custom packaging, warehousing, quality checks, and tracked worldwide parcel fulfillment for new and growing e-commerce stores.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'China Dropshipping Fulfillment',
+  serviceType: 'E-Commerce Dropshipping & Order Fulfillment',
+  description: metadata.description,
+  url: new URL('/services/dropshipping', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,41 +56,217 @@ const metadata = {
   />
 
   <HeroText
-    tagline="E-Commerce Fulfillment"
+    badge="E-Commerce Fulfillment"
     title="Branded China Dropshipping & Order Fulfillment"
-    subtitle="Move beyond slow AliExpress suppliers. Source directly from verified factories, store stock in China, and ship tracked parcels worldwide."
-    callToAction={{
-      text: 'Apply for Dropshipping',
-      href: getPermalink('/contact') + '?service=Dropshipping%20Fulfillment#inquiry',
-    }}
+    subtitle="Whether you are launching a new Shopify or WooCommerce store or scaling steady daily orders, move beyond unreliable AliExpress listings with factory-direct sourcing, quality checks, custom packaging, and tracked global shipping."
+    callToAction={{ text: 'Get a Dropshipping Quote', href: '#inquiry', icon: 'tabler:world' }}
+    callToAction2={{ text: '1688 Sourcing Agent', href: getPermalink('/1688-agent') }}
+  />
+
+  <SocialProof
+    items={[
+      { value: 'Factory-Direct', label: 'Competitive Sourcing', icon: 'tabler:building-factory' },
+      { value: 'Branded', label: 'Mailers & Inserts', icon: 'tabler:tag' },
+      { value: '1–2 Mo.', label: 'Free Stock Storage', icon: 'tabler:building-warehouse' },
+      { value: 'Tracked', label: 'Global Parcel Lines', icon: 'tabler:truck' },
+    ]}
+  />
+
+  <Features2
+    tagline="Beyond AliExpress"
+    title="4 Dropshipping Problems We Help You Solve"
+    subtitle="Real brand builders outgrow generic marketplace listings quickly—even at early order volumes."
+    columns={2}
+    items={[
+      {
+        title: '1. Inflated Retail Listing Prices',
+        description:
+          'We source straight from verified domestic factories and 1688 suppliers across China instead of marked-up retail storefronts.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: '2. Zero Quality Control Before Dispatch',
+        description:
+          'Receiving inventory into our warehouse lets our team verify appearance, variants, and packaging before parcels reach your buyers.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '3. Plain Bags & Foreign Promo Flyers',
+        description:
+          'Replace generic seller mailers with clean unbranded packaging or your own logo stickers, thank-you cards, and custom mailers.',
+        icon: 'tabler:box',
+      },
+      {
+        title: '4. Unreliable Communication & Stockouts',
+        description:
+          'Work directly with one dedicated English-speaking agent across our regional China teams for proactive restock and tracking updates.',
+        icon: 'tabler:brand-whatsapp',
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Included Capabilities"
+    title="What We Handle for Your Online Store"
+    columns={2}
+    items={[
+      {
+        title: 'Direct Product & 1688 Sourcing',
+        description:
+          'Send product URLs or competitor links and we quote factory-direct options with verified quality samples.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Warehousing & Inventory Staging',
+        description:
+          'Store winning SKUs in our China warehouse (1–2 months free storage included with your plan) so orders ship faster.',
+        icon: 'tabler:building-warehouse',
+      },
+      {
+        title: 'Custom Packaging & Brand Inserts',
+        description:
+          'Add custom stickers, thank-you cards, branded poly mailers, or retail boxes quoted transparently per project.',
+        icon: 'tabler:artboard',
+      },
+      {
+        title: 'Tracked Worldwide Parcel Shipping',
+        description:
+          'Flexible express parcel lines to North America, Europe, UK, Australia, and other target e-commerce markets.',
+        icon: 'tabler:truck',
+      },
+    ]}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Side-by-Side"
+    title="DHD Branded Fulfillment vs. Standard AliExpress"
+    firstColumnLabel="Fulfillment Factor"
+    columns={[
+      { title: 'DHD Sourcing', subtitle: 'New & growing stores', highlight: true },
+      { title: 'AliExpress Sellers', subtitle: 'Marketplace retail' },
+    ]}
+    rows={[
+      { label: 'Unit Sourcing Price', values: ['Factory-direct / 1688', 'Retail markup'] },
+      { label: 'Pre-Dispatch Quality Check', values: [true, false] },
+      { label: 'Custom Mailers, Cards & Stickers', values: [true, 'Rarely available'] },
+      { label: 'Multi-Item Orders in One Parcel', values: [true, 'Often split parcels'] },
+      { label: 'New Stores & Small Test Orders Welcome', values: [true, true] },
+    ]}
   />
 
   <Steps2
-    title="How Our Dropshipping Fulfillment Works"
+    tagline="Fulfillment Workflow"
+    title="4 Simple Steps to Start Fulfilling Orders"
+    subtitle="Flexible setup built to grow smoothly alongside your store."
     items={[
       {
-        title: 'Source Better Factory Pricing',
-        description: 'Replace retail marketplace prices with direct factory quotes and better quality stability.',
+        title: 'Share Product Links & Target Markets',
+        description:
+          'Send your Shopify/WooCommerce products, 1688 links, or winning SKU ideas along with your main customer countries.',
       },
       {
-        title: 'Custom Brand Packaging & Inserts',
-        description: 'Include branded mailers, stickers, or thank-you cards so customers remember your store.',
+        title: 'Confirm Factory Quotes & Samples',
+        description:
+          'Our regional sourcing teams benchmark reliable suppliers, confirm quality samples, and quote unit + shipping costs.',
       },
       {
-        title: 'Fast Global Shipping Lines',
-        description: 'Tracked express parcel routes to North America, Europe, Australia, and other key markets.',
+        title: 'Stage Inventory & Brand Inserts',
+        description:
+          'Prepare optional stock batches, custom stickers, mailers, or thank-you cards inside our warehouse.',
+      },
+      {
+        title: 'Ship Daily & Share Tracking',
+        description:
+          'Orders are picked, packed, checked, and dispatched via tracked parcel lines with clear status updates.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Friendly to New & Growing Stores:"
+    description="You do not need massive daily volume to get started. We welcome both newly launched stores testing early products and established brands scaling fulfillment. Product sourcing follows our transparent Pro/Basic plans, while custom inserts, packing, and per-parcel shipping are quoted clearly per SKU and destination."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Dropshipping Fulfillment Questions"
+    schema
+    items={[
+      {
+        title: 'Can I work with you if my store is new or still testing small order volumes?',
+        description:
+          'Yes. We welcome new stores and smaller test orders as well as scaling brands. Share your current stage and target products, and we will recommend a practical starting plan.',
+      },
+      {
+        title: 'How is this different from ordering directly on AliExpress?',
+        description:
+          'AliExpress listings are typically retail markups with inconsistent quality and no brand control. Working with a dedicated China team gives you direct factory/1688 pricing, pre-dispatch quality checks, custom packaging options, and one reliable point of contact.',
+      },
+      {
+        title: 'Can you add my logo, custom mailers, or thank-you cards to orders?',
+        description:
+          'Yes. We can coordinate printed mailers, logo stickers, inserts, or retail boxes—and repack items at our warehouse—quoted transparently per project based on quantity and material.',
+      },
+      {
+        title: 'How are fulfillment, storage, and shipping fees priced?',
+        description:
+          'Because parcel weights, target countries, and packaging needs vary by product, fulfillment and shipping are quoted transparently per SKU and destination route before you commit. Pro Plan includes 2 months free warehousing; Basic Plan includes 1 month.',
+      },
+      {
+        title: 'Which countries and e-commerce platforms do you support?',
+        description:
+          'We support sellers using Shopify, WooCommerce, and other online stores shipping to the US, UK, EU, Canada, Australia, and other global destinations via tracked parcel routes.',
+      },
+      {
+        title: 'Can you also produce product photos or short unboxing videos for my store ads?',
+        description:
+          'Yes. Our creative studio offers white-background, detail, and lifestyle photography starting from $3/photo plus short demo videos—shot before stock is packed so you can launch ads faster.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Dropshipping Fulfillment"
+    title="Request a Dropshipping & Fulfillment Quote"
+    subtitle="Share your product links, target shipping countries, and whether you are just starting out or scaling existing orders. We reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Upgrade Your E-Commerce Supply Chain"
+    columns={3}
+    items={[
+      {
+        title: '1688 Sourcing Agent',
+        description: 'Source winning SKUs directly from 1688.com with RMB settlement and quality checks.',
+        icon: 'tabler:building-factory',
+        href: getPermalink('/1688-agent'),
+      },
+      {
+        title: 'Private Label & Packaging',
+        description: 'Turn tested bestsellers into a branded private label line with custom boxes.',
+        icon: 'tabler:tag',
+        href: getPermalink('/services/private-label'),
+      },
+      {
+        title: 'Photography & Design',
+        description: 'Studio photos from $3/image and short videos for Shopify, TikTok, and ads.',
+        icon: 'tabler:camera',
+        href: getPermalink('/services/photography-design'),
       },
     ]}
   />
 
   <CallToAction
-    title="Scale your store with reliable fulfillment"
+    layout="banner"
+    title="Build a smoother, branded fulfillment setup"
+    subtitle="Factory-direct pricing, local checks, and personal support for new and growing stores."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Talk to Our Fulfillment Team',
-        href: getPermalink('/contact') + '?service=Dropshipping%20Fulfillment#inquiry',
-      },
+      { variant: 'primary', text: 'Talk to Our Team', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

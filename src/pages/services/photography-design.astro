@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Product Photography & Packaging Design',
+  title: 'Product Photography, Video & Packaging Design China',
   description:
-    'Affordable studio product photography from $3 per photo, short product videos, and custom packaging & logo design directly in China.',
+    'Studio product photography from $3/photo, product demo videos, and custom packaging & logo design directly in China before your shipment leaves.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Product Photography, Video & Packaging Design',
+  serviceType: 'Product Photography & Packaging Design',
+  description: metadata.description,
+  url: new URL('/services/photography-design', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,45 +56,217 @@ const metadata = {
   />
 
   <HeroText
-    tagline="Creative Studio in China"
-    title="Product Photography, Video & Packaging Design"
-    subtitle="Get listing-ready visuals before your bulk cargo even leaves China—saving shipping costs and weeks of launch time."
-    callToAction={{
-      text: 'Request Media & Design',
-      href: getPermalink('/contact') + '?service=Product%20Photography%20%26%20Design#inquiry',
-    }}
+    badge="Creative Studio"
+    title="Product Photography, Video & Packaging Design in China"
+    subtitle="Get listing-ready visuals and print-ready packaging files before your bulk order even leaves China—saving international sample shipping costs and weeks of launch time."
+    callToAction={{ text: 'Request Media & Design', href: '#inquiry', icon: 'tabler:camera' }}
+    callToAction2={{ text: 'Private Label Service', href: getPermalink('/services/private-label') }}
+  />
+
+  <SocialProof
+    items={[
+      { value: 'From $3', label: 'Per Product Photo', icon: 'tabler:camera' },
+      { value: 'Photo & Video', label: 'Amazon, Shopify & TikTok', icon: 'tabler:carousel-horizontal' },
+      { value: 'Design', label: 'Logos, Boxes & Inserts', icon: 'tabler:template' },
+      { value: 'Pre-Ship', label: 'Shoot Before Dispatch', icon: 'tabler:rocket' },
+    ]}
   />
 
   <Features2
-    title="Visual & Design Services"
-    columns={3}
+    tagline="Why Shoot in China"
+    title="4 Smart Advantages of Local Pre-Shipment Media"
+    subtitle="Handle creative assets right alongside sourcing, inspection, and packaging teams."
+    columns={2}
+    items={[
+      {
+        title: '1. Skip Costly Sample Courier Shipping',
+        description:
+          'Instead of air-shipping heavy prototypes overseas to a studio, suppliers send one unit directly to our team inside China.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: '2. Build Listings While Cargo Is in Transit',
+        description:
+          'Upload Amazon, Shopify, or ad creatives weeks earlier so your store is ready to sell the moment inventory arrives.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: '3. Seamless Print-to-Factory Design',
+        description:
+          'Packaging dielines, inserts, and manuals are prepared directly to your Chinese printer’s exact size and bleed specifications.',
+        icon: 'tabler:template',
+      },
+      {
+        title: '4. Consistent Retouching & Format Delivery',
+        description:
+          'Receive clean, properly cropped, marketplace-ready files—without managing separate photographers and sourcing agents.',
+        icon: 'tabler:sparkles',
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Creative Deliverables"
+    title="Visual & Design Services Available"
+    columns={2}
     items={[
       {
         title: 'Product Photography (from $3/photo)',
-        description: 'Clean white-background e-commerce photos, detail close-ups, and lifestyle shots.',
+        description:
+          'Clean pure-white background e-commerce shots, close-up material/feature details, multi-angle sets, and lifestyle imagery.',
         icon: 'tabler:camera',
       },
       {
-        title: 'Product Videography',
-        description: 'Short product demo clips and unboxing videos tailored for Amazon, Shopify, and TikTok.',
+        title: 'Product Demo & Unboxing Videos',
+        description:
+          'Short product showcase, feature walkthrough, and unboxing clips tailored for Amazon listings, Shopify PDPs, and TikTok ads.',
         icon: 'tabler:carousel-horizontal',
       },
       {
-        title: 'Logo & Packaging Design',
-        description: 'Print-ready box dielines, inserts, instruction manuals, and brand identity refreshes.',
-        icon: 'tabler:template',
+        title: 'Logo & Brand Identity Design',
+        description:
+          'Clean logo creation or refreshes ready for silk-screen printing, engraving, woven labels, and digital storefronts.',
+        icon: 'tabler:artboard',
+      },
+      {
+        title: 'Packaging Dielines, Inserts & Manuals',
+        description:
+          'Print-ready color box artwork, thank-you cards, warranty inserts, and clear English product manuals aligned with factory specs.',
+        icon: 'tabler:article',
+      },
+    ]}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Side-by-Side"
+    title="Shooting in China (DHD) vs. Overseas Photo Studio"
+    firstColumnLabel="Creative Factor"
+    columns={[
+      { title: 'In China (DHD Studio)', subtitle: 'Integrated workflow', highlight: true },
+      { title: 'Overseas Studio', subtitle: 'After sample import' },
+    ]}
+    rows={[
+      { label: 'Starting Photo Rate', values: ['From $3 / photo', 'Higher studio rates'] },
+      { label: 'International Sample Shipping Needed', values: [false, 'Required'] },
+      { label: 'Direct Coordination With Packaging Printers', values: [true, false] },
+      { label: 'Ready Before Bulk Cargo Arrives', values: [true, 'Delayed until delivery'] },
+      { label: 'Schedule Confirmation', values: ['Confirmed by SKU complexity', 'Varies by studio queue'] },
+    ]}
+  />
+
+  <Steps2
+    tagline="Creative Workflow"
+    title="4 Simple Steps From Sample to Launch Files"
+    subtitle="Clear scope, shot list, and schedule confirmed before shooting begins."
+    items={[
+      {
+        title: 'Share Samples, References & Shot List',
+        description:
+          'Send your target platform (Amazon/Shopify/TikTok), reference styles, number of SKUs, and desired photo, video, or design assets.',
+      },
+      {
+        title: 'Confirm Transparent Quote & Schedule',
+        description:
+          'Photography starts from $3/photo; custom videos, infographics, and packaging design are quoted per project with turnaround confirmed upfront by SKU complexity.',
+      },
+      {
+        title: 'Shoot, Retouch or Design Review',
+        description:
+          'Our creative team captures assets or builds artwork drafts for your review and feedback before final export.',
+      },
+      {
+        title: 'Deliver Final Assets & Ship Sample Back',
+        description:
+          'Download high-resolution files ready for upload or printing. Your sample can stay safely with your consolidated order or forward separately.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Pricing & Schedule Note:"
+    description="Standard studio product photography starts from $3 per photo. Because shot lists, props, models, video editing, and packaging design scope differ for every SKU, final quotes and turnaround schedules are confirmed in advance based on SKU count and project complexity."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Product Photography & Design Questions"
+    schema
+    items={[
+      {
+        title: 'How much does product photography cost and what is included?',
+        description:
+          'Studio product photography starts from $3 per photo (clean white-background e-commerce shots with basic lighting and retouching). Lifestyle setups, infographics, props, and video editing are quoted transparently per project.',
+      },
+      {
+        title: 'How long does it take to receive finished photos or videos?',
+        description:
+          'Turnaround depends on how many SKUs, angles, lifestyle scenes, or edits you need—so we confirm a realistic schedule in advance based on SKU count and shot complexity before shooting starts.',
+      },
+      {
+        title: 'Can you photograph samples from a supplier I already work with?',
+        description:
+          'Yes. Simply have your Chinese supplier send a sample to our designated studio address inside China—even for small test orders.',
+      },
+      {
+        title: 'What file formats and dimensions do you deliver?',
+        description:
+          'We deliver high-resolution marketplace-ready images sized for Amazon, Shopify, WooCommerce, or social ads, and print-ready artwork files (PDF/AI/source files as agreed) for custom packaging.',
+      },
+      {
+        title: 'Do I own the final photos, videos, and packaging design files?',
+        description:
+          'Yes. Upon project completion and payment, your brand receives full commercial usage rights to your paid deliverables and approved artwork.',
+      },
+      {
+        title: 'Can I bundle packaging design with private label printing?',
+        description:
+          'Yes. Many clients combine our design service directly with Private Label & Custom Packaging so dielines, barcodes, and print specs match the factory smoothly from day one.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Product Photography & Design"
+    title="Book Product Photography, Video or Design"
+    subtitle="Tell us your product type, SKU count, reference style, and whether you need photos, videos, or packaging design. We reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Launch Faster With One Coordinated Team"
+    columns={3}
+    items={[
+      {
+        title: 'Private Label & Packaging',
+        description: 'Print your approved box designs, add logos, and manage flexible low-MOQ repacking.',
+        icon: 'tabler:tag',
+        href: getPermalink('/services/private-label'),
+      },
+      {
+        title: 'Amazon FBA Prep',
+        description: 'Send your photographed & packaged SKUs straight to Amazon warehouses via DDP.',
+        icon: 'tabler:brand-amazon',
+        href: getPermalink('/services/amazon-fba'),
+      },
+      {
+        title: 'Dropshipping Fulfillment',
+        description: 'Pair fresh store creatives with factory-direct fulfillment and branded inserts.',
+        icon: 'tabler:world',
+        href: getPermalink('/services/dropshipping'),
       },
     ]}
   />
 
   <CallToAction
-    title="Prepare your product launch visuals early"
+    layout="banner"
+    title="Prepare launch-ready visuals before cargo sails"
+    subtitle="Affordable studio photography from $3/photo and print-ready packaging design in China."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Book Photography or Design',
-        href: getPermalink('/contact') + '?service=Product%20Photography%20%26%20Design#inquiry',
-      },
+      { variant: 'primary', text: 'Request Quote & Schedule', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

@@ -1,20 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Quality Control & Factory Audit',
+  title: 'China Quality Control, Inspection & Factory Audits',
   description:
-    'Free AQL 2.5 pre-shipment inspection, 1-by-1 full unit inspection, and on-site Chinese factory audits before balance payment.',
+    'Protect your shipment before final balance. Free AQL 2.5 inspection, optional 1-by-1 full checks, and on-site factory audits with 24–48h reports.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'China Quality Control, Inspection & Factory Audits',
+  serviceType: 'Quality Control Inspection',
+  description: metadata.description,
+  url: new URL('/services/quality-control', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -25,71 +56,212 @@ const metadata = {
   />
 
   <HeroText
-    tagline="Risk Protection"
-    title="China Quality Control & Factory Audits"
-    subtitle="Never pay final balance blindly. Our trained inspectors check product appearance, function, dimensions, and packaging before shipment."
-    callToAction={{
-      text: 'Book an Inspection',
-      href: getPermalink('/contact') + '?service=Quality%20Control%20/%20Factory%20Audit#inquiry',
-    }}
-    callToAction2={{ text: 'View Pricing', href: getPermalink('/pricing') }}
+    badge="Risk Protection"
+    title="China Quality Control & On-Site Factory Audits"
+    subtitle="Never wire your final 70% balance blindly. Catch defects, wrong packaging, or missing items in China before your cargo is loaded—with clear photo and video reports delivered within 24–48 hours."
+    callToAction={{ text: 'Book an Inspection', href: '#inquiry', icon: 'tabler:shield-check' }}
+    callToAction2={{ text: 'Read AQL 2.5 Guide', href: getPermalink('/blog/quality-control-inspection-guide') }}
+  />
+
+  <SocialProof
+    items={[
+      { value: 'Free', label: 'AQL 2.5 Inspection', icon: 'tabler:shield-check' },
+      { value: '24–48 Hrs', label: 'Report Delivery', icon: 'tabler:clock' },
+      { value: '1-by-1', label: 'Optional Full Check', icon: 'tabler:list-check' },
+      { value: 'On-Site', label: 'Factory Audits', icon: 'tabler:building-factory' },
+    ]}
   />
 
   <Features2
+    tagline="Inspection Options"
     title="Three Levels of Quality Protection"
+    subtitle="Choose the right depth for your product value, order size, and sales channel requirements."
     columns={3}
     items={[
       {
-        title: 'AQL 2.5 Inspection (Free)',
+        title: 'AQL 2.5 Sampling (Free)',
         description:
-          'Included on both Pro and Basic plans. Random sampling checking workmanship, specs, labeling, and drop tests.',
+          'Included at no extra cost on both Pro and Basic plans. Statistically representative sampling checks workmanship, specs, labeling, and export cartons.',
         icon: 'tabler:shield-check',
       },
       {
         title: '1-by-1 Full Inspection',
         description:
-          'Piece-by-piece verification in our warehouse or at the factory for high-value or strict e-commerce SKUs.',
+          'Piece-by-piece checking at our warehouse or the factory for high-value items, first-time suppliers, or strict marketplace standards. Quoted per SKU.',
         icon: 'tabler:list-check',
       },
       {
         title: 'On-Site Factory Audit',
         description:
-          'Verify genuine production capability, equipment, quality systems, and social/safety compliance before ordering.',
+          'Verify real manufacturing lines, business registration, capacity, QC procedures, and working environment before placing large deposits. Quoted per project.',
         icon: 'tabler:building-factory',
       },
     ]}
   />
 
-  <Content
-    title="What Our Inspection Report Covers"
+  <Features
+    tagline="Inspection Checklist"
+    title="What Every Inspection Report Covers"
+    columns={2}
     items={[
       {
-        title: 'Quantity & Assortment Verification',
-        description: 'Confirm exact carton counts, SKU ratios, and barcode scans.',
+        title: 'Quantity & SKU Assortment',
+        description:
+          'Verify finished carton counts, unit totals per color/size/variant, packing lists, and scannable barcodes (UPC/EAN/FNSKU).',
+        icon: 'tabler:box',
       },
       {
-        title: 'Visual & Functional Testing',
-        description: 'Check dimensions, materials, seams, electronics power-on, and safety.',
+        title: 'Workmanship & Cosmetic Appearance',
+        description:
+          'Inspect surface finish, stitching, printing sharpness, color consistency against your golden sample, and cleanliness.',
+        icon: 'tabler:search',
       },
       {
-        title: 'Packaging & Shipping Marks',
-        description: 'Ensure export cartons meet sea/air durability and FBA standards.',
+        title: 'Dimensions, Weight & Basic Function',
+        description:
+          'Measure key dimensions and unit weights, plus basic power-on, assembly, fit, or mechanical function checks as agreed.',
+        icon: 'tabler:settings',
+      },
+      {
+        title: 'Packaging, Labeling & Carton Strength',
+        description:
+          'Check inner polybags, suffocation warnings, retail boxes, shipping marks, moisture protection, and basic drop resistance.',
+        icon: 'tabler:package',
       },
     ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80',
-      alt: 'Quality control team reviewing defect tolerances and packaging checklists',
-    }}
+  />
+
+  <Comparison
+    tagline="Choose Your Level"
+    title="AQL 2.5 vs. 1-by-1 Inspection vs. Shipping Blind"
+    firstColumnLabel="Protection Factor"
+    columns={[
+      { title: 'AQL 2.5 Sampling', subtitle: 'Included Free (Pro & Basic)', highlight: true },
+      { title: '1-by-1 Full Check', subtitle: 'Quoted per SKU' },
+      { title: 'No Inspection', subtitle: 'Highest risk' },
+    ]}
+    rows={[
+      { label: 'Service Cost', values: ['Free', 'Quoted per SKU / project', '$0 upfront (high return risk)'] },
+      { label: 'Units Checked', values: ['Statistical sample', '100% of units', 'None'] },
+      { label: 'Report Delivery', values: ['24–48 hours', '24–48 hours after completion', false] },
+      { label: 'Catches Batch-Level Defects Pre-Shipment', values: [true, true, false] },
+      { label: 'Minimizes Individual Defective Units', values: ['Low risk', 'Strictest protection', false] },
+      { label: 'Best For', values: ['Standard repeat & bulk SKUs', 'High-value / strict FBA SKUs', 'Not recommended'] },
+    ]}
+  />
+
+  <Steps2
+    tagline="How Inspection Works"
+    title="4 Simple Steps Before Balance Payment"
+    subtitle="Timing inspection correctly gives you leverage while goods are still in China."
+    items={[
+      {
+        title: 'Confirm Checklist & Reference Sample',
+        description:
+          'We review your approved golden sample, product specs, custom artwork, and any critical pass/fail points unique to your item.',
+      },
+      {
+        title: 'Inspect When 100% Produced & 80% Packed',
+        description:
+          'Our inspector checks finished cargo either at the factory or after arrival at our consolidation warehouse.',
+      },
+      {
+        title: 'Receive Photo & Video Report (24–48 Hours)',
+        description:
+          'We send a clear summary with defect counts, close-up photos, short functional videos, and carton verification.',
+      },
+      {
+        title: 'Approve Shipment or Request Rework',
+        description:
+          'Only pay the final balance and authorize dispatch once issues are resolved or sorted to your satisfaction.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Clear Quality Accountability:"
+    description="Under our Pro Plan, verified manufacturing defects covered by the confirmed PI qualify for replacement or compensation (claims submitted within 14 calendar days of cargo receipt). Under the Basic Plan (your own supplier), we inspect objectively on your behalf while defect liability stays with your factory. Because AQL 2.5 tests a statistical sample, choose 1-by-1 inspection if you need every individual unit checked."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Quality Control & Factory Audit Questions"
+    schema
+    items={[
+      {
+        title: 'How quickly will I receive the inspection report?',
+        description:
+          'Standard pre-shipment inspection reports—including summary findings, close-up photos, and short videos where needed—are delivered within 24–48 hours after the inspection is completed.',
+      },
+      {
+        title: 'How are 1-by-1 inspection and factory audits priced?',
+        description:
+          'Standard AQL 2.5 inspection is free on both our Pro Plan and Basic Plan. Because unit complexity, testing steps, and factory locations vary widely, 1-by-1 full inspections and on-site factory audits are quoted transparently per SKU or project before scheduling.',
+      },
+      {
+        title: 'Can you inspect orders from a supplier I already found myself?',
+        description:
+          'Yes. You can book inspection and production follow-up through our Basic Plan (5% of product value, minimum $100 per order), which includes free AQL 2.5 inspection and 1 month of free warehousing.',
+      },
+      {
+        title: 'What happens if defects are found during inspection?',
+        description:
+          'We pause balance release and share full photo/video evidence immediately. We then coordinate sorting, rework, or unit replacement with the factory before scheduling re-inspection or shipment.',
+      },
+      {
+        title: 'When is the best time to book a pre-shipment inspection?',
+        description:
+          'Schedule the inspection once 100% of your goods are manufactured and at least 80% are packed into export cartons. Checking too early misses packaging and labeling errors.',
+      },
+      {
+        title: 'Can you inspect small orders or mixed-SKU wholesale boxes?',
+        description:
+          'Yes. Whether you are checking a small initial launch or mixed cartons from multiple 1688 sellers arriving at our warehouse, send us your order details and we will recommend the right inspection level.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Quality Control / Factory Audit"
+    title="Book Quality Inspection or a Factory Audit"
+    subtitle="Share your product type, quantity, supplier city, and target timeline. We will confirm scope and respond within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Resources"
+    title="Strengthen Your Quality Workflow"
+    columns={3}
+    items={[
+      {
+        title: 'AQL 2.5 vs. 1-by-1 Inspection Guide',
+        description: 'Learn how statistical sampling works and when upgrading to 100% inspection pays off.',
+        icon: 'tabler:article',
+        href: getPermalink('/blog/quality-control-inspection-guide'),
+      },
+      {
+        title: 'Amazon FBA Prep',
+        description: 'Combine pre-shipment QC with FNSKU labeling, polybagging, and direct DDP shipping.',
+        icon: 'tabler:brand-amazon',
+        href: getPermalink('/services/amazon-fba'),
+      },
+      {
+        title: 'Shipping & Consolidation',
+        description: 'Store passed cargo up to 1–2 months free while combining orders from multiple suppliers.',
+        icon: 'tabler:truck',
+        href: getPermalink('/services/shipping-consolidation'),
+      },
+    ]}
   />
 
   <CallToAction
-    title="Protect your next China shipment"
+    layout="banner"
+    title="Protect your next China shipment before it sails"
+    subtitle="Free AQL 2.5 inspection included on every Pro and Basic plan order."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Request Quality Control',
-        href: getPermalink('/contact') + '?service=Quality%20Control%20/%20Factory%20Audit#inquiry',
-      },
+      { variant: 'primary', text: 'Schedule Inspection', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

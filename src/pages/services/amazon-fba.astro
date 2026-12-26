@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Amazon FBA Prep & Shipping Service',
+  title: 'Amazon FBA Prep & China-to-FBA Shipping Service',
   description:
-    'Complete Amazon FBA prep in China: FNSKU labeling, bundling, polybag suffocation warnings, inspection, and DDP delivery to Amazon warehouses.',
+    'Amazon FBA prep directly in China: FNSKU labeling, bundling, polybag warnings, AQL 2.5 inspection, and DDP delivery to US, UK, EU, CA & AU warehouses.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Amazon FBA Prep & China-to-FBA Shipping',
+  serviceType: 'Amazon FBA Prep Service',
+  description: metadata.description,
+  url: new URL('/services/amazon-fba', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,51 +56,218 @@ const metadata = {
   />
 
   <HeroText
-    tagline="For Amazon Sellers"
-    title="Amazon FBA Prep & China-to-FBA Shipping"
-    subtitle="Avoid costly third-party US/EU prep centers. Get your inventory inspected, labeled, bundled, and shipped straight to Amazon fulfillment centers from China."
-    callToAction={{
-      text: 'Get FBA Sourcing Quote',
-      href: getPermalink('/contact') + '?service=Amazon%20FBA%20Prep%20%26%20Shipping#inquiry',
-    }}
+    badge="For Amazon Sellers"
+    title="Amazon FBA Prep & Direct China-to-FBA Shipping"
+    subtitle="Save money and weeks of turnaround by completing FNSKU labeling, bundling, quality inspection, and carton compliance right in China—whether you are launching your first SKU or restocking multiple markets."
+    callToAction={{ text: 'Get FBA Prep Quote', href: '#inquiry', icon: 'tabler:brand-amazon' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
   />
 
-  <Features
-    title="Included FBA Prep Capabilities"
+  <SocialProof
+    items={[
+      { value: 'FNSKU', label: 'Unit & Carton Labeling', icon: 'tabler:brand-amazon' },
+      { value: 'Free AQL 2.5', label: 'Check Before Dispatch', icon: 'tabler:shield-check' },
+      { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
+      { value: 'DDP', label: 'Air & Sea to FBA', icon: 'tabler:truck' },
+    ]}
+  />
+
+  <Features2
+    tagline="Why Prep in China"
+    title="4 Costly FBA Headaches We Solve Before Export"
+    subtitle="Fixing defective items or mislabeled boxes after they cross the ocean is expensive and slow."
     columns={2}
     items={[
       {
-        title: 'FNSKU & Carton Barcode Labeling',
-        description: 'Accurate SKU barcode printing and Amazon outer box label application before dispatch.',
-        icon: 'tabler:brand-amazon',
+        title: '1. High Overseas Prep Center Fees',
+        description:
+          'Third-party prep centers in the US, UK, or EU charge higher per-unit labor plus an extra domestic freight leg. Prepping in China streamlines the entire route.',
+        icon: 'tabler:coin',
       },
       {
-        title: 'Bundling, Kitting & Polybagging',
-        description: 'Combine products from different suppliers into retail sets with suffocation warning bags.',
-        icon: 'tabler:box',
-      },
-      {
-        title: 'Compliance & Packaging Check',
-        description: 'Verify carton weight/dimension limits, drop resistance, and required product warnings.',
+        title: '2. Paying Freight on Defective Units',
+        description:
+          'Inspecting inside our warehouse before dispatch ensures you never pay air or sea freight—or Amazon storage fees—on damaged goods.',
         icon: 'tabler:shield-check',
       },
       {
-        title: 'DDP Air & Sea to FBA',
+        title: '3. Multi-Supplier Bundle Delays',
         description:
-          'Customs-cleared door-to-warehouse delivery straight into US, UK, EU, Canada, or Australia FBA centers.',
+          'Sourcing bundle components from different factories? Ship everything to our warehouse first so we check, kit, and pack retail sets together.',
+        icon: 'tabler:box',
+      },
+      {
+        title: '4. FBA Carton Rejection & Check-In Errors',
+        description:
+          'We verify FNSKU scannability, outer box labels, polybag warnings, carton weight/dimension limits, and protective master packaging.',
+        icon: 'tabler:list-check',
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Included Capabilities"
+    title="Amazon FBA Prep Work We Handle in China"
+    columns={2}
+    items={[
+      {
+        title: 'FNSKU & Outer Carton Barcode Labeling',
+        description:
+          'Accurate thermal printing and application of unit FNSKU stickers, "Sold as Set" notices, and Amazon outer shipping labels.',
+        icon: 'tabler:tag',
+      },
+      {
+        title: 'Bundling, Kitting & Polybagging',
+        description:
+          'Combine multi-item kits from one or several factories into retail boxes or suffocation-warning OPP bags.',
+        icon: 'tabler:package',
+      },
+      {
+        title: 'Compliance & Packaging Inspection',
+        description:
+          'Verify carton durability, moisture lining, barcode placement, and basic labeling consistency before handover to freight forwarders.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'DDP Air, Sea & Express to FBA Warehouses',
+        description:
+          'Customs-cleared door-to-warehouse delivery options to US, UK, EU, Canada, Australia, and other major Amazon fulfillment centers.',
         icon: 'tabler:truck',
       },
     ]}
   />
 
-  <CallToAction
-    title="Ship FBA-ready inventory straight from China"
-    actions={[
+  <Comparison
+    mode="versus"
+    tagline="Cost & Speed Comparison"
+    title="FBA Prep in China (DHD) vs. Overseas 3PL Prep Center"
+    firstColumnLabel="FBA Workflow Factor"
+    columns={[
+      { title: 'Prep in China (DHD)', subtitle: 'One unified team', highlight: true },
+      { title: 'Overseas 3PL Prep Center', subtitle: 'Extra freight leg' },
+    ]}
+    rows={[
+      { label: 'Inspect & Fix Defects Before Freight', values: [true, false] },
+      { label: 'Extra Domestic Shipping Leg to Prep Center', values: ['Eliminated', 'Required'] },
+      { label: 'Multi-Factory Kitting Before Export', values: [true, 'Complex / higher labor'] },
+      { label: 'Custom Retail Boxes & Brand Inserts', values: [true, 'Limited'] },
+      { label: 'Free Consolidation Storage', values: ['1–2 months free', 'Usually charged monthly'] },
+      { label: 'Prep Fee Structure', values: ['Quoted per SKU / project', 'Per-unit + receiving + storage'] },
+    ]}
+  />
+
+  <Steps2
+    tagline="China-to-FBA Workflow"
+    title="4 Steps to FBA-Ready Inventory"
+    subtitle="From first launch test batches to full-container restocks."
+    items={[
       {
-        variant: 'primary',
-        text: 'Send Your FBA Request',
-        href: getPermalink('/contact') + '?service=Amazon%20FBA%20Prep%20%26%20Shipping#inquiry',
+        title: 'Share Product Specs, Links or Existing Supplier',
+        description:
+          'Send your product idea, 1688/factory links, or current supplier contact along with target destination market and quantity.',
       },
+      {
+        title: 'Receive, Consolidate & Inspect Cargo',
+        description:
+          'Goods arrive at our warehouse for free AQL 2.5 sampling inspection (or optional 1-by-1 full inspection quoted per SKU).',
+      },
+      {
+        title: 'Prep, Label, Bundle & Pack to Spec',
+        description:
+          'Send us your Amazon FNSKU PDFs and box labels. We apply labels, polybag, kit bundles, and confirm carton dimensions and weights.',
+      },
+      {
+        title: 'Ship DDP Straight to Amazon FBA',
+        description:
+          'Choose fast air freight, sea LCL/FCL, or split shipments based on your launch deadline and budget.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Already Have a Supplier?"
+    description="Use our Basic Plan (5% of product value, min. $100/order) to have your existing Chinese factories ship to our warehouse for inspection, consolidation, and 1 month of free storage. Specialized prep tasks (FNSKU labeling, polybagging, kitting, custom repacking) are quoted transparently per SKU or project before work starts."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Amazon FBA Prep & Shipping Questions"
+    schema
+    items={[
+      {
+        title: 'Which Amazon marketplaces can you ship DDP to?',
+        description:
+          'We arrange DDP air and sea shipments to major Amazon FBA regions including the US, UK, EU, Canada, and Australia—and can quote routes to additional destination markets upon request.',
+      },
+      {
+        title: 'How much do FBA labeling, polybagging, or bundling cost?',
+        description:
+          'Every product and bundle requires different materials and handling steps, so prep work is quoted transparently per SKU or project once you share your item specs, quantities, and required prep tasks.',
+      },
+      {
+        title: 'How do you prevent FNSKU or outer carton labeling mistakes?',
+        description:
+          'We verify SKU counts against your packing list, print clear scannable labels directly from your Seller Central PDFs, and share close-up confirmation photos of labeled units and sealed cartons before dispatch.',
+      },
+      {
+        title: 'Do you accept smaller test orders for a first FBA launch?',
+        description:
+          'Yes. New Amazon sellers are welcome. You can test smaller quantities, combine multiple variations into one consolidated shipment, and simply keep in mind our $25 handling fee for individual SKUs below $500.',
+      },
+      {
+        title: 'Can you bundle products from two different Chinese factories?',
+        description:
+          'Yes. Each factory sends goods to our warehouse first. We store items free for 1–2 months depending on your plan, run inspection, assemble your retail bundle, apply your set barcode, and pack for FBA.',
+      },
+      {
+        title: 'Can you also take listing photos before my FBA shipment leaves China?',
+        description:
+          'Yes. Our creative studio offers white-background, detail, and lifestyle photography starting from $3/photo so your Amazon listing assets are ready before your cargo even lands.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Amazon FBA Prep & Shipping"
+    title="Get Your Amazon FBA Prep & Shipping Quote"
+    subtitle="Share your product details, destination marketplace (US/UK/EU/CA/AU), estimated quantity, and prep needs. We reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Everything Else You Need for FBA"
+    columns={3}
+    items={[
+      {
+        title: 'Private Label & Packaging',
+        description: 'Custom color boxes, logos, inserts, and low-MOQ repacking before FBA labeling.',
+        icon: 'tabler:tag',
+        href: getPermalink('/services/private-label'),
+      },
+      {
+        title: 'Quality Control & Audits',
+        description: 'Free AQL 2.5 or optional 1-by-1 checks with photo/video reports in 24–48 hours.',
+        icon: 'tabler:shield-check',
+        href: getPermalink('/services/quality-control'),
+      },
+      {
+        title: 'Photography & Design',
+        description: 'Listing-ready Amazon photos from $3/image shot before your shipment leaves China.',
+        icon: 'tabler:camera',
+        href: getPermalink('/services/photography-design'),
+      },
+    ]}
+  />
+
+  <CallToAction
+    layout="banner"
+    title="Send FBA-ready inventory straight from China"
+    subtitle="Cut double handling, catch defects early, and simplify your next Amazon launch."
+    actions={[
+      { variant: 'primary', text: 'Send Your FBA Request', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Private Label & Custom Packaging',
+  title: 'Private Label & Custom Packaging Services in China',
   description:
-    'Customize products in China with your logo, custom color boxes, woven labels, thank-you inserts, and low-MOQ private label solutions.',
+    'Launch private label products from China with logo printing, custom color boxes, inserts, low-MOQ repacking options, and quality checks before shipping.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Private Label & Custom Packaging',
+  serviceType: 'Private Label Manufacturing & Packaging',
+  description: metadata.description,
+  url: new URL('/services/private-label', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,52 +56,219 @@ const metadata = {
   />
 
   <HeroText
-    tagline="Brand Customization"
-    title="Private Label & Custom Packaging Services"
-    subtitle="Turn generic wholesale products into a recognizable retail or Amazon brand with flexible MOQs and factory-level printing."
-    callToAction={{
-      text: 'Customize Your Product',
-      href: getPermalink('/contact') + '?service=Private%20Label%20%26%20Custom%20Packaging#inquiry',
-    }}
+    badge="Brand Customization"
+    title="Private Label & Custom Packaging Made Flexible"
+    subtitle="Turn generic wholesale items into a cohesive retail, Amazon, or Shopify brand. Whether you are testing your first small batch or scaling repeat runs, we coordinate branding, printing, and repacking in China."
+    callToAction={{ text: 'Customize Your Product', href: '#inquiry', icon: 'tabler:tag' }}
     callToAction2={{ text: 'Packaging Design Service', href: getPermalink('/services/photography-design') }}
   />
 
-  <Features
-    title="Customization Options We Coordinate"
+  <SocialProof
+    items={[
+      { value: 'Low-MOQ', label: 'Repacking Solutions', icon: 'tabler:rocket' },
+      { value: 'Custom', label: 'Logos, Boxes & Inserts', icon: 'tabler:artboard' },
+      { value: 'NDA / NNN', label: 'Bilingual IP Support', icon: 'tabler:lock-open' },
+      { value: 'Free AQL 2.5', label: 'Print & Pack Check', icon: 'tabler:shield-check' },
+    ]}
+  />
+
+  <Features2
+    tagline="Customization Options"
+    title="4 Ways to Build Your Brand Identity in China"
+    subtitle="Mix and match logo upgrades, retail boxes, and inserts tailored to your launch budget."
     columns={2}
     items={[
       {
-        title: 'Logo Printing & Engraving',
-        description: 'Silk screen, laser engraving, heat transfer, embossing, and woven brand tags.',
+        title: '1. Logo Printing & Branding',
+        description:
+          'Silk screen printing, laser engraving, heat transfer, embossing, debossing, woven fabric labels, and custom silicone or metal tags.',
         icon: 'tabler:artboard',
       },
       {
-        title: 'Custom Retail Packaging',
-        description: 'Color boxes, rigid gift boxes, custom mailers, hangtags, and protective inserts.',
+        title: '2. Custom Retail Packaging',
+        description:
+          'Printed color boxes, rigid gift boxes, corrugated mailers, kraft pouches, sleeves, hangtags, care cards, and instruction manuals.',
         icon: 'tabler:box',
       },
       {
-        title: 'Color, Material & Size Tweaks',
-        description: 'Pantone color matching, fabric upgrades, and accessory bundling across suppliers.',
+        title: '3. Color, Material & Bundle Upgrades',
+        description:
+          'Pantone color matching, upgraded fabrics or accessories, and multi-item gift bundles sourced across separate factories.',
         icon: 'tabler:adjustments-horizontal',
       },
       {
-        title: 'Low-MOQ Brand Launches',
+        title: '4. Flexible Low-MOQ Repacking',
         description:
-          'When factories require high MOQs for custom boxes, we coordinate separate print runs and repack at our warehouse.',
+          'When a product factory demands high MOQs for custom boxes, we can print packaging separately and repack your order inside our warehouse.',
         icon: 'tabler:rocket',
       },
     ]}
   />
 
-  <CallToAction
-    title="Launch your private label line from China"
-    actions={[
+  <Features
+    tagline="Brand Protection & Deliverables"
+    title="What We Verify Before Mass Packaging Runs"
+    columns={2}
+    items={[
       {
-        variant: 'primary',
-        text: 'Get Customization Quote',
-        href: getPermalink('/contact') + '?service=Private%20Label%20%26%20Custom%20Packaging#inquiry',
+        title: 'Print-Ready Artwork & Dieline Check',
+        description:
+          'We verify box dimensions, bleed lines, barcode placement, and text accuracy with printing factories before plates are cut.',
+        icon: 'tabler:article',
       },
+      {
+        title: 'Pre-Production Sample Photos',
+        description:
+          'Review real logo placement, color tone, box fit, and material feel on a physical sample before committing to bulk printing.',
+        icon: 'tabler:camera',
+      },
+      {
+        title: 'Inserts, Stickers & Barcode Application',
+        description:
+          'Add thank-you cards, QR warranty inserts, brand stickers, or Amazon FNSKU barcodes inside our consolidation warehouse.',
+        icon: 'tabler:tag',
+      },
+      {
+        title: 'Safe Multi-Month Storage for Extra Boxes',
+        description:
+          'Keep leftover custom boxes or inserts safely stored for repeat orders (1–2 months free storage included with your plan).',
+        icon: 'tabler:building-warehouse',
+      },
+    ]}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Why Flexible Repacking Wins"
+    title="DHD Flexible Private Label vs. Single-Factory High MOQ"
+    firstColumnLabel="Customization Factor"
+    columns={[
+      { title: 'DHD Sourcing', subtitle: 'Flexible & coordinated', highlight: true },
+      { title: 'Direct Factory Only', subtitle: 'Standard terms' },
+    ]}
+    rows={[
+      { label: 'Low-MOQ Box & Product Separation', values: [true, 'Usually high MOQ required'] },
+      { label: 'Combine Items From Multiple Suppliers', values: [true, false] },
+      { label: 'Add Custom Mailers, Cards & Stickers', values: [true, 'Often extra delay / refused'] },
+      { label: 'Artwork & Packaging Design Help', values: ['Available (quoted per project)', false] },
+      {
+        label: 'Inspect Finished Print & Fit Pre-Shipment',
+        values: ['Included (AQL 2.5 free)', 'Self-checked by factory'],
+      },
+    ]}
+  />
+
+  <Steps2
+    tagline="Brand Launch Workflow"
+    title="From Generic Item to Retail-Ready Brand"
+    subtitle="Every customization fee is quoted transparently per project before printing begins."
+    items={[
+      {
+        title: 'Share Product Details & Branding Goals',
+        description:
+          'Send your target product link or sample idea, logo file, target quantity, and preferred packaging style (simple mailer, color box, or gift box).',
+      },
+      {
+        title: 'Confirm Crafts, MOQs & Transparent Quotes',
+        description:
+          'We evaluate direct factory printing vs. separate box printing + warehouse repacking to find the best cost and MOQ for your order.',
+      },
+      {
+        title: 'Approve Physical Pre-Production Sample',
+        description: 'Inspect actual print clarity, Pantone color match, and box fit before mass production begins.',
+      },
+      {
+        title: 'Pack, Inspect & Ship Worldwide',
+        description:
+          'We assemble inserts, barcodes, or bundles, run free AQL 2.5 inspection, and ship directly to your warehouse, 3PL, or Amazon FBA.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Your Brand IP Stays Yours:"
+    description="You retain full ownership of your logos, artwork, dielines, and custom product specifications. Bilingual NDA/NNN agreements are available upon request before sharing proprietary brand files. Customization and repacking costs are quoted transparently per project."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Private Label & Custom Packaging Questions"
+    schema
+    items={[
+      {
+        title: 'Can I launch a private label order with a small initial quantity?',
+        description:
+          'Yes. If a manufacturer requires a high MOQ for custom packaging, we can source unbranded stock (or simple logo goods), print custom boxes or stickers separately, store excess packaging if helpful, and repack your initial batch inside our warehouse.',
+      },
+      {
+        title: 'How much does custom packaging or logo printing cost?',
+        description:
+          'Because unit cost depends heavily on material thickness, print finishes (matte, foil, embossing), box dimensions, and quantity, customization is quoted transparently per project once you share your product and target order volume.',
+      },
+      {
+        title: 'What if I do not have box dielines or packaging design files yet?',
+        description:
+          'Our in-house creative team can help with logos, print-ready box dielines, thank-you inserts, and instruction manuals—quoted per project based on scope.',
+      },
+      {
+        title: 'Can you store my leftover custom boxes for future reorders?',
+        description:
+          'Yes. Pro Plan includes 2 months of free warehousing and Basic Plan includes 1 month. Storage beyond the free period is quoted clearly in advance.',
+      },
+      {
+        title: 'Do you sign NDA/NNN agreements to protect my brand concept?',
+        description:
+          'Yes. We support bilingual NDA/NNN agreements upon request before reviewing your custom designs, packaging artwork, or supplier lists.',
+      },
+      {
+        title: 'Can you verify color accuracy and spelling before mass printing?',
+        description:
+          'Yes. You always approve final artwork proofs and physical pre-production samples before bulk printing runs begin, and our pre-shipment inspection double-checks finished packaging and barcodes.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Private Label & Custom Packaging"
+    title="Request a Private Label & Packaging Quote"
+    subtitle="Tell us about your product, logo/packaging idea, and target quantity—whether it is a small first launch or an ongoing restock."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Complete Your Private Label Launch"
+    columns={3}
+    items={[
+      {
+        title: 'Photography & Packaging Design',
+        description: 'Get studio photos (from $3/image), demo clips, and print-ready box designs before shipping.',
+        icon: 'tabler:camera',
+        href: getPermalink('/services/photography-design'),
+      },
+      {
+        title: 'Amazon FBA Prep',
+        description: 'FNSKU labeling, suffocation-warning polybags, bundling, and DDP straight to Amazon.',
+        icon: 'tabler:brand-amazon',
+        href: getPermalink('/services/amazon-fba'),
+      },
+      {
+        title: 'Product Development (OEM/ODM)',
+        description: 'Want structural changes or custom molds beyond packaging? Explore our OEM/ODM workflow.',
+        icon: 'tabler:wand',
+        href: getPermalink('/services/product-development'),
+      },
+    ]}
+  />
+
+  <CallToAction
+    layout="banner"
+    title="Build a brand customers remember"
+    subtitle="Flexible private label sourcing, packaging, and quality checks under one roof in China."
+    actions={[
+      { variant: 'primary', text: 'Get Customization Quote', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

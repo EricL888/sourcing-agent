@@ -74,5 +74,5 @@ export const footerData = {
     { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: 'https://wa.me/8617156076767' },
     { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:eric@dhd-mfg.com' },
   ],
-  footNote: '© DHD Sourcing · Qingdao, Shandong, China. All rights reserved.',
+  footNote: '© DHD Sourcing · Local Offices Across China. All rights reserved.',
 };

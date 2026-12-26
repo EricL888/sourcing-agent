@@ -1,19 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Shipping, Warehousing & Cargo Consolidation',
+  title: 'China Cargo Consolidation, Warehousing & Shipping',
   description:
-    'Combine goods from multiple Chinese suppliers in our warehouse with up to 2 months free storage, and ship via sea FCL/LCL, air freight, or DDP.',
+    'Combine orders from multiple Chinese factories with 1–2 months free warehousing, AQL inspection, and sea, air, express, or DDP global shipping.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'China Cargo Consolidation, Warehousing & Shipping',
+  serviceType: 'Freight Forwarding & Consolidation',
+  description: metadata.description,
+  url: new URL('/services/shipping-consolidation', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -24,48 +56,217 @@ const metadata = {
   />
 
   <HeroText
-    tagline="Global Logistics"
-    title="Warehousing, Cargo Consolidation & Worldwide Shipping"
-    subtitle="Buying from multiple suppliers? Ship everything to our China warehouse first, inspect together, and save significantly on international freight."
-    callToAction={{
-      text: 'Get a Shipping Quote',
-      href: getPermalink('/contact') + '?service=Shipping%20%26%20Consolidation#inquiry',
-    }}
+    badge="Global Logistics"
+    title="Warehousing, Multi-Factory Consolidation & Worldwide Shipping"
+    subtitle="Sourcing from several suppliers across Yiwu, Guangzhou, Shenzhen, or Northern China? Route everything through our consolidation warehouse, inspect together, store free for 1–2 months, and ship as one streamlined load."
+    callToAction={{ text: 'Get a Freight Quote', href: '#inquiry', icon: 'tabler:truck' }}
+    callToAction2={{ text: 'Payment Terms & Methods', href: getPermalink('/payment') }}
+  />
+
+  <SocialProof
+    items={[
+      { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
+      { value: 'Multi-Hub', label: 'Nationwide Receiving', icon: 'tabler:package' },
+      { value: 'EXW–DDP', label: 'Flexible Incoterms', icon: 'tabler:world' },
+      { value: 'Sea / Air', label: 'Express & Container', icon: 'tabler:truck' },
+    ]}
   />
 
   <Features2
-    title="Logistics & Warehouse Solutions"
-    columns={3}
+    tagline="Why Consolidate First"
+    title="4 Shipping Headaches We Eliminate"
+    subtitle="When suppliers ship separately on their own schedules, costs, paperwork, and damage risks multiply quickly."
+    columns={2}
     items={[
       {
-        title: '1–2 Months Free Warehousing',
+        title: '1. Multiple Minimum Freight Charges',
         description:
-          '2 months free storage on Pro Plan (1 month on Basic Plan) while waiting for all factory orders to finish.',
-        icon: 'tabler:building-warehouse',
+          'Paying separate base fees, customs entries, and destination port charges per factory quickly erodes your margin.',
+        icon: 'tabler:coin',
       },
       {
-        title: 'Multi-Factory Consolidation',
+        title: '2. Staggered Factory Finish Dates',
         description:
-          'Combine cartons from several vendors into one LCL/FCL container or unified air shipment with one packing list.',
+          'One supplier finishes in 7 days while another takes 30. Free storage (up to 2 months on Pro, 1 month on Basic) keeps everything staged cleanly.',
+        icon: 'tabler:clock',
+      },
+      {
+        title: '3. Weak Domestic Cartons & Missing Boxes',
+        description:
+          'Many domestic 1688 sellers ship in thin boxes. We count cartons upon arrival, inspect, and reinforce or repack before international transit.',
+        icon: 'tabler:box',
+      },
+      {
+        title: '4. Scattered Invoices & Export Documents',
+        description:
+          'Instead of juggling five packing lists and five bills of lading, we unify your shipment under clean consolidated export documentation.',
+        icon: 'tabler:article',
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Logistics Deliverables"
+    title="End-to-End Warehousing & Shipping Capabilities"
+    columns={2}
+    items={[
+      {
+        title: 'Receiving Check & Carton Photos',
+        description:
+          'Every incoming factory delivery is counted, checked for outer carton damage, and staged safely until your full order arrives.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: 'Multi-Supplier Consolidation & Repacking',
+        description:
+          'Combine cartons into one LCL/FCL ocean container, unified air shipment, or palletized FBA delivery to maximize cubic efficiency.',
         icon: 'tabler:package',
       },
       {
-        title: 'Sea, Air, Express & DDP',
+        title: 'Flexible Shipping Modes',
         description:
-          'Flexible Incoterms (EXW, FOB, CIF, DDP door-to-door) with customs documentation and clearance handled.',
+          'Compare sea freight (FCL/LCL), air cargo, express courier for urgent restocks or samples, and door-to-door DDP lines.',
         icon: 'tabler:truck',
+      },
+      {
+        title: 'Customs Clearance & Incoterms Support',
+        description:
+          'Transparent quotes under EXW, FOB, CIF, or DDP based on your broker setup, destination market, and delivery timeline.',
+        icon: 'tabler:world',
+      },
+    ]}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Side-by-Side"
+    title="Consolidated Shipping (DHD) vs. Separate Direct Shipments"
+    firstColumnLabel="Logistics Factor"
+    columns={[
+      { title: 'Consolidate With DHD', subtitle: 'Unified & inspected', highlight: true },
+      { title: 'Separate Factory Shipments', subtitle: 'Managed separately' },
+    ]}
+    rows={[
+      { label: 'Export Packing List & Commercial Invoice', values: ['1 unified set', 'Separate per supplier'] },
+      { label: 'Destination Clearance & Port Fees', values: ['Streamlined into 1 entry', 'Repeated per shipment'] },
+      { label: 'Free Holding Time Between Orders', values: ['1–2 months free', 'Rarely offered'] },
+      { label: 'Pre-Shipment QC Across All SKUs', values: ['Included (AQL 2.5 free)', false] },
+      { label: 'Single Point of Contact & Updates', values: [true, false] },
+    ]}
+  />
+
+  <Steps2
+    tagline="Consolidation Workflow"
+    title="4 Steps to Combine & Ship Your China Orders"
+    subtitle="Coordinated by our regional teams across China’s manufacturing and export hubs."
+    items={[
+      {
+        title: 'Share Supplier List & Destination Details',
+        description:
+          'Tell us which suppliers are shipping, estimated carton counts/weights, destination address, and preferred delivery urgency.',
+      },
+      {
+        title: 'Receive & Stage Cargo Free (1–2 Months)',
+        description:
+          'Suppliers ship domestically to our consolidation warehouse. We verify incoming carton counts and report any outer damage right away.',
+      },
+      {
+        title: 'Inspect, Repack & Optimize Volume',
+        description:
+          'Complete AQL 2.5 checks, optional repacking or labeling, and calculate final packed weight and CBM for accurate freight quotes.',
+      },
+      {
+        title: 'Book Transit & Track to Destination',
+        description:
+          'Select your preferred route (sea, air, express, or DDP) and receive tracking updates and shipping documents through arrival.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Not Sure Which Shipping Term Fits Best?"
+    description="Share your product details, approximate order size, and destination country—we will compare sea, air, express, and DDP options transparently so you see real landed cost estimates before committing. Pro Plan includes 2 months of free warehousing; Basic Plan includes 1 month."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Warehousing, Consolidation & Freight Questions"
+    schema
+    items={[
+      {
+        title: 'How long can I store my goods for free in your warehouse?',
+        description:
+          'Orders under the Pro Plan include up to 2 months of free storage, and orders under the Basic Plan include up to 1 month. If you need longer storage, extended rates are quoted clearly in advance.',
+      },
+      {
+        title: 'Can I consolidate goods from suppliers I already bought from myself?',
+        description:
+          'Yes. Under our Basic Plan (5% of product value, minimum $100 per order), your existing Chinese factories can ship to our warehouse for receiving, free AQL 2.5 inspection, 1 month free storage, and consolidated export.',
+      },
+      {
+        title: 'What is the difference between sea freight, air freight, express, and DDP?',
+        description:
+          'Express courier is fastest for samples and light urgent parcels. Air freight balances speed and weight for mid-size restocks. Sea LCL/FCL offers the lowest cost per unit for bulk cargo. DDP bundles freight plus destination import clearance and duties into one door-to-door quote.',
+      },
+      {
+        title: 'How are freight costs calculated and quoted?',
+        description:
+          'International shipping depends on actual packed weight, volumetric weight (CBM), product type, destination address, and carrier rates at dispatch—so freight is quoted transparently per shipment once cargo details are confirmed.',
+      },
+      {
+        title: 'Can you help ship smaller mixed-SKU orders or unique product types?',
+        description:
+          'Yes. Send us your product descriptions or links, estimated box size, and destination country—our logistics team will evaluate the best compliant route and pricing options for you.',
+      },
+      {
+        title: 'What happens if customs checks or carrier delays occur?',
+        description:
+          'Estimated carrier transit times are indicative only. We monitor shipments closely, prepare complete export paperwork upfront, and keep you updated promptly if inspections, peak-season congestion, or rerouting occur.',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Shipping & Consolidation"
+    title="Request a Consolidation or Freight Quote"
+    subtitle="Share your product type, number of suppliers, estimated weight/CBM (if known), and destination country. We reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Services"
+    title="Pair Logistics With Pre-Shipment Control"
+    columns={3}
+    items={[
+      {
+        title: 'Quality Control & Audits',
+        description: 'Inspect consolidated cartons before loading with 24–48h photo and video reports.',
+        icon: 'tabler:shield-check',
+        href: getPermalink('/services/quality-control'),
+      },
+      {
+        title: 'Amazon FBA Prep',
+        description: 'Add FNSKU labeling, polybagging, bundling, and direct DDP delivery into FBA.',
+        icon: 'tabler:brand-amazon',
+        href: getPermalink('/services/amazon-fba'),
+      },
+      {
+        title: 'Payment Methods & Terms',
+        description: 'Review deposit/balance milestones, T/T wire, Wise, and PayPal payment options.',
+        icon: 'tabler:coin',
+        href: getPermalink('/payment'),
       },
     ]}
   />
 
   <CallToAction
-    title="Optimize your China freight costs"
+    layout="banner"
+    title="Optimize your China freight and consolidation"
+    subtitle="One coordinated warehouse, unified paperwork, and transparent shipping quotes."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Request Freight Quote',
-        href: getPermalink('/contact') + '?service=Shipping%20%26%20Consolidation#inquiry',
-      },
+      { variant: 'primary', text: 'Get a Freight Quote', href: '#inquiry' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>

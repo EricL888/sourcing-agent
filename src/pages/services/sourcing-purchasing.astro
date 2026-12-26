@@ -1,20 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
+import Note from '~/components/widgets/Note.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'site:config';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Sourcing & Purchasing Service',
+  title: 'China Supplier Sourcing & Purchasing Agent',
   description:
-    'Find verified manufacturers in China, source from 1688 and industrial hubs, confirm samples, and manage production follow-up.',
+    'Find verified Chinese factories, benchmark 3–5 quotes, consolidate samples, and manage production. Pro Plan $0 fee or Basic Plan 5% for your own suppliers.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'China Supplier Sourcing & Purchasing',
+  serviceType: 'China Sourcing Agent',
+  description: metadata.description,
+  url: new URL('/services/sourcing-purchasing', SITE?.site).toString(),
+  provider: {
+    '@type': 'Organization',
+    name: SITE?.name || 'DHD Sourcing',
+    url: SITE?.site,
+    email: 'eric@dhd-mfg.com',
+    telephone: '+86-171-5607-6767',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+    },
+  },
+  areaServed: 'Worldwide',
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={serviceSchema} />
+
   <Breadcrumbs
     bar
     items={[
@@ -25,68 +56,218 @@ const metadata = {
   />
 
   <HeroText
-    tagline="Core Service"
-    title="Supplier Sourcing, 1688 Purchasing & Production Follow-Up"
-    subtitle="Skip unreliable middlemen. We identify real manufacturers across China, negotiate transparent factory prices, and oversee every production milestone."
-    callToAction={{
-      text: 'Start Sourcing',
-      href: getPermalink('/contact') + '?service=Find%20new%20suppliers%20%28Pro%20Plan%29#inquiry',
-    }}
-    callToAction2={{ text: 'Compare Plans', href: getPermalink('/pricing') }}
+    badge="Core Service"
+    title="China Supplier Sourcing, Negotiation & Purchasing"
+    subtitle="From first-time product tests to ongoing bulk orders, our China team helps you find real manufacturers across Yiwu, Guangzhou, Shenzhen and beyond, compare transparent quotes, and manage every production milestone."
+    callToAction={{ text: 'Request Sourcing Quotes', href: '#inquiry', icon: 'tabler:search' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
   />
 
-  <Content
-    isReversed
-    title="Why Source Through a Local China Agent?"
+  <SocialProof
+    items={[
+      { value: '$0 Fee', label: 'Pro Plan Sourcing', icon: 'tabler:star' },
+      { value: '5% / $100', label: 'Basic Plan (Own Supplier)', icon: 'tabler:building-factory' },
+      { value: 'Free AQL 2.5', label: 'Pre-Shipment QC', icon: 'tabler:shield-check' },
+      { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
+    ]}
+  />
+
+  <Features2
+    tagline="Why Use a Local China Agent"
+    title="4 Common Sourcing Risks We Remove"
+    subtitle="Buying from online listings alone exposes importers to middlemen, vague specs, and unexpected quality drops."
+    columns={2}
     items={[
       {
-        title: 'Direct Manufacturers & 1688 Access',
+        title: '1. Trading Companies Posing as Factories',
         description:
-          'We cross-check business licenses and source directly from domestic Chinese B2B networks and industrial hubs.',
+          'We verify Chinese business licenses, production scope, and real workshop capabilities so you match with the right source instead of layered middlemen.',
+        icon: 'tabler:building-factory',
       },
       {
-        title: 'Consolidated Sample Shipping',
+        title: '2. Apples-to-Oranges Price Quotes',
         description:
-          'Order samples from multiple factories to our warehouse first—we inspect and forward them in one parcel.',
+          'Factories often quote low by quietly swapping materials or thinner packaging. We standardize your specs before comparing 3–5 supplier offers.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: '3. Costly Separate Sample Shipping',
+        description:
+          'Instead of paying 3–5 separate international courier fees, suppliers send samples to our China warehouse so we check and forward them in one parcel.',
+        icon: 'tabler:package',
+      },
+      {
+        title: '4. Language, Timezone & RMB Settlement',
+        description:
+          'Pay DHD Sourcing in USD or EUR via T/T, Wise, or PayPal (for samples). We negotiate directly in Chinese and handle domestic RMB payments.',
+        icon: 'tabler:coin',
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Clear Deliverables"
+    title="What You Receive During Every Sourcing Project"
+    columns={2}
+    items={[
+      {
+        title: 'Verified Supplier Shortlist & Quote Comparison',
+        description:
+          'Side-by-side comparison of unit price, MOQ, customization options, sample cost, and production lead time.',
+        icon: 'tabler:article',
+      },
+      {
+        title: 'Physical Sample Verification',
+        description:
+          'We receive, inspect, and photograph samples at our local offices across China before forwarding or locking a signed golden sample.',
+        icon: 'tabler:camera',
       },
       {
         title: 'Dedicated Production Follow-Up',
-        description: 'Weekly factory check-ins keep lead times on track and catch material or printing errors early.',
+        description:
+          'Regular factory check-ins keep materials, branding, packaging, and delivery timelines aligned with your confirmed PI.',
+        icon: 'tabler:clock',
+      },
+      {
+        title: 'Bilingual NDA / NNN Support',
+        description:
+          'Need to share custom product concepts or proprietary drawings? Bilingual NDA/NNN agreements are available upon request.',
+        icon: 'tabler:lock-open',
       },
     ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Sourcing specialist comparing supplier quotes and specifications',
-    }}
+  />
+
+  <Comparison
+    mode="versus"
+    tagline="Side-by-Side"
+    title="Sourcing With DHD Sourcing vs. DIY on Marketplaces"
+    firstColumnLabel="Sourcing Factor"
+    columns={[
+      { title: 'With DHD Sourcing', subtitle: 'Pro ($0) or Basic (5%)', highlight: true },
+      { title: 'DIY Online Sourcing', subtitle: 'Self-managed' },
+    ]}
+    rows={[
+      { label: 'Access to Domestic 1688 & Cluster Factories', values: [true, 'Mostly export middlemen'] },
+      { label: 'Standardized Multi-Factory Quote Check', values: [true, false] },
+      { label: 'Consolidated Sample Inspection & Forwarding', values: [true, false] },
+      { label: 'Local Production Milestone Follow-Up', values: [true, 'Email / chat only'] },
+      { label: 'Free AQL 2.5 Check Before Final Balance', values: ['Included (Free)', 'Extra cost / skipped'] },
+      { label: 'Small Test Orders Welcome', values: ['Yes ($25 fee under $500/SKU)', 'Often high MOQ'] },
+    ]}
   />
 
   <Steps2
-    title="Purchasing Workflow"
-    subtitle="From initial RFQ to factory dispatch."
+    tagline="Purchasing Workflow"
+    title="From Initial Inquiry to Factory Dispatch"
+    subtitle="A clear, milestone-based process so you never pay blindly."
     items={[
       {
-        title: 'Supplier Shortlisting & Benchmarking',
-        description: 'We collect quotes from 3–5 qualified factories and verify MOQ, certifications, and capacity.',
+        title: 'Share Product Specs, Links or Photos',
+        description:
+          'Tell us what you want to source—product links, target quantity, packaging needs, or rough category ideas. Small test orders are welcome.',
       },
       {
-        title: 'Sample Confirmation',
-        description: 'Physical samples are checked at our Qingdao office against your reference before bulk deposit.',
+        title: 'Factory Verification & Transparent Quotes',
+        description:
+          'We gather quotes from suitable factories in the right industrial cluster and verify MOQ, customization feasibility, and lead times.',
       },
       {
-        title: 'Bulk Production & Dispatch',
-        description: 'We manage factory payment schedules, AQL inspection, and cargo handover.',
+        title: 'Sample Approval & Production Deposit',
+        description:
+          'Samples are consolidated for review. Only after you approve the physical sample and Proforma Invoice do you pay the 30%–50% deposit.',
+      },
+      {
+        title: 'Follow-Up, AQL Inspection & Delivery',
+        description:
+          'We oversee production, run free AQL 2.5 inspection before final balance, store up to 1–2 months free, and arrange global shipping.',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="Transparent Plans:"
+    description="Pro Plan charges $0 service fee when we source your supplier (margin included transparently in unit price, 2 months free storage, quality replacement/compensation). Basic Plan charges 5% (min. $100/order) to manage your existing Chinese factory. Small SKU orders below $500 are welcome with a $25 handling fee per SKU."
+  />
+
+  <FAQs
+    tagline="FAQ"
+    title="Supplier Sourcing & Purchasing Questions"
+    schema
+    items={[
+      {
+        title: 'How do you tell if a supplier is a real factory or a trading company?',
+        description:
+          'We cross-check Chinese business registration scope, years of operation, factory address, sample consistency, and communication depth. For larger or higher-risk orders, we can also arrange an on-site factory audit quoted per project.',
+      },
+      {
+        title: 'Can I start with a small test order before placing a bulk order?',
+        description:
+          'Yes. We actively support new brands and small test orders. Each product line is structured around a $500 average; if a SKU order is below $500, we simply apply a $25 handling fee per affected SKU.',
+      },
+      {
+        title: 'What is the difference between your Pro Plan and Basic Plan?',
+        description:
+          'Under the Pro Plan ($0 service fee), DHD Sourcing finds and manages the supplier, includes 2 months of free warehousing, and covers verified manufacturing defects with replacement or compensation. Under the Basic Plan (5%, min. $100), you bring your own Chinese supplier and receive order follow-up, free AQL 2.5 inspection, and 1 month of free warehousing.',
+      },
+      {
+        title: 'Can we sign an NDA or NNN agreement before sharing product details?',
+        description:
+          'Yes. We support bilingual NDA/NNN agreements upon request before reviewing proprietary designs, custom artwork, or product development concepts.',
+      },
+      {
+        title: 'Can you purchase directly from 1688.com suppliers?',
+        description:
+          'Yes. We regularly verify and buy from 1688.com factories, settle in RMB on your behalf, inspect incoming cartons at our warehouse, and combine orders into one export shipment.',
+      },
+      {
+        title: 'How do payments work for samples and production orders?',
+        description:
+          'Samples and courier shipping are paid 100% upfront. Bulk production typically starts with a 30%–50% deposit after sample and PI approval, with the balance due after pre-shipment inspection. We accept T/T bank wire, Wise, and PayPal (for samples/smaller orders).',
+      },
+    ]}
+  />
+
+  <InquiryForm
+    id="inquiry"
+    defaultService="Find new suppliers (Pro Plan)"
+    title="Send Us Your Product Request"
+    subtitle="Share product links, descriptions, target quantity, or existing supplier details. Even if you are testing a small first order, our team will reply within 1 business day."
+  />
+
+  <Features2
+    tagline="Explore Related Resources"
+    title="Pair Sourcing With These Services & Guides"
+    columns={3}
+    items={[
+      {
+        title: '1688 Sourcing Agent',
+        description: 'Already browsing 1688.com? Let us verify shops, pay in RMB, inspect, and consolidate.',
+        icon: 'tabler:building-factory',
+        href: getPermalink('/1688-agent'),
+      },
+      {
+        title: 'Quality Control & Audits',
+        description: 'Free AQL 2.5 sampling, optional 1-by-1 full checks, and 24–48h inspection reports.',
+        icon: 'tabler:shield-check',
+        href: getPermalink('/services/quality-control'),
+      },
+      {
+        title: 'Guide: How to Import from China',
+        description: 'Step-by-step advice on comparing specs, checking factories, and scheduling pre-shipment QC.',
+        icon: 'tabler:article',
+        href: getPermalink('/blog/how-to-import-from-china'),
       },
     ]}
   />
 
   <CallToAction
-    title="Ready to get factory-direct quotes?"
+    layout="banner"
+    title="Ready to get factory-direct quotes from China?"
+    subtitle="Start with zero upfront sourcing fee and dedicated English-speaking support."
     actions={[
-      {
-        variant: 'primary',
-        text: 'Send Your Product Request',
-        href: getPermalink('/contact') + '?service=Find%20new%20suppliers%20%28Pro%20Plan%29#inquiry',
-      },
+      { variant: 'primary', text: 'Get a Free Quote', href: '#inquiry' },
+      { text: 'View Pricing Plans', href: getPermalink('/pricing') },
     ]}
   />
 </Layout>
