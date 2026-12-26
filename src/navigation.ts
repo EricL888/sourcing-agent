@@ -71,7 +71,11 @@ export const footerData = {
     { text: 'Terms', href: getPermalink('/terms') },
   ],
   socialLinks: [
-    { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: 'https://wa.me/8617156076767' },
+    {
+      ariaLabel: 'WhatsApp',
+      icon: 'tabler:brand-whatsapp',
+      href: 'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.',
+    },
     { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:eric@dhd-mfg.com' },
   ],
   footNote: '© DHD Sourcing · Local Offices Across China. All rights reserved.',

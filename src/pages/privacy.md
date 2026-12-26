@@ -74,4 +74,4 @@ If you have any questions about this Privacy Policy or how your data is handled,
 - **Company**: DHD Sourcing
 - **Location**: Qingdao, Shandong, China
 - **Email**: [eric@dhd-mfg.com](mailto:eric@dhd-mfg.com)
-- **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767)
+- **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.)

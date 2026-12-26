@@ -53,7 +53,8 @@ const { language, textDirection } = I18N;
 
     <Intersect />
     <a
-      href="https://wa.me/8617156076767"
+      href="https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China."
+      data-wa-float
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
@@ -88,6 +89,17 @@ const { language, textDirection } = I18N;
     </a>
   </body>
 </html>
+
+<script>
+  const updateWaFloatLink = () => {
+    const wa = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
+    if (!wa) return;
+    const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
+    const msg = `Hi DHD Sourcing, I'm interested in sourcing products from China.${path}`;
+    wa.href = `https://wa.me/8617156076767?text=${encodeURIComponent(msg)}`;
+  };
+  document.addEventListener('astro:page-load', updateWaFloatLink);
+</script>
 
 <style>
   @keyframes wa-float {
