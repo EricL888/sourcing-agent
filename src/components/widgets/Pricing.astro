@@ -26,6 +26,13 @@ const {
 const isDual = (price?: PriceAmount): price is { monthly: number | string; yearly: number | string } =>
   typeof price === 'object' && price !== null && 'monthly' in price;
 const hasToggle = prices.some(({ price }) => isDual(price));
+const gridClass =
+  prices.length === 1
+    ? 'grid-cols-1 max-w-md'
+    : prices.length === 2
+      ? 'grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-3xl'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6';
+
 const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
   typeof period === 'object' && period !== null ? period[billing] : period;
 ---
@@ -64,7 +71,7 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
       )
     }
     <div class="flex items-stretch justify-center">
-      <div class="grid grid-cols-3 gap-4 dark:text-white sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+      <div class:list={['grid w-full mx-auto dark:text-white', gridClass]}>
         {
           prices &&
             prices.map(
@@ -80,11 +87,11 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                 ribbonTitle,
                 highlight,
               }) => (
-                <div class="col-span-3 mx-auto flex w-full sm:col-span-1 md:col-span-1 lg:col-span-1 xl:col-span-1 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+                <div class="flex w-full justify-center intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
                   {price !== undefined && period && (
                     <div
                       class:list={[
-                        'rounded-lg backdrop-blur border bg-white dark:bg-slate-900 shadow px-6 py-8 flex w-full max-w-sm flex-col justify-between text-center',
+                        'relative rounded-lg backdrop-blur border bg-white dark:bg-slate-900 shadow px-6 py-8 flex w-full max-w-sm flex-col justify-between text-center',
                         highlight ? 'border-primary ring-1 ring-primary' : 'border-gray-200 dark:border-gray-700',
                       ]}
                     >
