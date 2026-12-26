@@ -52,13 +52,13 @@ const hasActions = columns.some((c) => c.callToAction);
                 scope="col"
                 class:list={[
                   'px-4 py-4 text-center align-bottom',
-                  highlight ? 'bg-primary/5 dark:bg-primary/10 text-primary' : '',
+                  highlight ? 'bg-[#FFF6EB] dark:bg-[#FFA64D]/10 text-primary' : '',
                 ]}
               >
                 <span class="block text-lg font-bold font-heading text-heading">{colTitle}</span>
                 {colSubtitle && <span class="block text-sm font-normal text-muted">{colSubtitle}</span>}
                 {mode === 'versus' && highlight && (
-                  <span class="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
+                  <span class="mt-1 inline-block rounded-full bg-gradient-to-r from-[#FFC478] to-[#FF8F2E] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#0F1E36] shadow-sm">
                     Recommended
                   </span>
                 )}
@@ -91,7 +91,7 @@ const hasActions = columns.some((c) => c.callToAction);
                   {columns.map(({ highlight }, index) => {
                     const value = values[index];
                     return (
-                      <td class:list={['px-4 py-3 text-center', highlight ? 'bg-primary/5 dark:bg-primary/10' : '']}>
+                      <td class:list={['px-4 py-3 text-center', highlight ? 'bg-[#FFF6EB] dark:bg-[#FFA64D]/10' : '']}>
                         {value === true ? (
                           <Icon
                             name="tabler:circle-check-filled"
@@ -122,7 +122,7 @@ const hasActions = columns.some((c) => c.callToAction);
             <tr>
               <td class="sticky left-0 bg-page px-4 py-4" />
               {columns.map(({ callToAction, highlight }) => (
-                <td class:list={['px-4 py-4 text-center', highlight ? 'bg-primary/5 dark:bg-primary/10' : '']}>
+                <td class:list={['px-4 py-4 text-center', highlight ? 'bg-[#FFF6EB] dark:bg-[#FFA64D]/10' : '']}>
                   {callToAction && (
                     <Button
                       variant={highlight ? 'primary' : 'secondary'}

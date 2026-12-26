@@ -33,7 +33,7 @@ const {
     class:list={[
       'text-center',
       layout === 'banner'
-        ? 'mx-auto rounded-2xl bg-primary px-6 py-12 md:py-16 text-white'
+        ? 'mx-auto rounded-2xl bg-gradient-to-br from-[#0F1E36] via-[#13294B] to-[#0B1628] shadow-xl dark:border dark:border-slate-700/70 px-6 py-12 md:py-16 text-white'
         : 'max-w-3xl mx-auto p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600',
     ]}
   >
@@ -59,9 +59,9 @@ const {
                   class:list={[
                     'w-full sm:mb-0 whitespace-nowrap',
                     layout === 'banner' && action?.variant === 'primary'
-                      ? 'bg-white text-primary border-white hover:bg-white/90 hover:border-white/90 hover:text-primary dark:bg-white dark:text-primary dark:border-white'
+                      ? ''
                       : layout === 'banner'
-                        ? 'text-white border-white/70 hover:bg-white/10 hover:border-white hover:text-white dark:text-white dark:border-white/70'
+                        ? 'bg-transparent text-white border-white/60 shadow-none hover:bg-white/10 hover:border-[#FFA64D] hover:text-white dark:bg-transparent dark:text-white dark:border-white/60 dark:hover:bg-white/10 dark:hover:border-[#FFA64D]'
                         : '',
                   ]}
                 />
