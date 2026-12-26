@@ -4,6 +4,7 @@ import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Steps from '~/components/widgets/Steps.astro';
+import Note from '~/components/widgets/Note.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
@@ -47,6 +48,12 @@ const metadata = {
     ]}
   />
 
+  <Note
+    variant="warning"
+    title="Official Payment Security Notice:"
+    description="Official bank wire details are only issued on a signed Proforma Invoice from an @dhd-mfg.com email address. Never transfer funds based on unverified messages or sudden account change requests—always double-check with us on WhatsApp (+86 171 5607 6767) before sending a wire."
+  />
+
   <Steps
     title="Standard Order Payment Schedule"
     items={[
@@ -67,6 +74,7 @@ const metadata = {
 
   <FAQs
     title="Payment FAQ"
+    schema
     items={[
       {
         title: 'Do I pay factories directly or pay DHD Sourcing?',

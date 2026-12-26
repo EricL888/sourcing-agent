@@ -1,5 +1,5 @@
 ---
-import { getCanonical } from '~/utils/permalinks';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
 
 export interface Props {
   id?: string;
@@ -17,7 +17,10 @@ const {
 
 const FORM_KEY = '4142ee29-8e27-4e13-b2f0-0e4649f619b4';
 const redirectUrl = String(getCanonical('/thank-you'));
+const nextPath = getPermalink('/thank-you');
 const sourcePage = Astro.url.pathname || '/';
+const waHref =
+  'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.';
 const field =
   'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-default';
 
@@ -42,7 +45,13 @@ const serviceOptions = [
       {subtitle && <p class="mt-2 text-muted">{subtitle}</p>}
     </div>
 
-    <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4" data-inquiry-form>
+    <form
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      class="grid gap-4"
+      data-inquiry-form
+      data-next={nextPath}
+    >
       <input type="hidden" name="access_key" value={FORM_KEY} />
       <input type="hidden" name="subject" value="New Sourcing Inquiry - DHD Sourcing" data-inquiry-subject />
       <input type="hidden" name="from_name" value="DHD Sourcing Website" />
@@ -90,13 +99,21 @@ const serviceOptions = [
         }
       </select>
 
-      <textarea
-        class={field}
-        name="message"
-        rows="5"
-        placeholder="Tell us what you want to source (product links/descriptions, quantity, customization, target price)..."
-        aria-label="Details"
-        required></textarea>
+      <div>
+        <textarea
+          class={field}
+          name="message"
+          rows="5"
+          placeholder="Tell us what you want to source (product links/descriptions, quantity, customization, target price)..."
+          aria-label="Details"
+          required></textarea>
+        <p class="mt-1.5 text-xs text-muted">
+          Have product photos or CAD spec files? Send them via{' '}
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">WhatsApp</a> or
+          email{' '}
+          <a href="mailto:eric@dhd-mfg.com" class="underline hover:text-primary">eric@dhd-mfg.com</a>.
+        </p>
+      </div>
 
       <button
         class="btn-primary w-full inline-flex items-center justify-center gap-2"
@@ -122,6 +139,17 @@ const serviceOptions = [
         <span data-submit-label>Submit Sourcing Request</span>
       </button>
 
+      <div
+        data-inquiry-error
+        role="alert"
+        class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300"
+      >
+        Could not submit right now. Please try again, message us on{' '}
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="font-semibold underline">WhatsApp</a>, or
+        email{' '}
+        <a href="mailto:eric@dhd-mfg.com" class="font-semibold underline">eric@dhd-mfg.com</a>.
+      </div>
+
       <p class="text-center text-xs text-muted">
         Free quote with no obligation. Your information is handled under our{' '}
         <a href="/privacy" class="underline hover:text-primary">Privacy Policy</a>.
@@ -131,22 +159,44 @@ const serviceOptions = [
 </section>
 
 <script>
+  const setFormSubmitting = (form: HTMLFormElement, isSubmitting: boolean) => {
+    const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
+    if (!btn) return;
+    btn.disabled = isSubmitting;
+    if (isSubmitting) {
+      btn.setAttribute('aria-busy', 'true');
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+    } else {
+      btn.removeAttribute('aria-busy');
+      btn.classList.remove('opacity-75', 'cursor-not-allowed');
+    }
+    const label = btn.querySelector<HTMLElement>('[data-submit-label]');
+    const spinner = btn.querySelector<HTMLElement>('[data-submit-spinner]');
+    if (label) {
+      label.textContent = isSubmitting ? 'Submitting...' : btn.dataset.defaultLabel || 'Submit Sourcing Request';
+    }
+    if (spinner) {
+      spinner.classList.toggle('hidden', !isSubmitting);
+    }
+  };
+
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-select-service]');
     const s = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
     if (t?.dataset.selectService && s) s.value = t.dataset.selectService;
   });
 
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     const form = (e.target as HTMLElement | null)?.closest<HTMLFormElement>('form[data-inquiry-form]');
     if (!form) return;
 
-    if (form.dataset.submitting === 'true') {
-      e.preventDefault();
-      return;
-    }
+    e.preventDefault();
 
+    if (form.dataset.submitting === 'true') return;
     form.dataset.submitting = 'true';
+
+    const errorBox = form.querySelector<HTMLElement>('[data-inquiry-error]');
+    if (errorBox) errorBox.classList.add('hidden');
 
     const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
     if (sourceInput) {
@@ -159,15 +209,24 @@ const serviceOptions = [
       subjectInput.value = `New Inquiry [${select.value}] (${location.pathname}) - DHD Sourcing`;
     }
 
-    const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
-    if (btn) {
-      btn.disabled = true;
-      btn.setAttribute('aria-busy', 'true');
-      btn.classList.add('opacity-75', 'cursor-not-allowed');
-      const label = btn.querySelector<HTMLElement>('[data-submit-label]');
-      const spinner = btn.querySelector<HTMLElement>('[data-submit-spinner]');
-      if (label) label.textContent = 'Submitting...';
-      if (spinner) spinner.classList.remove('hidden');
+    setFormSubmitting(form, true);
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success !== false) {
+        window.location.href = form.dataset.next || '/thank-you';
+        return;
+      }
+      throw new Error(data?.message || 'Submission failed');
+    } catch {
+      delete form.dataset.submitting;
+      setFormSubmitting(form, false);
+      if (errorBox) errorBox.classList.remove('hidden');
     }
   });
 
@@ -175,19 +234,13 @@ const serviceOptions = [
     const params = new URLSearchParams(location.search);
     const wanted = params.get('service');
     const category = params.get('category');
+
     document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]').forEach((form) => {
       delete form.dataset.submitting;
+      setFormSubmitting(form, false);
 
-      const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
-      if (btn) {
-        btn.disabled = false;
-        btn.removeAttribute('aria-busy');
-        btn.classList.remove('opacity-75', 'cursor-not-allowed');
-        const label = btn.querySelector<HTMLElement>('[data-submit-label]');
-        const spinner = btn.querySelector<HTMLElement>('[data-submit-spinner]');
-        if (label) label.textContent = btn.dataset.defaultLabel || 'Submit Sourcing Request';
-        if (spinner) spinner.classList.add('hidden');
-      }
+      const errorBox = form.querySelector<HTMLElement>('[data-inquiry-error]');
+      if (errorBox) errorBox.classList.add('hidden');
 
       const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
       if (sourceInput) {

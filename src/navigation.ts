@@ -78,5 +78,5 @@ export const footerData = {
     },
     { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:eric@dhd-mfg.com' },
   ],
-  footNote: '© DHD Sourcing · Local Offices Across China. All rights reserved.',
+  footNote: `© ${new Date().getFullYear()} DHD Sourcing · Local Offices Across China. All rights reserved.`,
 };
