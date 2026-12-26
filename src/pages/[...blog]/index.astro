@@ -18,6 +18,7 @@ import { findImage } from '~/utils/images';
 import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'site:config';
@@ -104,4 +105,13 @@ const breadcrumbs = [
   </SinglePost>
   <ToBlogLink />
   <RelatedPosts post={post} />
+  <CallToAction
+    layout="banner"
+    title="Need hands-on sourcing or quality control in China?"
+    subtitle="Get factory-direct quotes, sample consolidation, and free AQL 2.5 inspection."
+    actions={[
+      { variant: 'primary', text: 'Get a Free Quote', href: getPermalink('/contact') },
+      { text: 'Explore Services', href: getPermalink('/services') },
+    ]}
+  />
 </Layout>

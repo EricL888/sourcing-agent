@@ -7,8 +7,17 @@ export interface Props {
 }
 
 const { posts } = Astro.props;
+
+const gridClass =
+  posts.length === 1
+    ? 'max-w-md mx-auto'
+    : posts.length === 2
+      ? 'md:grid-cols-2 max-w-4xl mx-auto'
+      : posts.length === 3
+        ? 'md:grid-cols-3'
+        : 'md:grid-cols-2 lg:grid-cols-4';
 ---
 
-<div class="grid gap-6 row-gap-5 md:grid-cols-2 lg:grid-cols-4 -mb-6">
+<div class:list={['grid gap-6 row-gap-5 -mb-6', gridClass]}>
   {posts.map((post) => <Item post={post} />)}
 </div>

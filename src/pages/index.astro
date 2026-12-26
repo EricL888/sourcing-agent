@@ -10,6 +10,7 @@ import Projects from '~/components/widgets/Projects.astro';
 import Content from '~/components/widgets/Content.astro';
 import TestimonialsCarousel from '~/components/widgets/TestimonialsCarousel.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
@@ -470,6 +471,14 @@ const orgSchema = {
           'We support T/T bank wire transfer, Wise, and PayPal (for smaller sample orders). See our Payment Information page for full details.',
       },
     ]}
+  />
+
+  <BlogLatestPosts
+    id="guides"
+    title="China Sourcing Guides"
+    linkText="View All Guides"
+    information="Practical guides on verifying Chinese manufacturers, AQL quality inspections, and importing safely."
+    count={4}
   />
 
   <InquiryForm />
