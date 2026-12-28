@@ -3,8 +3,8 @@ publishDate: 2026-12-22T00:00:00Z
 updateDate: 2026-12-26T00:00:00Z
 title: 'AQL 2.5 vs. 1-by-1 Inspection: Which Quality Check Do You Need?'
 excerpt: 'Understand how AQL 2.5 sampling works, when to upgrade to 100% inspection, and how to prevent defective shipments from leaving China.'
-image: 'https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80'
-imageAlt: 'Quality control team reviewing inspection standards'
+image: '~/assets/images/site/blog-qc.jpg'
+imageAlt: 'Surface defect flashlight inspection and handheld alloy composition verification'
 category: 'Quality Control'
 tags:
   - quality control

@@ -3,8 +3,8 @@ publishDate: 2026-12-20T00:00:00Z
 updateDate: 2026-12-26T00:00:00Z
 title: 'How to Import Products from China: A Step-by-Step Guide for Importers'
 excerpt: 'Learn how to verify Chinese manufacturers, compare samples, control quality before balance payment, and choose the right shipping terms.'
-image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80'
-imageAlt: 'Sourcing specialists reviewing supplier quotes and import plans'
+image: '~/assets/images/site/blog-import.jpg'
+imageAlt: 'On-site inspections across wood furniture and stainless steel manufacturing in China'
 category: 'Sourcing Guides'
 tags:
   - china sourcing

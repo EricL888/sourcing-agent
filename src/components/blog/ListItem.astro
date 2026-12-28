@@ -28,39 +28,37 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
     image &&
       (link ? (
         <a class="relative block group" href={link}>
-          <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-gray-400 dark:bg-slate-700 rounded shadow-lg">
-            {image && (
-              <Image
-                src={image}
-                class="absolute inset-0 object-cover w-full h-full mb-6 rounded shadow-lg bg-gray-400 dark:bg-slate-700"
-                widths={[400, 900]}
-                width={900}
-                height={506}
-                sizes="(max-width: 900px) 400px, 900px"
-                alt={post.title}
-                format="webp"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </div>
-        </a>
-      ) : (
-        <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-gray-400 dark:bg-slate-700 rounded shadow-lg">
-          {image && (
+          <div class="relative aspect-video overflow-hidden bg-gray-200 dark:bg-slate-700 rounded-lg shadow-md">
             <Image
               src={image}
-              class="absolute inset-0 object-cover w-full h-full mb-6 rounded shadow-lg bg-gray-400 dark:bg-slate-700"
+              class="object-cover w-full h-full transition duration-300 group-hover:scale-[1.02]"
               widths={[400, 900]}
               width={900}
               height={506}
               sizes="(max-width: 900px) 400px, 900px"
-              alt={post.title}
+              layout="cover"
+              alt={post.imageAlt || post.title}
               format="webp"
               loading="lazy"
               decoding="async"
             />
-          )}
+          </div>
+        </a>
+      ) : (
+        <div class="relative aspect-video overflow-hidden bg-gray-200 dark:bg-slate-700 rounded-lg shadow-md">
+          <Image
+            src={image}
+            class="object-cover w-full h-full"
+            widths={[400, 900]}
+            width={900}
+            height={506}
+            sizes="(max-width: 900px) 400px, 900px"
+            layout="cover"
+            alt={post.imageAlt || post.title}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       ))
   }
