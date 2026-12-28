@@ -18,8 +18,6 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-// `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
-// the default crops it to the hero frame.
 const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const imageWhole = imageAspect === 'auto';
 ---
@@ -30,13 +28,13 @@ const imageWhole = imageAspect === 'auto';
       {bg ? <Fragment set:html={bg} /> : null}
     </slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20 lg:py-16 lg:flex lg:items-center lg:min-h-[calc(100vh-5rem)] lg:gap-8">
-      <div class="basis-1/2 text-center lg:text-left pb-10 md:pb-16 mx-auto">
+    <div class="py-8 md:py-10 lg:py-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div class="lg:col-span-6 text-center lg:text-left pb-8 lg:pb-0 mx-auto lg:mx-0">
         {
           badge && (
-            <span class="inline-block mb-4 rounded-full border border-[#FFA64D]/50 bg-[#FFF5E8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B85D00] shadow-sm dark:bg-[#FFA64D]/15 dark:text-[#FFC478] dark:border-[#FFA64D]/35 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <span class="inline-block mb-4 rounded-full border border-[#FFA64D]/50 bg-[#FFF5E8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B85D00] shadow-sm dark:bg-[#FFA64D]/15 dark:text-[#FFC478] dark:border-[#FFA64D]/35">
               {badge}
             </span>
           )
@@ -44,7 +42,7 @@ const imageWhole = imageAspect === 'auto';
         {
           tagline && (
             <p
-              class="text-base text-secondary dark:text-orange-300 font-bold tracking-wide uppercase"
+              class="text-sm sm:text-base text-secondary dark:text-orange-300 font-bold tracking-wide uppercase mb-2"
               set:html={tagline}
             />
           )
@@ -52,21 +50,28 @@ const imageWhole = imageAspect === 'auto';
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tight mb-4 font-heading text-heading text-balance"
+              class="text-4xl sm:text-5xl lg:text-[3.1rem] font-bold leading-tight tracking-tight mb-4 font-heading text-heading text-balance"
               set:html={title}
             />
           )
         }
-        <div class="max-w-3xl mx-auto lg:max-w-none">
-          {subtitle && <p class="text-xl text-muted mb-6 dark:text-slate-300" set:html={subtitle} />}
+        <div class="max-w-xl mx-auto lg:max-w-none">
+          {
+            subtitle && (
+              <p
+                class="text-lg md:text-xl text-muted mb-6 dark:text-slate-300 text-pretty leading-relaxed"
+                set:html={subtitle}
+              />
+            )
+          }
 
           {
             actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 lg:justify-start lg:m-0 lg:max-w-7xl">
+              <div class="max-w-xs sm:max-w-none m-auto flex flex-col sm:flex-row sm:justify-center gap-3.5 lg:justify-start lg:m-0">
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
-                      <Button {...(action || {})} class="w-full sm:mb-0" />
+                      <Button {...(action || {})} class="w-full sm:mb-0 whitespace-nowrap" />
                     </div>
                   ))
                 ) : (
@@ -78,26 +83,38 @@ const imageWhole = imageAspect === 'auto';
         </div>
         {content && <Fragment set:html={content} />}
       </div>
-      <div class="basis-1/2">
+      <div class="lg:col-span-6">
         {
           image && (
-            <div class="relative m-auto max-w-5xl">
+            <div class="relative m-auto w-full">
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />
-              ) : (
+              ) : imageWhole ? (
                 <Image
-                  class:list={[
-                    'mx-auto',
-                    imageWhole ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]' : 'rounded-xl w-full shadow-sm',
-                  ]}
-                  widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
+                  class="mx-auto w-auto max-h-[28rem] object-contain"
+                  widths={[400, 768, 1024]}
+                  sizes="(max-width: 1023px) 100vw, 560px"
                   loading="eager"
                   fetchpriority="high"
-                  {...(imageWhole ? { inferSize: true, layout: 'none' } : { width: 600, height: 600 })}
+                  layout="none"
                   format="webp"
                   {...imageProps}
                 />
+              ) : (
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl shadow-sm bg-gray-100 dark:bg-slate-800">
+                  <Image
+                    class="w-full h-full object-cover object-[center_20%]"
+                    widths={[400, 768, 1024, 1600]}
+                    sizes="(max-width: 1023px) 100vw, 560px"
+                    loading="eager"
+                    fetchpriority="high"
+                    width={1600}
+                    height={1000}
+                    layout="cover"
+                    format="webp"
+                    {...imageProps}
+                  />
+                </div>
               )}
             </div>
           )

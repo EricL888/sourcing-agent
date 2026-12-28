@@ -244,6 +244,7 @@ export interface Features extends Omit<Headline, 'classes'>, Widget {
   image?: string | unknown;
   items?: Array<Item>;
   columns?: number;
+  compact?: boolean;
   defaultIcon?: string;
   isBeforeContent?: boolean;
   isAfterContent?: boolean;

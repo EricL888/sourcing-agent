@@ -12,6 +12,7 @@ const {
   tagline = await Astro.slots.render('tagline'),
   items = [],
   columns = 3,
+  compact = false,
   defaultIcon,
 
   id,
@@ -20,10 +21,11 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-const columnsClass = getColumnsClass(columns);
+const columnsClass = compact ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' : getColumnsClass(columns);
 
-const cardClass =
-  'relative flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm';
+const cardClass = compact
+  ? 'relative flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm'
+  : 'relative flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -31,7 +33,7 @@ const cardClass =
 
   {
     items.length > 0 && (
-      <div class:list={['grid gap-5 md:gap-6', columnsClass]}>
+      <div class:list={['grid', compact ? 'gap-3 sm:gap-4' : 'gap-5 md:gap-6', columnsClass]}>
         {items.map(({ title: itemTitle, description, icon, callToAction, href }) => {
           const Card = href ? 'a' : 'div';
           return (
@@ -42,9 +44,31 @@ const cardClass =
                 href && 'transition hover:-translate-y-0.5 hover:shadow-md hover:border-[#FFA64D]/70',
               ]}
             >
-              {(icon || defaultIcon) && <Icon name={icon || defaultIcon} class="mb-4 w-10 h-10 text-primary" />}
-              <h3 class="text-lg font-bold leading-snug text-heading">{itemTitle}</h3>
-              {description && <p class="text-muted text-sm md:text-base mt-2 leading-relaxed" set:html={description} />}
+              {(icon || defaultIcon) && (
+                <Icon
+                  name={icon || defaultIcon}
+                  class={compact ? 'mb-2.5 w-7 h-7 sm:w-8 sm:h-8 text-primary' : 'mb-4 w-10 h-10 text-primary'}
+                />
+              )}
+              <h3
+                class={
+                  compact
+                    ? 'text-sm sm:text-base font-bold leading-snug text-heading'
+                    : 'text-lg font-bold leading-snug text-heading'
+                }
+              >
+                {itemTitle}
+              </h3>
+              {description && (
+                <p
+                  class={
+                    compact
+                      ? 'text-muted text-xs sm:text-sm mt-1 leading-relaxed line-clamp-2'
+                      : 'text-muted text-sm md:text-base mt-2 leading-relaxed'
+                  }
+                  set:html={description}
+                />
+              )}
               {callToAction && !href && (
                 <div class="mt-auto pt-3">
                   <Button {...callToAction} />

@@ -215,6 +215,7 @@ const productsSchema = {
     title="20+ Supported Sourcing Categories"
     subtitle="Click any category card to jump straight to our quote form with that category pre-filled."
     columns={4}
+    compact
     items={categories.map((cat) => ({
       ...cat,
       href: `${getPermalink('/contact')}?category=${encodeURIComponent(cat.title)}#inquiry`,

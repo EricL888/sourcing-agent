@@ -1,6 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
+import Hero2 from '~/components/widgets/Hero2.astro';
 import SocialProof from '~/components/widgets/SocialProof.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -63,7 +63,7 @@ const orgSchema = {
 <Layout metadata={{ title: `China Sourcing Agent | ${BRAND}`, ignoreTitleTemplate: true }}>
   <StructuredData slot="head" schema={[websiteSchema, orgSchema]} />
 
-  <Hero
+  <Hero2
     tagline="Yiwu · Guangzhou · Shenzhen Sourcing"
     title="China Sourcing Made Easier and Safer"
     subtitle={`${BRAND} helps you find verified factories in Yiwu, Guangzhou, Shenzhen and beyond, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
@@ -133,7 +133,11 @@ const orgSchema = {
         callToAction: { text: 'Basic Plan (5%)', href: getPermalink('/pricing') },
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features>
 
   <Features2
     id="clusters"
@@ -180,11 +184,7 @@ const orgSchema = {
         href: `${getPermalink('/contact')}?category=${encodeURIComponent('Shandong: Industrial & Textiles')}#inquiry`,
       },
     ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
-    </Fragment>
-  </Features2>
+  />
 
   <Steps
     id="process"
@@ -217,7 +217,11 @@ const orgSchema = {
       src: '~/assets/images/site/home-process.jpg',
       alt: 'Export cartons and wrapped cargo loaded neatly inside a shipping container',
     }}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Steps>
 
   <Comparison
     id="plans"
@@ -254,14 +258,7 @@ const orgSchema = {
       { label: 'Quality Issue Compensation', values: ['Replacement or compensation', 'Borne by you or supplier'] },
       { label: 'Free Warehousing', values: ['Up to 2 months', 'Up to 1 month'] },
     ]}
-  >
-    <Fragment slot="bg">
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-[#FFF9F2] via-[#F8FAFC] to-white dark:from-slate-900/50 dark:via-slate-900/30 dark:to-transparent"
-      >
-      </div>
-    </Fragment>
-  </Comparison>
+  />
 
   <Projects
     id="cases"
@@ -307,7 +304,11 @@ const orgSchema = {
         },
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Projects>
 
   <Features
     id="services"
@@ -388,7 +389,11 @@ const orgSchema = {
         job: 'Boutique Store Owner',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </TestimonialsCarousel>
 
   <FAQs
     id="faq"
@@ -430,7 +435,11 @@ const orgSchema = {
     linkText="View All Guides"
     information="Practical guides on verifying Chinese manufacturers, AQL quality inspections, and importing safely."
     count={4}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </BlogLatestPosts>
 
   <InquiryForm />
 </Layout>
