@@ -233,7 +233,26 @@ const serviceOptions = [
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.success !== false) {
-        window.location.href = form.dataset.next || '/thank-you';
+        const nextUrl = form.dataset.next || '/thank-you';
+        const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+        if (win.gtag) {
+          let redirected = false;
+          const goNext = () => {
+            if (!redirected) {
+              redirected = true;
+              window.location.href = nextUrl;
+            }
+          };
+          win.gtag('event', 'generate_lead', {
+            service: select?.value || '',
+            page_path: location.pathname,
+            transport_type: 'beacon',
+            event_callback: goNext,
+          });
+          window.setTimeout(goNext, 800);
+          return;
+        }
+        window.location.href = nextUrl;
         return;
       }
       throw new Error(data?.message || 'Submission failed');

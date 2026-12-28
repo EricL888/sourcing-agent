@@ -126,16 +126,6 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
           });
         }
       });
-
-      document.addEventListener('submit', function (e) {
-        const form = e.target && e.target.closest ? e.target.closest('form[data-inquiry-form]') : null;
-        if (!form) return;
-        const sel = form.querySelector('[data-inquiry-select]');
-        window.gtag('event', 'generate_lead', {
-          service: sel ? sel.value : '',
-          page_path: window.location.pathname,
-        });
-      });
     }
   })();
 </script>
