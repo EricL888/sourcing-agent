@@ -11,7 +11,7 @@ import { getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'Contact Us',
   description:
-    'Contact DHD Sourcing via inquiry form, email (eric@dhd-mfg.com), or WhatsApp (+86 171 5607 6767). Local teams across China, replies within 1 business day.',
+    'Contact DHD Sourcing via inquiry form, email (info@dhd-mfg.com), or WhatsApp (+86 171 5607 6767). Local teams across China, replies within 1 business day.',
 };
 
 const contactSchema = {
@@ -24,12 +24,12 @@ const contactSchema = {
     '@type': 'Organization',
     name: SITE?.name || 'DHD Sourcing',
     url: SITE?.site,
-    email: 'eric@dhd-mfg.com',
+    email: 'info@dhd-mfg.com',
     telephone: '+86-171-5607-6767',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      email: 'eric@dhd-mfg.com',
+      email: 'info@dhd-mfg.com',
       telephone: '+86-171-5607-6767',
       availableLanguage: ['English', 'Chinese'],
     },
@@ -57,9 +57,9 @@ const waHref =
     items={[
       {
         title: 'Email',
-        description: 'eric@dhd-mfg.com',
+        description: 'info@dhd-mfg.com',
         icon: 'tabler:mail',
-        href: 'mailto:eric@dhd-mfg.com',
+        href: 'mailto:info@dhd-mfg.com',
       },
       {
         title: 'WhatsApp',
