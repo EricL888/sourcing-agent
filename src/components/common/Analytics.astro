@@ -10,12 +10,92 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
   (function () {
     const el = document.getElementById('ga-init');
     const gaId = el && el.dataset ? el.dataset.id : '';
-    if (!gaId) return;
+
+    const EEA_UK_REGIONS = [
+      'AT',
+      'BE',
+      'BG',
+      'HR',
+      'CY',
+      'CZ',
+      'DK',
+      'EE',
+      'FI',
+      'FR',
+      'DE',
+      'GR',
+      'HU',
+      'IS',
+      'IE',
+      'IT',
+      'LV',
+      'LI',
+      'LT',
+      'LU',
+      'MT',
+      'NL',
+      'NO',
+      'PL',
+      'PT',
+      'RO',
+      'SK',
+      'SI',
+      'ES',
+      'SE',
+      'GB',
+      'CH',
+    ];
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('dhd_cookie_consent') || '';
+      } catch {
+        return '';
+      }
+    })();
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
       window.dataLayer.push(arguments);
     };
+
+    const initialState = saved === 'rejected' ? 'denied' : 'granted';
+    window.gtag('consent', 'default', {
+      analytics_storage: initialState,
+      ad_storage: initialState,
+      ad_user_data: initialState,
+      ad_personalization: initialState,
+    });
+
+    if (saved !== 'accepted') {
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        region: EEA_UK_REGIONS,
+        wait_for_update: 500,
+      });
+    }
+
+    window.__dhdSetConsent = function (accepted) {
+      const state = accepted ? 'granted' : 'denied';
+      try {
+        localStorage.setItem('dhd_cookie_consent', accepted ? 'accepted' : 'rejected');
+      } catch {
+        // ignore storage errors
+      }
+      window.gtag('consent', 'update', {
+        analytics_storage: state,
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+      });
+      window.dispatchEvent(new CustomEvent('dhd:consent-change', { detail: { accepted: !!accepted } }));
+    };
+
+    if (!gaId) return;
+
     window.gtag('js', new Date());
     window.gtag('config', gaId, { send_page_view: false });
 
