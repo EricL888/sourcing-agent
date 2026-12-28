@@ -45,7 +45,7 @@ const aspectSize = {
 <WidgetWrapper
   id={id}
   isDark={isDark}
-  containerClass={`max-w-7xl mx-auto ${isAfterContent ? 'pt-0 md:pt-0 lg:pt-0' : ''} ${classes?.container ?? ''}`}
+  containerClass={`max-w-6xl mx-auto ${isAfterContent ? 'pt-0 md:pt-0 lg:pt-0' : ''} ${classes?.container ?? ''}`}
   bg={bg}
 >
   <Headline
@@ -59,7 +59,7 @@ const aspectSize = {
       ...((classes?.headline as Record<string, string>) ?? {}),
     }}
   />
-  <div class="mx-auto max-w-7xl px-0 py-4 md:px-2">
+  <div class="mx-auto max-w-6xl px-0 py-4 md:px-2">
     <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-16`}>
       <div class="md:basis-1/2 self-center">
         {content && <div class="mb-10 text-lg dark:text-slate-400" set:html={content} />}
@@ -68,7 +68,7 @@ const aspectSize = {
           items.length > 0 && (
             <div class:list={['grid mx-auto gap-y-4 md:gap-y-8 gap-8', columnsClass]}>
               {items.map(({ title: itemTitle, description, icon, callToAction: itemCta }) => (
-                <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+                <div>
                   <div class="flex flex-row max-w-none">
                     <div class="flex justify-center">
                       <Icon
@@ -122,7 +122,7 @@ const aspectSize = {
                 <Fragment set:html={image} />
               ) : (
                 <Image
-                  class:list={['mx-auto w-full rounded-lg bg-gray-500 shadow-lg', aspectClass]}
+                  class:list={['mx-auto w-full rounded-xl bg-gray-200 shadow-sm', aspectClass]}
                   width={aspectSize.width}
                   height={aspectSize.height}
                   widths={[400, 640, 960]}

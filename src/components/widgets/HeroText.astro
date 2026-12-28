@@ -31,7 +31,7 @@ const {
       <div class="text-center max-w-5xl mx-auto">
         {
           badge && (
-            <span class="inline-block mb-4 rounded-full border border-[#FFA64D]/50 bg-[#FFF5E8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B85D00] shadow-sm dark:bg-[#FFA64D]/15 dark:text-[#FFC478] dark:border-[#FFA64D]/35 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <span class="inline-block mb-4 rounded-full border border-[#FFA64D]/50 bg-[#FFF5E8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B85D00] shadow-sm dark:bg-[#FFA64D]/15 dark:text-[#FFC478] dark:border-[#FFA64D]/35">
               {badge}
             </span>
           )
@@ -39,7 +39,7 @@ const {
         {
           tagline && (
             <p
-              class="text-base text-secondary dark:text-orange-300 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class="text-base text-secondary dark:text-orange-300 font-bold tracking-wide uppercase"
               set:html={tagline}
             />
           )
@@ -47,23 +47,14 @@ const {
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tight mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tight mb-4 font-heading text-heading text-balance"
               set:html={title}
             />
           )
         }
         <div class="max-w-3xl mx-auto">
-          {
-            subtitle && (
-              <p
-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-                set:html={subtitle}
-              />
-            )
-          }
-          <div
-            class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-          >
+          {subtitle && <p class="text-xl text-muted mb-6 dark:text-slate-300" set:html={subtitle} />}
+          <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
             {
               callToAction && (
                 <div class="flex w-full sm:w-auto">

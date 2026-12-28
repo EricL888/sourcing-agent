@@ -37,7 +37,7 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
   typeof period === 'object' && period !== null ? period[billing] : period;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
   <aw-pricing data-billing="monthly">
@@ -87,11 +87,11 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                 ribbonTitle,
                 highlight,
               }) => (
-                <div class="flex w-full justify-center intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+                <div class="flex w-full justify-center">
                   {price !== undefined && period && (
                     <div
                       class:list={[
-                        'relative rounded-lg backdrop-blur border bg-white dark:bg-slate-900 shadow px-6 py-8 flex w-full max-w-sm flex-col justify-between text-center',
+                        'relative rounded-xl backdrop-blur border bg-white dark:bg-slate-900 shadow-sm px-6 py-8 flex w-full max-w-sm flex-col justify-between text-center',
                         highlight
                           ? 'border-[#FFA64D] ring-1 ring-[#FFA64D]/70 shadow-[0_14px_38px_-8px_rgba(255,143,46,0.22)]'
                           : 'border-gray-200 dark:border-gray-700',

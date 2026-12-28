@@ -17,10 +17,8 @@ const image = await findImage(post.image);
 const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
 ---
 
-<article
-  class="mb-6 transition intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
->
-  <div class="relative aspect-video overflow-hidden bg-gray-200 dark:bg-slate-700 rounded-lg shadow-md mb-5">
+<article class="mb-6">
+  <div class="relative aspect-video overflow-hidden bg-gray-200 dark:bg-slate-700 rounded-xl shadow-sm mb-5">
     {
       image &&
         (link ? (

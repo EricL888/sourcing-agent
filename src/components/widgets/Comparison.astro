@@ -39,7 +39,7 @@ const hasActions = columns.some((c) => c.callToAction);
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
-  <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700">
+  <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-700 shadow-sm">
     <table class="w-full min-w-[40rem] border-collapse text-left text-sm md:text-base">
       <thead>
         <tr class="border-b border-gray-200 dark:border-slate-700">

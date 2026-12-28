@@ -19,7 +19,7 @@ const {
   subtitle = await Astro.slots.render('subtitle'),
   tagline = await Astro.slots.render('tagline'),
   actions = await Astro.slots.render('actions'),
-  layout = 'card',
+  layout = 'banner',
 
   id,
   isDark = false,
@@ -33,8 +33,8 @@ const {
     class:list={[
       'text-center',
       layout === 'banner'
-        ? 'mx-auto rounded-2xl bg-gradient-to-br from-[#0F1E36] via-[#13294B] to-[#0B1628] shadow-xl dark:border dark:border-slate-700/70 px-6 py-12 md:py-16 text-white'
-        : 'max-w-3xl mx-auto p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600',
+        ? 'mx-auto rounded-xl bg-gradient-to-br from-[#0F1E36] via-[#13294B] to-[#0B1628] shadow-xl dark:border dark:border-slate-700/70 px-6 py-12 md:py-16 text-white'
+        : 'max-w-3xl mx-auto p-6 rounded-xl shadow-sm dark:shadow-none dark:border dark:border-slate-600',
     ]}
   >
     <Headline
