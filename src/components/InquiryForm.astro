@@ -24,7 +24,7 @@ const waHref =
 const field =
   'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-default';
 
-const serviceOptions = [
+const baseServiceOptions = [
   { value: 'Find new suppliers (Pro Plan)', label: 'Find new suppliers (Pro Plan - $0 fee)' },
   { value: 'Manage my existing suppliers (Basic Plan)', label: 'Manage my existing suppliers (Basic Plan - 5%)' },
   { value: '1688 Sourcing', label: '1688.com Sourcing & Purchasing' },
@@ -36,6 +36,10 @@ const serviceOptions = [
   { value: 'Dropshipping Fulfillment', label: 'Dropshipping Fulfillment' },
   { value: 'Product Photography & Design', label: 'Product Photography & Design' },
 ];
+
+const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultService)
+  ? baseServiceOptions
+  : [{ value: defaultService, label: defaultService }, ...baseServiceOptions];
 ---
 
 <section id={id} class="mx-auto max-w-3xl px-4 py-8 md:py-10 scroll-mt-20">
@@ -152,8 +156,8 @@ const serviceOptions = [
       </div>
 
       <p class="text-center text-xs text-muted">
-        Free quote with no obligation. Your information is handled under our{' '}
-        <a href="/privacy" class="underline hover:text-primary">Privacy Policy</a>.
+        Free quote with no obligation — we reply within 1 business day. Protected under our{' '}
+        <a href={getPermalink('/privacy')} class="underline hover:text-primary">Privacy Policy</a>.
       </p>
     </form>
   </div>
@@ -226,33 +230,36 @@ const serviceOptions = [
     setFormSubmitting(form, true);
 
     try {
+      const formData = new FormData(form);
+      formData.delete('redirect');
+      const payload = Object.fromEntries(formData.entries());
+
       const res = await fetch(form.action, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null);
-      if (res.ok && data?.success !== false) {
+      if (res.ok && data?.success === true) {
         const nextUrl = form.dataset.next || '/thank-you';
-        const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-        if (win.gtag) {
-          let redirected = false;
-          const goNext = () => {
-            if (!redirected) {
-              redirected = true;
-              window.location.href = nextUrl;
-            }
-          };
-          win.gtag('event', 'generate_lead', {
-            service: select?.value || '',
-            page_path: location.pathname,
-            transport_type: 'beacon',
-            event_callback: goNext,
-          });
-          window.setTimeout(goNext, 800);
+        const win = window as unknown as {
+          __dhdConsent?: { trackEvent: (n: string, p: Record<string, unknown>, cb: () => void) => void };
+        };
+        const goNext = () => {
+          window.location.href = nextUrl;
+        };
+        if (win.__dhdConsent?.trackEvent) {
+          win.__dhdConsent.trackEvent(
+            'generate_lead',
+            { service: select?.value || '', page_path: location.pathname },
+            goNext
+          );
           return;
         }
-        window.location.href = nextUrl;
+        goNext();
         return;
       }
       throw new Error(data?.message || 'Submission failed');

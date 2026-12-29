@@ -1,13 +1,23 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import LeadForm from '~/components/LeadForm.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import InquiryForm from '~/components/InquiryForm.astro';
+
+const metadata = {
+  title: 'Affiliate Program',
+  robots: { index: false, follow: false },
+};
 ---
 
-<Layout metadata={{ title: 'Affiliate Program', robots: { index: false, follow: false } }}>
-  <section class="mx-auto max-w-3xl px-4 pt-16 text-center">
-    <h1 class="mb-4 text-4xl font-bold">Affiliate Program</h1><p>
-      Interested in referring clients? Send us your details to discuss terms.
-    </p>
-  </section>
-  <LeadForm title="Apply" subject="Affiliate application" />
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Partnerships"
+    title="Affiliate Program"
+    subtitle="Interested in referring clients? Send us your details to discuss partnership terms."
+  />
+  <InquiryForm
+    title="Apply for Affiliate Partnership"
+    subtitle="Tell us about your audience or client network and we will reply within 1 business day."
+    defaultService="Affiliate Partnership"
+  />
 </Layout>

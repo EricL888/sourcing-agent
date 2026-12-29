@@ -41,7 +41,7 @@ const badges = layout === 'badges';
       items.map(({ label, value, icon, image, href, rating, color }) => {
         const Item = href ? 'a' : 'div';
         return (
-          <li class:list={badges ? '' : 'flex justify-center md:px-8 lg:px-12'}>
+          <li class:list={badges ? '' : 'flex justify-center md:px-5 lg:px-8'}>
             <Item
               href={href}
               target={href ? '_blank' : undefined}

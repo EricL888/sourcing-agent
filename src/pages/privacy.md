@@ -40,14 +40,9 @@ We **do not** sell, rent, or trade your personal or business information to thir
 - **Supply Chain Partners**: Factories, packaging printers, freight forwarders, and customs brokers strictly as required to quote, manufacture, inspect, or deliver your goods;
 - **Legal & Regulatory Authorities**: Where required to comply with applicable laws, customs regulations, or valid legal processes.
 
-## 5. Cookies, Local Storage & Analytics
+## 5. Cookies & Analytics
 
-Our website uses lightweight browser storage and third-party analytics:
-
-- **Essential Browser Storage**: We use essential `localStorage` and `sessionStorage` strictly to remember your light/dark color theme, your cookie preference (`dhd_cookie_consent`), and the page where you initiated an inquiry. These do not track you across external websites.
-- **Analytics Cookies (Google Analytics 4)**: We use Google Analytics 4 (`G-QV9GLHZZDP`) to understand aggregate site traffic and measure conversions (such as quote requests and WhatsApp/email clicks). Google Analytics uses cookies such as `_ga` and `_ga_*` to distinguish sessions.
-- **Regional Consent & Google Consent Mode v2**: For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, non-essential analytics and advertising storage default to denied until you click **Accept**. When denied, Google Analytics operates without storing advertising or analytics cookies in your browser.
-- **Changing Your Preferences**: You can update or withdraw your consent anytime by clicking **Cookie Settings** in the website footer, or by blocking/deleting cookies in your browser settings.
+We use essential browser storage needed to run this site (such as your theme preference, privacy choice, and inquiry page context). Where required by law, we ask for your consent before using Google Analytics to measure site visits and inquiries. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
 
 ## 6. Data Security & Retention
 
