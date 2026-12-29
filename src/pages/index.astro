@@ -15,6 +15,7 @@ import InquiryForm from '~/components/InquiryForm.astro';
 
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'site:config';
+import { CASE_STUDIES, TESTIMONIALS } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const BRAND = SITE?.name || 'DHD Sourcing';
@@ -46,6 +47,8 @@ const orgSchema = {
   },
   address: {
     '@type': 'PostalAddress',
+    addressLocality: 'Qingdao',
+    addressRegion: 'Shandong',
     addressCountry: 'CN',
   },
   areaServed: 'Worldwide',
@@ -254,8 +257,14 @@ const orgSchema = {
       { label: 'Supplier Sourcing & Negotiation', values: [true, 'Use your own supplier'] },
       { label: 'Service Fee', values: ['$0 (included in unit quote)', '5% of product value (min. $100)'] },
       { label: 'Production Follow-Up', values: [true, true] },
-      { label: 'AQL 2.5 Quality Inspection', values: ['Included (Free)', 'Included (Free)'] },
-      { label: 'Quality Issue Compensation', values: ['Replacement or compensation', 'Borne by you or supplier'] },
+      {
+        label: 'AQL 2.5 Warehouse Inspection',
+        values: ['Included free (at our warehouse)', 'Included free (at our warehouse)'],
+      },
+      {
+        label: 'Quality Issue Compensation',
+        values: ['Replacement or compensation (per PI; 14-day claim)', 'Borne by you or supplier'],
+      },
       { label: 'Free Warehousing', values: ['Up to 2 months', 'Up to 1 month'] },
     ]}
   />
@@ -266,44 +275,7 @@ const orgSchema = {
     title="Recent Sourcing & Customization Cases"
     subtitle="Examples of how our local team handles factory sourcing, packaging upgrades, and quality control."
     callToAction={{ text: 'View All Case Studies', href: getPermalink('/case-studies'), variant: 'secondary' }}
-    items={[
-      {
-        title: 'Private Label Home & Kitchen Packaging Upgrade',
-        description:
-          'Sourced 3 factories, replaced generic polybags with custom color boxes and barcode labels, and cut unit cost by 14%.',
-        tags: ['Private Label', 'Amazon FBA', 'Custom Packaging'],
-        result: '14% lower landed cost',
-        href: getPermalink('/case-studies'),
-        image: {
-          src: '~/assets/images/site/case-packaging.jpg',
-          alt: 'Custom-printed die-cut retail packaging boxes in multiple finishes',
-        },
-      },
-      {
-        title: 'Multi-Factory Consolidation for Retail Chain',
-        description:
-          'Coordinated 5 suppliers across Shandong and Zhejiang into our warehouse for unified QC and one 40HQ container shipment.',
-        tags: ['Consolidation', 'Quality Control', 'Sea Freight'],
-        result: 'Saved $2,800+ in freight',
-        href: getPermalink('/case-studies'),
-        image: {
-          src: '~/assets/images/site/case-consolidation.jpg',
-          alt: 'Consolidated export cartons staged beside a COSCO shipping container',
-        },
-      },
-      {
-        title: '1-by-1 Defect Catch Before Balance Payment',
-        description:
-          'Pre-shipment inspection flagged cosmetic scratches on 12% of an order; factory reworked all faulty units prior to loading.',
-        tags: ['Quality Inspection', 'Rework Control'],
-        result: '0% defective shipment',
-        href: getPermalink('/case-studies'),
-        image: {
-          src: '~/assets/images/site/case-inspection.jpg',
-          alt: 'Unpacked upholstered furniture frame and hardware undergoing pre-shipment inspection',
-        },
-      },
-    ]}
+    items={CASE_STUDIES.map((c) => ({ ...c, href: getPermalink('/case-studies') }))}
   >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
@@ -324,7 +296,8 @@ const orgSchema = {
       },
       {
         title: 'Product Inspection',
-        description: 'Free AQL 2.5 sampling or optional 1-by-1 full inspection before goods leave China.',
+        description:
+          'Free AQL 2.5 sampling at our consolidation warehouse (on-site factory visits & 1-by-1 checks quoted separately).',
         icon: 'tabler:shield-check',
         callToAction: { text: 'Details', href: getPermalink('/services/quality-control') },
       },
@@ -359,36 +332,7 @@ const orgSchema = {
     id="testimonials"
     tagline="Client Feedback"
     title="Trusted by Importers & E-Commerce Brands"
-    testimonials={[
-      {
-        rating: 5,
-        testimonial:
-          'Marc is a straight-talking, quality-focused partner. DHD Sourcing gives us honest guidance we can count on—easily recommended.',
-        name: 'Michael Anderson',
-        job: 'Wholesale Business Owner',
-      },
-      {
-        rating: 5,
-        testimonial:
-          "Over a year in with DHD Sourcing, three orders closed this year alone. Christina keeps things smooth and dependable, and we're building on it.",
-        name: 'Daniel Carter',
-        job: 'E-commerce Entrepreneur',
-      },
-      {
-        rating: 5,
-        testimonial:
-          'When our original factory fell behind, DHD Sourcing lined up a backup fast. Tight QC and follow-through saved both budget and schedule.',
-        name: 'Ryan Mitchell',
-        job: 'Founder of an Online Retail Brand',
-      },
-      {
-        rating: 5,
-        testimonial:
-          "Multi-year partnership, sharp pricing, and end-to-end execution. Sarah's communication is top-notch, and handling packing to freight frees up my time.",
-        name: 'Emily Richardson',
-        job: 'Boutique Store Owner',
-      },
-    ]}
+    testimonials={TESTIMONIALS}
   >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
@@ -404,12 +348,12 @@ const orgSchema = {
       {
         title: 'How do you charge for sourcing?',
         description:
-          'Pro Plan: $0 service fee when we find your supplier (our margin is built into the transparent unit quote, with quality issue compensation and 2 months free warehousing). Basic Plan: 5% of product value (min. $100) when you use your own supplier.',
+          'Pro Plan: $0 separate service fee when we find your supplier (our margin is built into the unit quote, with 2 months free warehousing and defect replacement or compensation per confirmed PI within 14 days of receipt). Basic Plan: 5% of product value (min. $100/order) when you use your own supplier.',
       },
       {
         title: 'Is there a minimum order value or low-value order fee?',
         description:
-          'Each product line should average at least $500. Otherwise, a $25 handling fee applies per product below $500.',
+          'On both plans, we check the average order value across all SKUs. If the average is $500+ per SKU (e.g., 4 SKUs totaling $2,000+), there is no extra handling fee. If the order average falls below $500 per SKU, a $25 handling fee applies to each individual SKU under $500.',
       },
       {
         title: 'Can I use my own Chinese supplier?',
@@ -419,7 +363,7 @@ const orgSchema = {
       {
         title: 'What quality inspection is included?',
         description:
-          'Standard AQL 2.5 pre-shipment inspection is included free on both plans. Higher sampling ratios, 1-by-1 full inspection, and on-site factory audits can be added upon request.',
+          'Standard AQL 2.5 sampling inspection is included free on both plans once cargo arrives at our consolidation warehouse. On-site factory inspections prior to dispatch, 1-by-1 full checks, and factory audits are quoted separately by project.',
       },
       {
         title: 'How do I pay for orders and samples?',

@@ -58,7 +58,7 @@ const serviceSchema = {
   <HeroText
     badge="For Amazon Sellers"
     title="Amazon FBA Prep & Direct China-to-FBA Shipping"
-    subtitle="Save money and weeks of turnaround by completing FNSKU labeling, bundling, quality inspection, and carton compliance right in China—whether you are launching your first SKU or restocking multiple markets."
+    subtitle="Amazon US ended official FBA prep and labeling services on January 1, 2026. Complete FNSKU labeling, polybagging, bundling, and quality inspection in China before shipping—avoiding costly rejections and preserving reimbursement eligibility."
     callToAction={{ text: 'Get FBA Prep Quote', href: '#inquiry', icon: 'tabler:brand-amazon' }}
     callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
   />
@@ -66,7 +66,7 @@ const serviceSchema = {
   <SocialProof
     items={[
       { value: 'FNSKU', label: 'Unit & Carton Labeling', icon: 'tabler:brand-amazon' },
-      { value: 'Free AQL 2.5', label: 'Check Before Dispatch', icon: 'tabler:shield-check' },
+      { value: 'Free AQL 2.5', label: 'Warehouse Check', icon: 'tabler:shield-check' },
       { value: '1–2 Mo.', label: 'Free Warehousing', icon: 'tabler:building-warehouse' },
       { value: 'DDP', label: 'Air & Sea to FBA', icon: 'tabler:truck' },
     ]}
@@ -85,9 +85,9 @@ const serviceSchema = {
         icon: 'tabler:coin',
       },
       {
-        title: '2. Paying Freight on Defective Units',
+        title: '2. Catching Defects Before Freight',
         description:
-          'Inspecting inside our warehouse before dispatch ensures you never pay air or sea freight—or Amazon storage fees—on damaged goods.',
+          'Inspecting inside our warehouse before dispatch helps catch batch defects before you pay international freight—or Amazon storage fees—on damaged goods.',
         icon: 'tabler:shield-check',
       },
       {
@@ -169,7 +169,7 @@ const serviceSchema = {
       {
         title: 'Receive, Consolidate & Inspect Cargo',
         description:
-          'Goods arrive at our warehouse for free AQL 2.5 sampling inspection (or optional 1-by-1 full inspection quoted per SKU).',
+          'Goods arrive at our consolidation warehouse for free AQL 2.5 sampling inspection (or optional 1-by-1 full inspection quoted per SKU).',
       },
       {
         title: 'Prep, Label, Bundle & Pack to Spec',
@@ -187,7 +187,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Already Have a Supplier?"
-    description="Use our Basic Plan (5% of product value, min. $100/order) to have your existing Chinese factories ship to our warehouse for inspection, consolidation, and 1 month of free storage. Specialized prep tasks (FNSKU labeling, polybagging, kitting, custom repacking) are quoted transparently per SKU or project before work starts."
+    description="Since January 1, 2026, Amazon US no longer provides FBA prep or labeling services—making pre-shipment prep in China essential. Use our Basic Plan (5% of product value, min. $100/order) to ship existing factory orders to our warehouse for free AQL 2.5 inspection and 1 month free storage, or Pro Plan ($0 sourcing fee, 2 months free storage). FNSKU labeling, polybagging, and kitting are quoted transparently per SKU."
   />
 
   <FAQs
@@ -211,9 +211,14 @@ const serviceSchema = {
           'We verify SKU counts against your packing list, print clear scannable labels directly from your Seller Central PDFs, and share close-up confirmation photos of labeled units and sealed cartons before dispatch.',
       },
       {
+        title: 'Why is prepping in China more important since 2026?',
+        description:
+          'Amazon US ended its own FBA prep and item-labeling service on January 1, 2026, meaning inventory must arrive fully prepped and barcoded—otherwise shipments risk rejection or losing lost/damaged reimbursement eligibility. Completing prep in China eliminates extra domestic 3PL legs.',
+      },
+      {
         title: 'Do you accept smaller test orders for a first FBA launch?',
         description:
-          'Yes. New Amazon sellers are welcome. You can test smaller quantities, combine multiple variations into one consolidated shipment, and simply keep in mind our $25 handling fee for individual SKUs below $500.',
+          'Yes. New Amazon sellers are welcome. On multi-SKU orders, if the average order value across all SKUs is $500 or more (e.g., 4 SKUs totaling $2,000+), there is no extra handling fee. Only when the order average falls below $500 per SKU does a $25 fee apply to each SKU under $500.',
       },
       {
         title: 'Can you bundle products from two different Chinese factories?',

@@ -13,7 +13,7 @@ tags:
 author: 'DHD Sourcing Team'
 ---
 
-Paying the final 70% balance to a Chinese factory without inspecting finished cargo is one of the highest-risk mistakes in international trade. Under standard [payment milestones](/payment), pre-shipment quality control is your checkpoint before releasing final funds—and a core step in our [step-by-step guide to importing from China](/blog/how-to-import-from-china).
+Paying the remaining 50%–70% balance to a Chinese factory without inspecting finished cargo is one of the highest-risk mistakes in international trade. Under standard [payment milestones](/payment), pre-shipment quality control is your checkpoint before releasing final funds—and a core step in our [step-by-step guide to importing from China](/blog/how-to-import-from-china).
 
 Here is how to decide between AQL 2.5 sampling and 1-by-1 full unit inspection.
 
@@ -26,7 +26,7 @@ Here is how to decide between AQL 2.5 sampling and 1-by-1 full unit inspection.
 - Basic functional, assembly, and safety checks
 - Retail packaging, inserts, scannable barcodes (such as Amazon FNSKU), and export carton durability
 
-Through our [Quality Control & Factory Audits](/services/quality-control) service, standard **AQL 2.5 pre-shipment inspection is included free** on both our Pro Plan ($0 service fee) and Basic Plan (5%, min. $100 for managing your existing supplier)—see full details on our [Pricing Plans](/pricing) page. Photo and video inspection reports are delivered within **24–48 hours**.
+Through our [Quality Control & Factory Audits](/services/quality-control) service, standard **AQL 2.5 sampling inspection is included free once cargo reaches our consolidation warehouse** on both our Pro Plan ($0 separate service fee) and Basic Plan (5%, min. $100/order)—while optional on-site factory visits before dispatch are quoted separately. See full details on our [Pricing Plans](/pricing) page. Photo and video inspection reports are delivered within **24–48 hours**.
 
 ## When Should You Choose 1-by-1 Inspection or a Factory Audit?
 

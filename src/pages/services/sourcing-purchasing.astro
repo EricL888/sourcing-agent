@@ -151,8 +151,8 @@ const serviceSchema = {
       { label: 'Standardized Multi-Factory Quote Check', values: [true, false] },
       { label: 'Consolidated Sample Inspection & Forwarding', values: [true, false] },
       { label: 'Local Production Milestone Follow-Up', values: [true, 'Email / chat only'] },
-      { label: 'Free AQL 2.5 Check Before Final Balance', values: ['Included (Free)', 'Extra cost / skipped'] },
-      { label: 'Small Test Orders Welcome', values: ['Yes ($25 fee under $500/SKU)', 'Often high MOQ'] },
+      { label: 'Warehouse AQL 2.5 Check', values: ['Included free (at warehouse)', 'Extra cost / skipped'] },
+      { label: 'Small Test Orders Welcome', values: ['Yes ($25/SKU if order avg < $500)', 'Often high MOQ'] },
     ]}
   />
 
@@ -187,7 +187,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Transparent Plans:"
-    description="Pro Plan charges $0 service fee when we source your supplier (margin included transparently in unit price, 2 months free storage, quality replacement/compensation). Basic Plan charges 5% (min. $100/order) to manage your existing Chinese factory. Small SKU orders below $500 are welcome with a $25 handling fee per SKU."
+    description="Pro Plan charges $0 separate service fee (margin built transparently into unit price, 2 months free warehousing, defect replacement/compensation per PI within 14 days). Basic Plan charges 5% (min. $100/order) for your own factory with 1 month free warehousing. Both plans include free AQL 2.5 warehouse inspection; orders averaging under $500/SKU incur $25 per SKU below $500."
   />
 
   <FAQs
@@ -203,7 +203,7 @@ const serviceSchema = {
       {
         title: 'Can I start with a small test order before placing a bulk order?',
         description:
-          'Yes. We actively support new brands and small test orders. Each product line is structured around a $500 average; if a SKU order is below $500, we simply apply a $25 handling fee per affected SKU.',
+          'Yes. We check the average order value across all SKUs in your order. If the average is $500 or more per SKU (e.g., 4 SKUs totaling $2,000+), there is no handling fee. Only when the order average falls below $500 per SKU does a $25 fee apply to each SKU under $500.',
       },
       {
         title: 'What is the difference between your Pro Plan and Basic Plan?',

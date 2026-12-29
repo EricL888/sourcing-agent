@@ -5,6 +5,7 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import Projects from '~/components/widgets/Projects.astro';
 import TestimonialsCarousel from '~/components/widgets/TestimonialsCarousel.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { CASE_STUDIES, TESTIMONIALS } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -24,78 +25,9 @@ const metadata = {
     callToAction={{ text: 'Discuss Your Project', href: getPermalink('/contact') }}
   />
 
-  <Projects
-    columns={3}
-    items={[
-      {
-        title: 'Amazon Private Label Packaging & Bundling',
-        description:
-          'Matched a US seller with two factories, custom-printed rigid retail boxes, applied FNSKU barcodes, and shipped DDP to FBA.',
-        tags: ['Private Label', 'FBA Prep', 'DDP'],
-        result: '14% unit cost reduction',
-        image: {
-          src: '~/assets/images/site/case-packaging.jpg',
-          alt: 'Custom-printed die-cut retail packaging boxes in multiple finishes',
-        },
-      },
-      {
-        title: '5-Factory Consolidation into One 40HQ Container',
-        description:
-          'Stored orders from 5 different factories up to 5 weeks free, unified export documents, and loaded a single container.',
-        tags: ['Consolidation', 'Warehousing', 'Sea Freight'],
-        result: 'Saved $2,800+ in logistics',
-        image: {
-          src: '~/assets/images/site/case-consolidation.jpg',
-          alt: 'Consolidated export cartons staged beside a COSCO shipping container',
-        },
-      },
-      {
-        title: 'Pre-Shipment QC Caught 12% Cosmetic Defects',
-        description:
-          'Our inspector identified finish scratches during AQL sampling and held balance payment until the factory replaced defective units.',
-        tags: ['Quality Control', 'AQL 2.5'],
-        result: '100% compliant shipment',
-        image: {
-          src: '~/assets/images/site/case-inspection.jpg',
-          alt: 'Unpacked upholstered furniture frame and hardware undergoing pre-shipment inspection',
-        },
-      },
-    ]}
-  />
+  <Projects columns={3} items={CASE_STUDIES} />
 
-  <TestimonialsCarousel
-    title="Client Reviews"
-    testimonials={[
-      {
-        rating: 5,
-        testimonial:
-          'Marc is a straight-talking, quality-focused partner. DHD Sourcing gives us honest guidance we can count on—easily recommended.',
-        name: 'Michael Anderson',
-        job: 'Wholesale Business Owner',
-      },
-      {
-        rating: 5,
-        testimonial:
-          "Over a year in with DHD Sourcing, three orders closed this year alone. Christina keeps things smooth and dependable, and we're building on it.",
-        name: 'Daniel Carter',
-        job: 'E-commerce Entrepreneur',
-      },
-      {
-        rating: 5,
-        testimonial:
-          'When our original factory fell behind, DHD Sourcing lined up a backup fast. Tight QC and follow-through saved both budget and schedule.',
-        name: 'Ryan Mitchell',
-        job: 'Founder of an Online Retail Brand',
-      },
-      {
-        rating: 5,
-        testimonial:
-          "Multi-year partnership, sharp pricing, and end-to-end execution. Sarah's communication is top-notch, and handling packing to freight frees up my time.",
-        name: 'Emily Richardson',
-        job: 'Boutique Store Owner',
-      },
-    ]}
-  />
+  <TestimonialsCarousel title="Client Reviews" testimonials={TESTIMONIALS} />
 
   <CallToAction
     title="Want results like these for your supply chain?"

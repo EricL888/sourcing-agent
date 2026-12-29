@@ -18,9 +18,9 @@ DHD Sourcing provides supply chain support for international importers, retailer
 
 - **Quote Validity**: All unit prices, customization fees, and freight estimates remain valid only for the period stated in the quotation and are subject to raw material costs, supplier availability, foreign exchange rates, and carrier rates at the time of deposit.
 - **Order-Specific Agreement**: Final pricing, specifications, lead times, MOQs, and inspection criteria are governed by the written Proforma Invoice (PI) confirmed by both parties for each order.
-- **Pro Plan ($0 Service Fee)**: When DHD Sourcing sources and designates the supplier, our sourcing margin is built transparently into the quoted unit price, with no separate sourcing commission. Includes free AQL 2.5 pre-shipment inspection, up to 2 months of free warehousing, and replacement or compensation for verified manufacturing defects covered by the confirmed PI.
-- **Basic Plan (5%, Minimum $100 per Order)**: When the client uses their own designated Chinese supplier, a 5% service fee (minimum USD $100 per order) applies. Includes production follow-up, free AQL 2.5 pre-shipment inspection, and up to 1 month of free warehousing. Manufacturing defect liability remains with the client's designated supplier.
-- **Low-Value SKU Handling Fee**: Each product line is expected to average at least USD $500. Where the average order value per product falls below USD $500, a USD $25 handling fee applies per affected product line.
+- **Pro Plan ($0 Service Fee)**: When DHD Sourcing sources and designates the supplier, our sourcing margin is built transparently into the quoted unit price, with no separate sourcing commission. Includes free AQL 2.5 inspection at our consolidation warehouse, up to 2 months of free warehousing, and replacement or compensation for verified manufacturing defects covered by the confirmed PI.
+- **Basic Plan (5%, Minimum $100 per Order)**: When the client uses their own designated Chinese supplier, a 5% service fee (minimum USD $100 per order) applies. Includes production follow-up, free AQL 2.5 inspection at our consolidation warehouse, and up to 1 month of free warehousing. Manufacturing defect liability remains with the client's designated supplier.
+- **Low-Value SKU Handling Fee**: On both Pro and Basic plans, multi-SKU orders are evaluated by average order value across all SKUs. If the order average is USD $500 or more per SKU (for example, 4 SKUs totaling USD $2,000+), no handling fee applies. If the order average falls below USD $500 per SKU, a USD $25 handling fee applies to each individual SKU below USD $500.
 
 ## 3. Samples, Customization & Compliance
 
@@ -38,8 +38,8 @@ Unless otherwise stated in a confirmed Proforma Invoice:
 
 ## 5. Quality Control & Inspection
 
-- Standard **AQL 2.5 pre-shipment sampling inspection** is included free of charge on both the Pro Plan and Basic Plan.
-- Higher sampling ratios, **1-by-1 full unit inspection**, laboratory testing, and on-site factory audits are available as optional add-on services quoted separately prior to execution.
+- Standard **AQL 2.5 sampling inspection** at our consolidation warehouse is included free of charge on both the Pro Plan and Basic Plan.
+- On-site pre-dispatch factory inspections, higher sampling ratios, **1-by-1 full unit inspection**, laboratory testing, and factory audits are available as optional add-on services quoted separately prior to execution.
 - Because sampling inspections evaluate a statistical subset of units, AQL inspection reduces defect risk but does not guarantee zero individual defects across 100% of units unless 100% inspection is separately commissioned.
 - Any quality claim must be submitted in writing with clear photos, videos, and carton details within **14 calendar days** of cargo receipt at the destination address.
 
@@ -76,6 +76,6 @@ We reserve the right to update these Terms at any time by posting a revised vers
 For questions regarding these Terms, please contact:
 
 - **Company**: DHD Sourcing
-- **Location**: Qingdao, Shandong, China
+- **Headquarters**: Qingdao, Shandong, China (offices in Yiwu, Guangzhou, Shenzhen, Foshan & Ningbo)
 - **Email**: [info@dhd-mfg.com](mailto:info@dhd-mfg.com)
 - **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.)

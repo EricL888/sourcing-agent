@@ -42,8 +42,8 @@ const metadata = {
         items: [
           { description: 'Supplier sourcing & price negotiation' },
           { description: 'Sample consolidation & quality check' },
-          { description: 'Free AQL 2.5 pre-shipment inspection' },
-          { description: 'Replacement or compensation for quality issues' },
+          { description: 'Free AQL 2.5 warehouse inspection' },
+          { description: 'Defect replacement or compensation (per PI; 14-day claim)' },
           { description: '2 months free warehousing in China' },
         ],
         callToAction: {
@@ -60,7 +60,7 @@ const metadata = {
         items: [
           { description: 'Use your own existing Chinese factory' },
           { description: 'Production schedule follow-up' },
-          { description: 'Free AQL 2.5 pre-shipment inspection' },
+          { description: 'Free AQL 2.5 warehouse inspection' },
           { description: 'Quality losses borne by you or your supplier' },
           { description: '1 month free warehousing in China' },
         ],
@@ -82,11 +82,14 @@ const metadata = {
     rows={[
       { label: 'Supplier Search & Verification', values: [true, 'Client provides supplier'] },
       { label: 'Order & Production Follow-Up', values: [true, true] },
-      { label: 'AQL 2.5 Pre-Shipment Inspection', values: ['Included (Free)', 'Included (Free)'] },
+      {
+        label: 'AQL 2.5 Warehouse Inspection',
+        values: ['Included free (at our warehouse)', 'Included free (at our warehouse)'],
+      },
       { label: '1-by-1 Full Inspection', values: ['Optional add-on', 'Optional add-on'] },
       {
         label: 'Defective Goods Compensation',
-        values: ['Covered (replace/refund)', 'Client / supplier responsibility'],
+        values: ['Replacement or compensation (per PI; 14-day claim)', 'Client / supplier responsibility'],
       },
       { label: 'Free Warehousing', values: ['2 months', '1 month'] },
       { label: 'Multi-Factory Consolidation', values: [true, true] },
@@ -125,17 +128,17 @@ const metadata = {
       {
         title: 'Is there a fee for low-value orders?',
         description:
-          'Each product SKU should average at least $500. Otherwise, a $25 handling fee applies per product below $500.',
+          'On both Pro and Basic plans, we evaluate the average order value across all SKUs. If the average is $500+ per SKU (for example, 4 SKUs totaling $2,000+), no handling fee applies. If the order average falls below $500 per SKU, a $25 handling fee applies to each individual SKU below $500.',
       },
       {
-        title: 'Is 100% (1-by-1) inspection included for free?',
+        title: 'Are 1-by-1 inspection and on-site factory visits free?',
         description:
-          'Standard AQL 2.5 sampling inspection is free on both plans. Higher inspection ratios or 1-by-1 full inspection are quoted separately based on order volume and complexity.',
+          'Standard AQL 2.5 sampling inspection is included free on both plans once cargo reaches our consolidation warehouse. On-site factory inspections before dispatch, 1-by-1 full unit checks, and factory audits are quoted separately based on location and SKU complexity.',
       },
       {
         title: 'How does the Pro Plan unit price compare to buying directly on Alibaba?',
         description:
-          'Because we source directly from domestic Chinese factories and 1688 manufacturers rather than export trading companies, our transparent unit quote—even with our margin built in—is often equal to or lower than typical marketplace prices, while including free AQL 2.5 inspection and 2 months free warehousing.',
+          'Because we work directly with domestic Chinese factories and 1688 suppliers rather than layered export middlemen, you receive a single transparent unit quote upfront (covering sourcing, order follow-up, warehouse AQL 2.5 inspection, and 2 months of free storage)—allowing you to compare total landed cost side by side before ordering.',
       },
       {
         title: 'Are there any hidden charges in the Pro Plan?',

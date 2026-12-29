@@ -129,9 +129,9 @@ const serviceSchema = {
         icon: 'tabler:truck',
       },
       {
-        title: 'Customs Clearance & Incoterms Support',
+        title: 'Customs Clearance, IOR & Incoterms Support',
         description:
-          'Transparent quotes under EXW, FOB, CIF, or DDP based on your broker setup, destination market, and delivery timeline.',
+          'Transparent quotes under EXW, FOB, CIF, or DDP with truthful customs declarations and clear Importer of Record (IOR) responsibility upfront.',
         icon: 'tabler:world',
       },
     ]}
@@ -186,7 +186,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Not Sure Which Shipping Term Fits Best?"
-    description="Share your product details, approximate order size, and destination country—we will compare sea, air, express, and DDP options transparently so you see real landed cost estimates before committing. Pro Plan includes 2 months of free warehousing; Basic Plan includes 1 month."
+    description="Share your product details, approximate order size, and destination country—we will compare sea, air, express, and DDP options transparently under truthful customs declarations. Under DDP, the contracted forwarder handles import clearance as Importer of Record (IOR) unless you nominate your own; under EXW/FOB/CIF, you act as IOR. Pro Plan includes 2 months free warehousing; Basic Plan includes 1 month."
   />
 
   <FAQs
@@ -207,7 +207,12 @@ const serviceSchema = {
       {
         title: 'What is the difference between sea freight, air freight, express, and DDP?',
         description:
-          'Express courier is fastest for samples and light urgent parcels. Air freight balances speed and weight for mid-size restocks. Sea LCL/FCL offers the lowest cost per unit for bulk cargo. DDP bundles freight plus destination import clearance and duties into one door-to-door quote.',
+          'Express courier is fastest for samples and light urgent parcels. Air freight balances speed and weight for mid-size restocks. Sea LCL/FCL offers the lowest cost per unit for bulk cargo. DDP bundles freight plus destination customs clearance and duties into one door-to-door quote using truthful product valuation (with the designated logistics partner acting as Importer of Record unless agreed otherwise).',
+      },
+      {
+        title: 'How do 2026 US/EU customs changes and product compliance rules affect consolidation?',
+        description:
+          'With US $800 de minimis suspended (and scheduled for full repeal in July 2027) and the EU charging €3 duty per item (plus €2 handling fee from Nov 2026) on sub-€150 B2C parcels, consolidating inventory into bulk shipments avoids repeated per-parcel entry fees. Sellers remain responsible for destination product compliance (such as EU GPSR labeling, CE, FCC, or UL requirements).',
       },
       {
         title: 'How are freight costs calculated and quoted?',

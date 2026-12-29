@@ -36,7 +36,7 @@ We understand that product concepts, target pricing, packaging artwork, and supp
 
 We **do not** sell, rent, or trade your personal or business information to third parties for marketing purposes. We may share necessary information only with:
 
-- **Operational & Communications Providers**: Trusted third-party providers that support website hosting, secure inquiry delivery, email correspondence, and file storage under confidentiality obligations;
+- **Operational & Communications Providers**: Trusted infrastructure and messaging providers—including Cloudflare (website hosting, DNS, and edge routing), Web3Forms (inquiry form delivery), and Google Analytics (where permitted by your consent preference)—under appropriate data protection obligations;
 - **Supply Chain Partners**: Factories, packaging printers, freight forwarders, and customs brokers strictly as required to quote, manufacture, inspect, or deliver your goods;
 - **Legal & Regulatory Authorities**: Where required to comply with applicable laws, customs regulations, or valid legal processes.
 
@@ -50,7 +50,7 @@ We apply reasonable administrative and technical safeguards to protect submitted
 
 ## 7. International Transfers
 
-Because DHD Sourcing operates from Qingdao, China and serves international buyers worldwide, your information may be transferred to and processed in China or other jurisdictions where our logistics and service partners operate. By submitting an inquiry or placing an order, you acknowledge this cross-border processing for the purpose of delivering requested services.
+Because DHD Sourcing is headquartered in Qingdao, Shandong, China with offices in Yiwu, Guangzhou, Shenzhen, Foshan, and Ningbo and serves international buyers worldwide, your information may be transferred to and processed in China or other jurisdictions where our logistics and service partners operate. By submitting an inquiry or placing an order, you acknowledge this cross-border processing for the purpose of delivering requested services.
 
 ## 8. Your Rights & Choices
 
@@ -59,7 +59,8 @@ Depending on your jurisdiction, you may request to:
 - Access the personal information we hold about you;
 - Correct inaccurate or outdated contact details;
 - Request deletion of your inquiry data, subject to legal or order-record retention requirements;
-- Opt out of non-essential cookies or follow-up emails at any time.
+- Opt out of non-essential cookies or follow-up emails at any time;
+- Lodge a complaint with your local data protection supervisory authority where applicable.
 
 To exercise any of these rights, please contact us using the details below.
 
@@ -76,6 +77,6 @@ We may revise this Privacy Policy from time to time to reflect operational or re
 If you have any questions about this Privacy Policy or how your data is handled, please contact:
 
 - **Company**: DHD Sourcing
-- **Location**: Qingdao, Shandong, China
+- **Headquarters**: Qingdao, Shandong, China (offices in Yiwu, Guangzhou, Shenzhen, Foshan & Ningbo)
 - **Email**: [info@dhd-mfg.com](mailto:info@dhd-mfg.com)
 - **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.)
