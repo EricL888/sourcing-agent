@@ -24,8 +24,8 @@ const {
 const columnsClass = compact ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' : getColumnsClass(columns);
 
 const cardClass = compact
-  ? 'relative flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm'
-  : 'relative flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm';
+  ? 'relative flex min-w-0 flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm'
+  : 'relative flex min-w-0 flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -53,7 +53,7 @@ const cardClass = compact
               <h3
                 class={
                   compact
-                    ? 'text-sm sm:text-base font-bold leading-snug text-heading'
+                    ? 'text-sm sm:text-base font-bold leading-snug text-heading break-words'
                     : 'text-lg font-bold leading-snug text-heading'
                 }
               >

@@ -101,7 +101,7 @@ const persistKey = `header-v2-${Array.from(
         </div>
       </div>
       <nav
-        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
+        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden pb-6 lg:pb-0 lg:overflow-visible lg:justify-self-center"
         aria-label="Main navigation"
       >
         <ul
@@ -180,7 +180,7 @@ const persistKey = `header-v2-${Array.from(
       <div
         class:list={[
           { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-          'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 lg:p-0 lg:justify-self-end',
+          'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 z-10 bg-page/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:p-0 lg:justify-self-end',
         ]}
       >
         <div class="items-center flex justify-between w-full lg:w-auto">
@@ -254,7 +254,7 @@ const persistKey = `header-v2-${Array.from(
         toggle?.classList.remove('expanded');
         toggle?.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('overflow-hidden');
-        header?.classList.remove('h-screen', 'expanded', 'bg-page');
+        header?.classList.remove('h-dvh', 'expanded', 'bg-page');
         nav?.classList.add('hidden');
         lastChild?.classList.add('hidden');
         closeMobileDropdowns();
@@ -265,7 +265,7 @@ const persistKey = `header-v2-${Array.from(
         const expanded = toggle.classList.toggle('expanded');
         toggle.setAttribute('aria-expanded', String(expanded));
         document.body.classList.toggle('overflow-hidden');
-        header?.classList.toggle('h-screen');
+        header?.classList.toggle('h-dvh');
         header?.classList.toggle('expanded');
         header?.classList.toggle('bg-page');
         nav?.classList.toggle('hidden');

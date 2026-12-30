@@ -136,13 +136,20 @@
   box-shadow: none;
 }
 
+#header.expanded {
+  z-index: 55;
+}
 #header.expanded nav {
   position: fixed;
-  top: 70px;
+  top: 64px;
   left: 0;
   right: 0;
-  bottom: 70px !important;
+  bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)) !important;
   padding: 0 5px;
+}
+body:has(#header.expanded) .wa-float {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (width >= 64rem) {
