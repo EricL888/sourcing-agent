@@ -4,9 +4,9 @@ description: 'Review DHD Sourcing service terms covering quotations, Pro & Basic
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 29, 2026
+_Last updated_: December 30, 2026
 
-Welcome to **DHD Sourcing**. These Terms of Service ("Terms") govern your access to our website and any sourcing, purchasing, quality control, customization, warehousing, or logistics coordination services ("Services") provided by DHD Sourcing, based in Qingdao, Shandong, China.
+Welcome to **DHD Sourcing**. These Terms of Service ("Terms") govern your access to our website and any sourcing, purchasing, quality control, customization, warehousing, or logistics coordination services ("Services") provided by DHD Sourcing, based in China.
 
 By submitting an inquiry, approving a quotation, or placing an order with us, you agree to these Terms.
 
@@ -76,6 +76,6 @@ We reserve the right to update these Terms at any time by posting a revised vers
 For questions regarding these Terms, please contact:
 
 - **Company**: DHD Sourcing
-- **Headquarters**: Qingdao, Shandong, China (offices in Yiwu, Guangzhou, Shenzhen, Foshan & Ningbo)
+- **Location**: China
 - **Email**: [info@dhd-mfg.com](mailto:info@dhd-mfg.com)
 - **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.)
