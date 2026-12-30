@@ -33,64 +33,66 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
 >
   <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
   <div class="relative max-w-6xl mx-auto px-4 sm:px-6 dark:text-slate-300">
-    <div class="grid grid-cols-12 gap-6 gap-y-10 sm:gap-8 py-10 md:py-12">
-      <div class="col-span-12 lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <a class="inline-flex items-center" href={getHomePermalink()} aria-label={SITE?.name}>
-            <Logo class="h-9 w-auto" />
-          </a>
-          <p class="mt-4 text-sm leading-relaxed text-muted">Factory sourcing, QC &amp; global shipping from China.</p>
-          <p class="mt-2.5 inline-flex items-center gap-1.5 text-xs text-muted">
-            <Icon name="tabler:clock" class="w-3.5 h-3.5 text-primary shrink-0" />
-            <span>Hours: {COMPANY.hours}</span>
-          </p>
-          {
-            socialLinks?.length ? (
-              <ul class="mt-5 flex items-center gap-2.5">
-                {socialLinks.map(({ ariaLabel, href, text, icon }) => (
-                  <li>
-                    <a
-                      class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-muted transition hover:border-primary/60 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 dark:border-slate-700 dark:text-slate-400 dark:hover:border-primary/60 dark:hover:text-primary"
-                      aria-label={ariaLabel}
-                      title={ariaLabel}
-                      href={href}
-                      {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {icon && <Icon name={icon} class="w-4 h-4" />}
-                      <Fragment set:html={text} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null
-          }
-        </div>
+    <div class="flex flex-col gap-10 py-10 md:py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+      <div class="shrink-0">
+        <a class="inline-flex items-center" href={getHomePermalink()} aria-label={SITE?.name}>
+          <Logo class="h-9 w-auto" />
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-muted">Factory sourcing, QC &amp; global shipping from China.</p>
+        <p class="mt-2.5 inline-flex items-center gap-1.5 text-xs text-muted">
+          <Icon name="tabler:clock" class="w-3.5 h-3.5 text-primary shrink-0" />
+          <span>Hours: {COMPANY.hours}</span>
+        </p>
+        {
+          socialLinks?.length ? (
+            <ul class="mt-5 flex items-center gap-2.5">
+              {socialLinks.map(({ ariaLabel, href, text, icon }) => (
+                <li>
+                  <a
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-muted transition hover:border-primary/60 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 dark:border-slate-700 dark:text-slate-400 dark:hover:border-primary/60 dark:hover:text-primary"
+                    aria-label={ariaLabel}
+                    title={ariaLabel}
+                    href={href}
+                    {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {icon && <Icon name={icon} class="w-4 h-4" />}
+                    <Fragment set:html={text} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null
+        }
       </div>
-      {
-        links.map(({ title, links }, index) => (
-          <div class:list={['col-span-6 md:col-span-4', index === 0 ? 'lg:col-span-3' : 'lg:col-span-2']}>
-            <div class="text-sm font-semibold tracking-wide text-heading dark:text-slate-200 mb-3.5">{title}</div>
-            {links && Array.isArray(links) && links.length > 0 && (
-              <ul class="space-y-2.5 text-sm">
-                {links.map(({ text, href, ariaLabel }) => (
-                  <li>
-                    <a
-                      class="text-muted hover:text-primary hover:underline dark:text-slate-400 dark:hover:text-primary transition duration-150 ease-in-out"
-                      href={href}
-                      aria-label={ariaLabel}
-                    >
-                      <Fragment set:html={text} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))
-      }
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:flex lg:items-start lg:gap-14 xl:gap-16">
+        {
+          links.map(({ title, links }) => (
+            <div class="min-w-0">
+              <div class="text-sm font-semibold tracking-wide text-heading dark:text-slate-200 mb-3.5">{title}</div>
+              {links && Array.isArray(links) && links.length > 0 && (
+                <ul class="space-y-2.5 text-sm">
+                  {links.map(({ text, href, ariaLabel }) => (
+                    <li>
+                      <a
+                        class="text-muted hover:text-primary hover:underline dark:text-slate-400 dark:hover:text-primary transition duration-150 ease-in-out lg:whitespace-nowrap"
+                        href={href}
+                        aria-label={ariaLabel}
+                      >
+                        <Fragment set:html={text} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+      </div>
     </div>
+
     <div
-      class="border-t border-gray-200/80 dark:border-slate-800 pt-5 pb-24 md:py-5 md:pr-20 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-xs text-gray-500 dark:text-slate-400"
+      class="border-t border-gray-200/80 dark:border-slate-800 pt-5 pb-24 md:py-5 md:pr-20 2xl:pr-0 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-xs text-gray-500 dark:text-slate-400"
     >
       <div>
         <Fragment set:html={footNote} />
