@@ -1,82 +1,55 @@
 ---
 title: 'Privacy Policy'
-description: 'Read how DHD Sourcing collects, protects, and uses inquiry, product specification, and business contact information.'
+description: 'How DHD Sourcing collects, uses, and protects inquiry and business contact information.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 28, 2026
+_Last updated_: December 30, 2026
 
-DHD Sourcing ("we", "our", or "us") is committed to protecting the privacy and commercial confidentiality of visitors, clients, and business partners who access our website or use our China sourcing, quality control, warehousing, and logistics services.
-
-This Privacy Policy explains how we collect, use, store, and protect your information.
+DHD Sourcing ("we", "our", or "us") respects the privacy and commercial confidentiality of businesses and individuals visiting our website or using our sourcing and logistics services. This policy explains what information we collect and how we handle it.
 
 ## 1. Information We Collect
 
-When you interact with our website or engage our services, we may collect:
+We collect only the information needed to respond to inquiries and provide our services:
 
-- **Contact & Business Information**: Your name, company name, business email address, phone or WhatsApp number, and destination country or region.
-- **Sourcing & Order Details**: Product links, images, technical drawings, specifications, target quantities, customization requirements, shipping addresses, and supplier information you voluntarily submit.
-- **Technical & Analytics Information**: Browser type, device type, referring pages, approximate region, and interaction events (such as page views, inquiry submissions, or contact clicks) where permitted by your consent preferences.
+- **Contact details**: name, company name, email address, phone/WhatsApp number, and country.
+- **Inquiry and order details**: product requirements, links, quantities, specifications, shipping information, and supplier details you choose to share.
+- **Basic usage data**: browser/device type, pages visited, and referral or campaign source data.
 
-## 2. How We Use Your Information
+## 2. How We Use Information & Legal Basis
 
-We use the information we collect only for legitimate business purposes, including to:
+We use this information to prepare quotes, communicate with you, coordinate sourcing, inspection, and shipping, maintain business and compliance records, and operate this website. Depending on the context, our legal basis is taking steps toward or performing a contract, legitimate business interests, legal compliance, or your consent where required.
 
-- Review sourcing requests and prepare product, customization, and freight quotations;
-- Communicate with you regarding inquiries, samples, production progress, inspections, and shipments;
-- Coordinate with manufacturers, inspection personnel, warehouses, and international logistics providers to fulfill your orders;
-- Maintain accounting, billing, and trade compliance records;
-- Improve our website usability, security, and customer service quality.
+## 3. Confidentiality
 
-## 3. Confidentiality & Product Protection
+Product concepts, pricing, artwork, and supplier information are treated as confidential business data and shared only on a need-to-know basis with partners required to quote or fulfill your order. Bilingual NDA/NNN agreements are available upon request.
 
-We understand that product concepts, target pricing, packaging artwork, and supplier contacts are commercially sensitive. We treat all sourcing briefs and project files as confidential business information and share them strictly on a need-to-know basis with vetted partners required to evaluate quotes or execute your orders. Non-disclosure agreements (NDA / NNN) are available upon request before sharing proprietary designs.
+## 4. Sharing With Third Parties
 
-## 4. Information Sharing & Service Providers
+We do not sell, rent, or trade your personal information. We share information only as necessary with:
 
-We **do not** sell, rent, or trade your personal or business information to third parties for marketing purposes. We may share necessary information only with:
-
-- **Operational & Communications Providers**: Trusted infrastructure and messaging providers—including Cloudflare (website hosting, DNS, and edge routing), Web3Forms (inquiry form delivery), and Google Analytics (where permitted by your consent preference)—under appropriate data protection obligations;
-- **Supply Chain Partners**: Factories, packaging printers, freight forwarders, and customs brokers strictly as required to quote, manufacture, inspect, or deliver your goods;
-- **Legal & Regulatory Authorities**: Where required to comply with applicable laws, customs regulations, or valid legal processes.
+- **Service providers**: vetted providers supporting website hosting, form delivery, email, storage, and analytics under confidentiality or data protection obligations;
+- **Supply chain partners**: factories, packaging suppliers, inspection teams, freight forwarders, and customs brokers needed to execute your order;
+- **Authorities**: where required by law, customs regulations, or valid legal process.
 
 ## 5. Cookies & Analytics
 
-We use essential browser storage needed to run this site (such as your theme preference, privacy choice, and inquiry page context). Where required by law, we ask for your consent before using Google Analytics to measure site visits and inquiries. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
+We use essential browser storage required for core site functionality and to remember your preferences. Where required by law, we ask for your consent before using Google Analytics to measure site visits and inquiries. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
 
-## 6. Data Security & Retention
+## 6. Security, Retention & International Transfers
 
-We apply reasonable administrative and technical safeguards to protect submitted information against unauthorized access, alteration, or disclosure. We retain inquiry and transaction records only for as long as necessary to provide our services, resolve potential disputes, and satisfy applicable tax, accounting, or customs record-keeping requirements.
+We apply reasonable technical and administrative safeguards to protect submitted information and retain records only as long as needed to handle inquiries, fulfill orders, and meet legal or accounting obligations. Because we operate from China and serve buyers worldwide, information you submit may be processed in China or other jurisdictions where our partners operate.
 
-## 7. International Transfers
+## 7. Your Rights
 
-Because DHD Sourcing is headquartered in Qingdao, Shandong, China with offices in Yiwu, Guangzhou, Shenzhen, Foshan, and Ningbo and serves international buyers worldwide, your information may be transferred to and processed in China or other jurisdictions where our logistics and service partners operate. By submitting an inquiry or placing an order, you acknowledge this cross-border processing for the purpose of delivering requested services.
+Depending on applicable law, you may request access to, correction of, or deletion of your personal information, object to or withdraw consent for optional processing, or lodge a complaint with your local data protection authority.
 
-## 8. Your Rights & Choices
+## 8. Scope & Updates
 
-Depending on your jurisdiction, you may request to:
+This website is intended for business users aged 18 and older and may link to external services governed by their own policies. We may update this policy from time to time by posting a revised version here.
 
-- Access the personal information we hold about you;
-- Correct inaccurate or outdated contact details;
-- Request deletion of your inquiry data, subject to legal or order-record retention requirements;
-- Opt out of non-essential cookies or follow-up emails at any time;
-- Lodge a complaint with your local data protection supervisory authority where applicable.
+## 9. Contact
 
-To exercise any of these rights, please contact us using the details below.
-
-## 9. Third-Party Links & Business Use
-
-Our website may link to external resources or platforms (such as messaging services or industry references) whose privacy practices are governed by their own policies. Our website and services are intended for business users aged 18 and older; we do not knowingly collect information from minors.
-
-## 10. Changes to This Policy
-
-We may revise this Privacy Policy from time to time to reflect operational or regulatory updates. Any changes will be posted on this page with an updated revision date.
-
-## 11. Contact Us
-
-If you have any questions about this Privacy Policy or how your data is handled, please contact:
-
-- **Company**: DHD Sourcing
-- **Headquarters**: Qingdao, Shandong, China (offices in Yiwu, Guangzhou, Shenzhen, Foshan & Ningbo)
+- **DHD Sourcing** (China)
 - **Email**: [info@dhd-mfg.com](mailto:info@dhd-mfg.com)
 - **WhatsApp**: [+86 171 5607 6767](https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.)
