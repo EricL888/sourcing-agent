@@ -4,7 +4,7 @@ description: 'Review DHD Sourcing service terms covering quotations, Pro & Basic
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 24, 2026
+_Last updated_: December 29, 2026
 
 Welcome to **DHD Sourcing**. These Terms of Service ("Terms") govern your access to our website and any sourcing, purchasing, quality control, customization, warehousing, or logistics coordination services ("Services") provided by DHD Sourcing, based in Qingdao, Shandong, China.
 

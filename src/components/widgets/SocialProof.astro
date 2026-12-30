@@ -32,7 +32,7 @@ const badges = layout === 'badges';
       badges
         ? 'flex flex-wrap justify-center gap-3'
         : [
-            'grid gap-x-4 gap-y-5 md:flex md:flex-wrap md:items-stretch md:justify-center md:gap-y-4 md:divide-x md:divide-gray-200 dark:md:divide-slate-700',
+            'grid gap-x-3 gap-y-4 sm:gap-x-4 sm:gap-y-5 md:flex md:flex-nowrap md:items-stretch md:justify-center md:gap-y-0 md:divide-x md:divide-gray-200 dark:md:divide-slate-700',
             items.length % 2 ? 'mx-auto w-fit grid-cols-1 justify-items-start md:w-auto' : 'grid-cols-2',
           ],
     ]}
@@ -41,7 +41,7 @@ const badges = layout === 'badges';
       items.map(({ label, value, icon, image, href, rating, color }) => {
         const Item = href ? 'a' : 'div';
         return (
-          <li class:list={badges ? '' : 'flex justify-center md:px-5 lg:px-8'}>
+          <li class:list={badges ? '' : 'flex justify-center md:px-3 lg:px-8'}>
             <Item
               href={href}
               target={href ? '_blank' : undefined}
@@ -50,7 +50,7 @@ const badges = layout === 'badges';
                 'flex items-center',
                 badges
                   ? 'gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm shadow-sm dark:border-slate-700 dark:bg-slate-900'
-                  : 'gap-3',
+                  : 'gap-2 lg:gap-3',
                 href ? 'group' : '',
               ]}
             >
@@ -71,7 +71,7 @@ const badges = layout === 'badges';
                 icon && (
                   <Icon
                     name={icon}
-                    class:list={['shrink-0', color || 'text-primary', badges ? 'h-5 w-5' : 'h-8 w-8']}
+                    class:list={['shrink-0', color || 'text-primary', badges ? 'h-5 w-5' : 'h-6 w-6 lg:h-8 lg:w-8']}
                   />
                 )
               )}
@@ -79,7 +79,7 @@ const badges = layout === 'badges';
                 <span
                   class:list={[
                     'font-bold leading-tight text-heading group-hover:text-primary',
-                    badges ? 'text-sm' : 'block text-lg',
+                    badges ? 'text-sm' : 'block text-base lg:text-lg leading-tight',
                   ]}
                 >
                   {value}
@@ -91,7 +91,7 @@ const badges = layout === 'badges';
                     ))}
                   </span>
                 )}
-                {label && <span class:list={['text-sm text-muted', badges ? '' : 'block']}>{label}</span>}
+                {label && <span class:list={['text-xs lg:text-sm text-muted', badges ? '' : 'block']}>{label}</span>}
               </span>
             </Item>
           </li>
