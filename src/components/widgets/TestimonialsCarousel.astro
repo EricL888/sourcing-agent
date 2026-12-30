@@ -124,7 +124,7 @@ const {
         </div>
 
         {testimonials.length > 1 && (
-          <div class="mt-6 flex items-center justify-center gap-2" data-aw-dots>
+          <div class="mt-5 flex items-center justify-center gap-1" data-aw-dots>
             {testimonials.map((_, index) => (
               <button
                 type="button"
@@ -132,8 +132,10 @@ const {
                 data-active={index === 0 ? '' : undefined}
                 aria-label={`Go to testimonial ${index + 1}`}
                 aria-current={index === 0 ? 'true' : 'false'}
-                class="h-2.5 w-2.5 cursor-pointer rounded-full bg-gray-300 transition-all hover:bg-primary/60 data-[active]:w-6 data-[active]:bg-primary dark:bg-slate-600"
-              />
+                class="group inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full"
+              >
+                <span class="block h-2.5 w-2.5 rounded-full bg-gray-300 transition-all group-hover:bg-primary/60 group-data-[active]:w-6 group-data-[active]:bg-primary dark:bg-slate-600" />
+              </button>
             ))}
           </div>
         )}
