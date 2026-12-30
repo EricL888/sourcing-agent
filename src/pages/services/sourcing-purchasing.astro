@@ -152,7 +152,7 @@ const serviceSchema = {
       { label: 'Consolidated Sample Inspection & Forwarding', values: [true, false] },
       { label: 'Local Production Milestone Follow-Up', values: [true, 'Email / chat only'] },
       { label: 'Warehouse AQL 2.5 Check', values: ['Included free (at warehouse)', 'Extra cost / skipped'] },
-      { label: 'Small Test Orders Welcome', values: ['Yes ($25/SKU if order avg < $500)', 'Often high MOQ'] },
+      { label: 'Small Test Orders Welcome', values: ['Yes (flexible MOQs)', 'Often high MOQ'] },
     ]}
   />
 
@@ -187,7 +187,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Transparent Plans:"
-    description="Pro Plan charges $0 separate service fee (margin built transparently into unit price, 2 months free warehousing, defect replacement/compensation per PI within 14 days). Basic Plan charges 5% (min. $100/order) for your own factory with 1 month free warehousing. Both plans include free AQL 2.5 warehouse inspection; orders averaging under $500/SKU incur $25 per SKU below $500."
+    description="Pro Plan charges $0 separate service fee (margin built transparently into unit price, 2 months free warehousing, defect replacement/compensation per PI within 14 days). Basic Plan charges 5% (min. $100/order) for your own factory with 1 month free warehousing. Both plans include free AQL 2.5 warehouse inspection."
   />
 
   <FAQs
@@ -203,7 +203,7 @@ const serviceSchema = {
       {
         title: 'Can I start with a small test order before placing a bulk order?',
         description:
-          'Yes. We check the average order value across all SKUs in your order. If the average is $500 or more per SKU (e.g., 4 SKUs totaling $2,000+), there is no handling fee. Only when the order average falls below $500 per SKU does a $25 fee apply to each SKU under $500.',
+          'Yes. Smaller test orders are welcome with flexible MOQs. Orders averaging $500+ per SKU have no extra fee; below that average, a $25 fee applies per SKU under $500.',
       },
       {
         title: 'What is the difference between your Pro Plan and Basic Plan?',

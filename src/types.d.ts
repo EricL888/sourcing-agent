@@ -397,6 +397,7 @@ export interface Gallery extends Omit<Headline, 'classes'>, Widget {
 }
 
 export interface Project {
+  id?: string;
   title?: string;
   description?: string;
   image?: string | Image;

@@ -32,10 +32,10 @@ const metadata = {
     prices={[
       {
         title: 'Pro Plan',
-        subtitle: 'We find and manage the right factory for you',
+        subtitle: 'We source and manage your factory',
         price: '$0',
         period: 'service fee',
-        note: 'Our margin is included transparently in the unit price',
+        note: 'Our margin is built into the unit quote',
         hasRibbon: true,
         ribbonTitle: 'Popular',
         highlight: true,
@@ -53,7 +53,7 @@ const metadata = {
       },
       {
         title: 'Basic Plan',
-        subtitle: 'You already have your own Chinese supplier',
+        subtitle: 'We manage your existing supplier',
         price: '5%',
         period: 'min. $100 / order',
         note: 'Ideal for order follow-up, QC & consolidation',
@@ -84,7 +84,7 @@ const metadata = {
       { label: 'Order & Production Follow-Up', values: [true, true] },
       {
         label: 'AQL 2.5 Warehouse Inspection',
-        values: ['Included free (at our warehouse)', 'Included free (at our warehouse)'],
+        values: ['Included free', 'Included free'],
       },
       { label: '1-by-1 Full Inspection', values: ['Optional add-on', 'Optional add-on'] },
       {
@@ -94,7 +94,11 @@ const metadata = {
       { label: 'Free Warehousing', values: ['2 months', '1 month'] },
       { label: 'Multi-Factory Consolidation', values: [true, true] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Features2
     title="Optional Value-Added Services"
@@ -126,27 +130,31 @@ const metadata = {
     schema
     items={[
       {
-        title: 'Is there a fee for low-value orders?',
-        description:
-          'On both Pro and Basic plans, we evaluate the average order value across all SKUs. If the average is $500+ per SKU (for example, 4 SKUs totaling $2,000+), no handling fee applies. If the order average falls below $500 per SKU, a $25 handling fee applies to each individual SKU below $500.',
-      },
-      {
-        title: 'Are 1-by-1 inspection and on-site factory visits free?',
-        description:
-          'Standard AQL 2.5 sampling inspection is included free on both plans once cargo reaches our consolidation warehouse. On-site factory inspections before dispatch, 1-by-1 full unit checks, and factory audits are quoted separately based on location and SKU complexity.',
-      },
-      {
-        title: 'How does the Pro Plan unit price compare to buying directly on Alibaba?',
-        description:
-          'Because we work directly with domestic Chinese factories and 1688 suppliers rather than layered export middlemen, you receive a single transparent unit quote upfront (covering sourcing, order follow-up, warehouse AQL 2.5 inspection, and 2 months of free storage)—allowing you to compare total landed cost side by side before ordering.',
-      },
-      {
         title: 'Are there any hidden charges in the Pro Plan?',
         description:
           'No. You see the exact unit price, sample fee, and shipping cost upfront before placing any order.',
       },
+      {
+        title: 'How does the Pro Plan unit price compare to buying directly on Alibaba?',
+        description:
+          'Because we work directly with domestic factories and 1688 suppliers rather than layered middlemen, you get one transparent unit quote covering sourcing, follow-up, warehouse AQL 2.5 inspection, and 2 months of free storage—making total landed cost easy to compare.',
+      },
+      {
+        title: 'Are 1-by-1 inspection and on-site factory visits free?',
+        description:
+          'Standard AQL 2.5 inspection at our consolidation warehouse is free on both plans. On-site factory inspections before dispatch, 1-by-1 full checks, and factory audits are quoted separately based on location and SKU complexity.',
+      },
+      {
+        title: 'Is there a fee for small orders?',
+        description:
+          'No extra fee when your order averages $500+ per SKU. If the average is below $500, a $25 handling fee applies to each SKU under $500.',
+      },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <CallToAction
     title="Not sure which plan fits your order?"

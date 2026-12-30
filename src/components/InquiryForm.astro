@@ -1,4 +1,5 @@
 ---
+import { COMPANY } from '~/data/site';
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 
 export interface Props {
@@ -19,10 +20,8 @@ const FORM_KEY = '4142ee29-8e27-4e13-b2f0-0e4649f619b4';
 const redirectUrl = String(getCanonical('/thank-you'));
 const nextPath = getPermalink('/thank-you');
 const sourcePage = Astro.url.pathname || '/';
-const waHref =
-  'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.';
 const field =
-  'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-default';
+  'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-base text-default';
 
 const baseServiceOptions = [
   { value: 'Find new suppliers (Pro Plan)', label: 'Find new suppliers (Pro Plan - $0 fee)' },
@@ -61,6 +60,14 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
       <input type="hidden" name="from_name" value="DHD Sourcing Website" />
       <input type="hidden" name="source_page" value={sourcePage} data-inquiry-source />
       <input type="hidden" name="previous_page" value="" data-inquiry-prev />
+      <input type="hidden" name="first_landing_page" value="" data-inquiry-first-landing />
+      <input type="hidden" name="first_referrer" value="" data-inquiry-first-referrer />
+      <input type="hidden" name="utm_source" value="" data-inquiry-utm-source />
+      <input type="hidden" name="utm_medium" value="" data-inquiry-utm-medium />
+      <input type="hidden" name="utm_campaign" value="" data-inquiry-utm-campaign />
+      <input type="hidden" name="utm_term" value="" data-inquiry-utm-term />
+      <input type="hidden" name="utm_content" value="" data-inquiry-utm-content />
+      <input type="hidden" name="ad_click_id" value="" data-inquiry-click-id />
       <input type="hidden" name="redirect" value={redirectUrl} />
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -104,19 +111,38 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         }
       </select>
 
+      <div class="grid gap-4 sm:grid-cols-2">
+        <input
+          class={field}
+          name="quantity"
+          placeholder="Target Quantity (Optional)"
+          aria-label="Target quantity (optional)"
+        />
+        <input
+          class={field}
+          name="product_url"
+          type="text"
+          inputmode="url"
+          placeholder="Product Link / URL (Optional)"
+          aria-label="Product link or URL (optional)"
+        />
+      </div>
+
       <div>
         <textarea
           class={field}
           name="message"
           rows="5"
-          placeholder="Tell us what you want to source (product links/descriptions, quantity, customization, target price)..."
+          placeholder="Tell us what you want to source (product details, customization, target price, or timeline)..."
           aria-label="Details"
           required></textarea>
         <p class="mt-1.5 text-xs text-muted">
           Have product photos or CAD spec files? Send them via{' '}
-          <a href={waHref} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">WhatsApp</a> or
-          email{' '}
-          <a href="mailto:info@dhd-mfg.com" class="underline hover:text-primary">info@dhd-mfg.com</a>.
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">
+            WhatsApp
+          </a>{' '}
+          or email{' '}
+          <a href={`mailto:${COMPANY.email}`} class="underline hover:text-primary">{COMPANY.email}</a>.
         </p>
       </div>
 
@@ -150,9 +176,11 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300"
       >
         Could not submit right now. Please try again, message us on{' '}
-        <a href={waHref} target="_blank" rel="noopener noreferrer" class="font-semibold underline">WhatsApp</a>, or
-        email{' '}
-        <a href="mailto:info@dhd-mfg.com" class="font-semibold underline">info@dhd-mfg.com</a>.
+        <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="font-semibold underline">
+          WhatsApp
+        </a>
+        , or email{' '}
+        <a href={`mailto:${COMPANY.email}`} class="font-semibold underline">{COMPANY.email}</a>.
       </div>
 
       <p class="text-center text-xs text-muted">
@@ -164,6 +192,60 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
 </section>
 
 <script>
+  const ATTR_KEY = 'dhd_attribution_v1';
+  const CLICK_KEYS = ['gclid', 'fbclid', 'msclkid', 'ttclid'] as const;
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
+
+  type Attribution = {
+    first_landing_page: string;
+    first_referrer: string;
+    utm_source: string;
+    utm_medium: string;
+    utm_campaign: string;
+    utm_term: string;
+    utm_content: string;
+    ad_click_id: string;
+  };
+
+  const captureAttribution = (): Attribution => {
+    const fallback: Attribution = {
+      first_landing_page: `${location.pathname}${location.search}`,
+      first_referrer: document.referrer || '',
+      utm_source: '',
+      utm_medium: '',
+      utm_campaign: '',
+      utm_term: '',
+      utm_content: '',
+      ad_click_id: '',
+    };
+
+    try {
+      const raw = sessionStorage.getItem(ATTR_KEY);
+      const saved: Attribution = raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+      const params = new URLSearchParams(location.search);
+
+      const hasNewUtm = UTM_KEYS.some((k) => Boolean(params.get(k)));
+      if (hasNewUtm) {
+        UTM_KEYS.forEach((k) => {
+          saved[k] = params.get(k) || '';
+        });
+      }
+
+      for (const ck of CLICK_KEYS) {
+        const val = params.get(ck);
+        if (val) {
+          saved.ad_click_id = `${ck}:${val}`;
+          break;
+        }
+      }
+
+      sessionStorage.setItem(ATTR_KEY, JSON.stringify(saved));
+      return saved;
+    } catch {
+      return fallback;
+    }
+  };
+
   const setFormSubmitting = (form: HTMLFormElement, isSubmitting: boolean) => {
     const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
     if (!btn) return;
@@ -193,6 +275,25 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     }
   };
 
+  const fillHiddenFields = (form: HTMLFormElement) => {
+    const attr = captureAttribution();
+    const setVal = (selector: string, val: string) => {
+      const el = form.querySelector<HTMLInputElement>(selector);
+      if (el) el.value = val;
+    };
+
+    setVal('[data-inquiry-source]', `${location.pathname}${location.search}`);
+    setVal('[data-inquiry-prev]', getPreviousPage());
+    setVal('[data-inquiry-first-landing]', attr.first_landing_page);
+    setVal('[data-inquiry-first-referrer]', attr.first_referrer);
+    setVal('[data-inquiry-utm-source]', attr.utm_source);
+    setVal('[data-inquiry-utm-medium]', attr.utm_medium);
+    setVal('[data-inquiry-utm-campaign]', attr.utm_campaign);
+    setVal('[data-inquiry-utm-term]', attr.utm_term);
+    setVal('[data-inquiry-utm-content]', attr.utm_content);
+    setVal('[data-inquiry-click-id]', attr.ad_click_id);
+  };
+
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-select-service]');
     const s = document.querySelector<HTMLSelectElement>('[data-inquiry-select]');
@@ -211,15 +312,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     const errorBox = form.querySelector<HTMLElement>('[data-inquiry-error]');
     if (errorBox) errorBox.classList.add('hidden');
 
-    const prevInput = form.querySelector<HTMLInputElement>('[data-inquiry-prev]');
-    if (prevInput) {
-      prevInput.value = getPreviousPage();
-    }
-
-    const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
-    if (sourceInput) {
-      sourceInput.value = `${location.pathname}${location.search}`;
-    }
+    fillHiddenFields(form);
 
     const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');
     const subjectInput = form.querySelector<HTMLInputElement>('[data-inquiry-subject]');
@@ -232,7 +325,23 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     try {
       const formData = new FormData(form);
       formData.delete('redirect');
-      const payload = Object.fromEntries(formData.entries());
+
+      const optionalKeys = new Set([
+        'quantity',
+        'product_url',
+        'first_referrer',
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'ad_click_id',
+      ]);
+      const payload: Record<string, FormDataEntryValue> = {};
+      formData.forEach((value, key) => {
+        if (optionalKeys.has(key) && typeof value === 'string' && !value.trim()) return;
+        payload[key] = value;
+      });
 
       const res = await fetch(form.action, {
         method: 'POST',
@@ -271,17 +380,17 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
   });
 
   const syncAndResetForms = () => {
+    captureAttribution();
+
     const currentRoute = `${location.pathname}${location.search}`;
-    let prevRoute = '';
     try {
       const storedCurrent = sessionStorage.getItem('dhd_curr_page');
       if (storedCurrent && storedCurrent !== currentRoute) {
         sessionStorage.setItem('dhd_prev_page', storedCurrent);
       }
       sessionStorage.setItem('dhd_curr_page', currentRoute);
-      prevRoute = sessionStorage.getItem('dhd_prev_page') || document.referrer || '';
     } catch {
-      prevRoute = document.referrer || '';
+      // ignore storage errors
     }
 
     const params = new URLSearchParams(location.search);
@@ -295,15 +404,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
       const errorBox = form.querySelector<HTMLElement>('[data-inquiry-error]');
       if (errorBox) errorBox.classList.add('hidden');
 
-      const sourceInput = form.querySelector<HTMLInputElement>('[data-inquiry-source]');
-      if (sourceInput) {
-        sourceInput.value = currentRoute;
-      }
-
-      const prevInput = form.querySelector<HTMLInputElement>('[data-inquiry-prev]');
-      if (prevInput) {
-        prevInput.value = prevRoute;
-      }
+      fillHiddenFields(form);
 
       const select = form.querySelector<HTMLSelectElement>('[data-inquiry-select]');
       if (select && wanted && Array.from(select.options).some((o) => o.value === wanted)) {

@@ -25,7 +25,10 @@ const metadata = {
     callToAction={{ text: 'Discuss Your Project', href: getPermalink('/contact') }}
   />
 
-  <Projects columns={3} items={CASE_STUDIES} />
+  <Projects
+    columns={3}
+    items={CASE_STUDIES.map(({ slug, ...rest }) => ({ ...rest, id: slug, href: undefined, linkText: undefined }))}
+  />
 
   <TestimonialsCarousel title="Client Reviews" testimonials={TESTIMONIALS} />
 

@@ -91,14 +91,59 @@ const { language, textDirection } = I18N;
 </html>
 
 <script>
-  const updateWaFloatLink = () => {
+  const ATTR_KEY = 'dhd_attribution_v1';
+  const CLICK_KEYS = ['gclid', 'fbclid', 'msclkid', 'ttclid'] as const;
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
+
+  const trackGlobalContext = () => {
     const wa = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
-    if (!wa) return;
-    const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
-    const msg = `Hi DHD Sourcing, I'm interested in sourcing products from China.${path}`;
-    wa.href = `https://wa.me/8617156076767?text=${encodeURIComponent(msg)}`;
+    if (wa) {
+      const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
+      const msg = `Hi DHD Sourcing, I'm interested in sourcing products from China.${path}`;
+      wa.href = `https://wa.me/8617156076767?text=${encodeURIComponent(msg)}`;
+    }
+
+    const currentRoute = `${location.pathname}${location.search}`;
+    try {
+      const storedCurrent = sessionStorage.getItem('dhd_curr_page');
+      if (storedCurrent && storedCurrent !== currentRoute) {
+        sessionStorage.setItem('dhd_prev_page', storedCurrent);
+      }
+      sessionStorage.setItem('dhd_curr_page', currentRoute);
+
+      const raw = sessionStorage.getItem(ATTR_KEY);
+      const saved: Record<string, string> = raw
+        ? JSON.parse(raw)
+        : {
+            first_landing_page: currentRoute,
+            first_referrer: document.referrer || '',
+            utm_source: '',
+            utm_medium: '',
+            utm_campaign: '',
+            utm_term: '',
+            utm_content: '',
+            ad_click_id: '',
+          };
+      const params = new URLSearchParams(location.search);
+      if (UTM_KEYS.some((k) => Boolean(params.get(k)))) {
+        UTM_KEYS.forEach((k) => {
+          saved[k] = params.get(k) || '';
+        });
+      }
+      for (const ck of CLICK_KEYS) {
+        const val = params.get(ck);
+        if (val) {
+          saved.ad_click_id = `${ck}:${val}`;
+          break;
+        }
+      }
+      sessionStorage.setItem(ATTR_KEY, JSON.stringify(saved));
+    } catch {
+      // ignore storage errors
+    }
   };
-  document.addEventListener('astro:page-load', updateWaFloatLink);
+
+  document.addEventListener('astro:page-load', trackGlobalContext);
 </script>
 
 <style>

@@ -275,7 +275,7 @@ const orgSchema = {
     title="Recent Sourcing & Customization Cases"
     subtitle="Examples of how our local team handles factory sourcing, packaging upgrades, and quality control."
     callToAction={{ text: 'View All Case Studies', href: getPermalink('/case-studies'), variant: 'secondary' }}
-    items={CASE_STUDIES.map((c) => ({ ...c, href: getPermalink('/case-studies') }))}
+    items={CASE_STUDIES.map(({ slug, ...rest }) => ({ ...rest, href: `${getPermalink('/case-studies')}#${slug}` }))}
   >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
@@ -351,14 +351,9 @@ const orgSchema = {
           'Pro Plan: $0 separate service fee when we find your supplier (our margin is built into the unit quote, with 2 months free warehousing and defect replacement or compensation per confirmed PI within 14 days of receipt). Basic Plan: 5% of product value (min. $100/order) when you use your own supplier.',
       },
       {
-        title: 'Is there a minimum order value or low-value order fee?',
-        description:
-          'On both plans, we check the average order value across all SKUs. If the average is $500+ per SKU (e.g., 4 SKUs totaling $2,000+), there is no extra handling fee. If the order average falls below $500 per SKU, a $25 handling fee applies to each individual SKU under $500.',
-      },
-      {
         title: 'Can I use my own Chinese supplier?',
         description:
-          'Yes. With our Basic Plan (5%, min. $100), we manage order follow-up, perform free AQL 2.5 inspection, provide 1 month free warehousing, and arrange shipping for your existing supplier.',
+          'Yes. With our Basic Plan (5%, min. $100), we manage order follow-up, perform free AQL 2.5 warehouse inspection, provide 1 month free warehousing, and arrange shipping for your existing supplier.',
       },
       {
         title: 'What quality inspection is included?',
@@ -369,6 +364,11 @@ const orgSchema = {
         title: 'How do I pay for orders and samples?',
         description:
           'We support T/T bank wire transfer, Wise, and PayPal (for smaller sample orders). See our Payment Information page for full details.',
+      },
+      {
+        title: 'Is there a minimum order value?',
+        description:
+          'No strict minimum. Orders averaging $500+ per SKU have no extra fee; if the average is below $500, a $25 fee applies to each SKU under $500.',
       },
     ]}
   />

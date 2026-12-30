@@ -32,10 +32,15 @@ const columnsClass = getColumnsClass(columns, '');
 
   <ul class:list={['grid gap-6 md:gap-8 list-none', columnsClass]}>
     {
-      items.map(({ title: itemTitle, description, image, tags, href, result, linkText }) => {
+      items.map(({ id: itemId, title: itemTitle, description, image, tags, href, result, linkText }) => {
         const Card = href ? 'a' : 'div';
         return (
-          <li>
+          <li
+            {...(itemId ? { id: itemId } : {})}
+            class={
+              itemId ? 'scroll-mt-24 rounded-xl target:ring-2 target:ring-primary/60 target:ring-offset-2' : undefined
+            }
+          >
             <Card
               href={href}
               class:list={[

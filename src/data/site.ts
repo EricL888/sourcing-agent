@@ -1,5 +1,9 @@
 import type { Project, Testimonial } from '~/types';
 
+export interface CaseStudy extends Project {
+  slug: string;
+}
+
 export const COMPANY = {
   brand: 'DHD Sourcing',
   foundingDate: '2021',
@@ -12,35 +16,41 @@ export const COMPANY = {
   hours: 'Mon–Sat, 9:00–18:00 CST (UTC+8)',
 } as const;
 
-export const CASE_STUDIES: Project[] = [
+export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: 'packaging',
     title: 'Amazon Private Label Packaging & Bundling',
     description:
       'Coordinated 3 suppliers for the product and custom rigid retail boxes, applied FNSKU barcodes in China, and shipped DDP to FBA—cutting unit price by 10% and total landed cost by 6%.',
     tags: ['Private Label', 'FBA Prep', 'DDP'],
     result: '10% lower unit price · 6% lower landed cost',
+    linkText: 'View packaging case',
     image: {
       src: '~/assets/images/site/case-packaging.jpg',
       alt: 'Custom-printed die-cut retail packaging boxes in multiple finishes',
     },
   },
   {
+    slug: 'consolidation',
     title: '5-Factory Consolidation into One 40HQ Container',
     description:
       'Stored orders from 5 different factories up to 5 weeks free, unified export documents, and loaded a single 40HQ container.',
     tags: ['Consolidation', 'Warehousing', 'Sea Freight'],
     result: 'Saved $2,800+ in logistics',
+    linkText: 'View consolidation case',
     image: {
       src: '~/assets/images/site/case-consolidation.jpg',
       alt: 'Consolidated export cartons staged beside a COSCO shipping container',
     },
   },
   {
+    slug: 'qc',
     title: 'Pre-Shipment AQL 2.5 Caught 12% Cosmetic Defects',
     description:
       'AQL 2.5 sampling inspection flagged finish scratches on 12% of sampled units; balance payment was held until the factory replaced the faulty units prior to loading.',
     tags: ['Quality Control', 'AQL 2.5'],
     result: 'Faulty units replaced pre-shipment',
+    linkText: 'View QC case',
     image: {
       src: '~/assets/images/site/case-inspection.jpg',
       alt: 'Unpacked upholstered furniture frame and hardware undergoing pre-shipment inspection',
