@@ -58,13 +58,22 @@ const { language, textDirection } = I18N;
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp"
       class="wa-float group fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 items-center justify-center rounded-[22%] focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400/60"
     >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none hidden lg:inline-flex items-center absolute right-full mr-3 whitespace-nowrap rounded-full bg-[#0F1E36] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 dark:bg-white dark:text-[#0F1E36]"
+      >
+        Chat on WhatsApp
+      </span>
+      <span
+        aria-hidden="true"
+        class="wa-ring pointer-events-none absolute inset-0 rounded-[22%] border-2 border-[#25D366]/85 bg-transparent"
+      ></span>
       <svg
         viewBox="0 0 512 512"
         aria-hidden="true"
-        class="relative h-full w-full transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 group-active:scale-95"
+        class="relative h-full w-full drop-shadow-[0_4px_10px_rgba(15,30,54,0.18)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-3 group-active:scale-95"
       >
         <defs>
           <linearGradient id="wa-bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -152,15 +161,41 @@ const { language, textDirection } = I18N;
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes wa-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.72;
+    }
+    65% {
+      transform: scale(1.38);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.38);
+      opacity: 0;
     }
   }
   .wa-float {
-    animation: wa-float 3.2s ease-in-out infinite;
+    animation: wa-float 3.4s ease-in-out infinite;
+  }
+  .wa-ring {
+    animation: wa-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .group:hover .wa-ring,
+  .group:focus-visible .wa-ring {
+    animation-play-state: paused;
+    opacity: 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .wa-float {
+    .wa-float,
+    .wa-ring {
       animation: none;
+    }
+    .wa-ring {
+      display: none;
     }
   }
 </style>
