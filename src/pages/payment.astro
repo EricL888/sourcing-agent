@@ -12,7 +12,7 @@ import { getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'Payment Methods & Terms',
   description:
-    'Learn how payments work with DHD Sourcing: T/T wire transfer, Wise, PayPal for samples, deposit and balance milestones.',
+    'How payments work with DHD Sourcing: T/T wire transfer, Wise, PayPal for samples & small initial orders, deposit and dispatch milestones.',
 };
 ---
 
@@ -22,7 +22,7 @@ const metadata = {
   <HeroText
     tagline="Safe & Transparent Billing"
     title="Payment Methods & Order Milestones"
-    subtitle="Clear milestone terms protect your cash flow—never pay 100% upfront on bulk orders before inspection."
+    subtitle="All quotes and invoices are issued in USD unless agreed otherwise. Samples are paid upfront; bulk orders follow clear deposit and pre-dispatch milestones."
     callToAction={{ text: 'Request Proforma Invoice', href: getPermalink('/contact') }}
   />
 
@@ -36,7 +36,7 @@ const metadata = {
         icon: 'tabler:building',
       },
       {
-        title: 'Wise (TransferWise)',
+        title: 'Wise',
         description: 'Fast, low-FX-fee international transfers ideal for small and medium wholesale orders.',
         icon: 'tabler:coin',
       },
@@ -51,23 +51,24 @@ const metadata = {
   <Note
     variant="warning"
     title="Official Payment Security Notice:"
-    description="Official bank wire details are only issued on a signed Proforma Invoice from an @dhd-mfg.com email address. Never transfer funds based on unverified messages or sudden account change requests—always double-check with us on WhatsApp (+86 171 5607 6767) before sending a wire."
+    description="Official payment details are only issued on a signed Proforma Invoice from an @dhd-mfg.com email address. Never transfer funds based on unverified messages or sudden account change requests—always confirm with us on WhatsApp (+86 171 5607 6767) before sending funds."
   />
 
   <Steps
     title="Standard Order Payment Schedule"
     items={[
       {
-        title: '1. Sample Payment (Upfront)',
+        title: 'Sample Payment (Upfront)',
         description: 'Covers sample production and express courier shipping to your address.',
       },
       {
-        title: '2. Production Deposit (30%–50%)',
+        title: 'Production Deposit (30%–50%)',
         description: 'Paid once sample and Proforma Invoice are approved to start factory production.',
       },
       {
-        title: '3. Final Balance (After Inspection)',
-        description: 'Remaining balance and shipping cost paid after goods pass AQL 2.5 quality control.',
+        title: 'Balance & Freight Before Dispatch',
+        description:
+          'Remaining balance and shipping fees are paid per your PI prior to international dispatch. Free AQL 2.5 inspection takes place at our warehouse before export; if you need goods inspected before the factory receives final payment, book an on-site factory inspection in advance.',
       },
     ]}
   />
@@ -79,7 +80,7 @@ const metadata = {
       {
         title: 'Do I pay factories directly or pay DHD Sourcing?',
         description:
-          'You pay DHD Sourcing under one consolidated invoice, and we handle domestic RMB settlements with each factory—reducing wire fees and supplier risk.',
+          'Orders are paid to DHD Sourcing under one consolidated Proforma Invoice in USD, EUR, or RMB, and we settle domestic RMB milestones with each factory—reducing wire fees and giving us leverage over factory schedules. Under the Basic Plan, pass-through payment does not transfer manufacturing defect liability from your chosen factory to DHD Sourcing.',
       },
       {
         title: 'Do you offer credit payment terms for repeat buyers?',

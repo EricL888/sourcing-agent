@@ -67,7 +67,7 @@ const orgSchema = {
   <Hero2
     tagline="Yiwu · Guangzhou · Shenzhen Sourcing"
     title="China Sourcing Made Easier and Safer"
-    subtitle={`${BRAND} helps you find verified factories in Yiwu, Guangzhou, Shenzhen and beyond, customize products, control quality at the factory, consolidate cargo, and ship worldwide.`}
+    subtitle={`${BRAND} helps you find verified factories in Yiwu, Guangzhou, Shenzhen and beyond, customize products, inspect goods before shipping, consolidate cargo, and ship worldwide.`}
     actions={[
       {
         variant: 'primary',
@@ -117,7 +117,7 @@ const orgSchema = {
         description:
           'We recommend winning SKUs from industrial clusters across China—whether you need ready-to-ship wholesale or bulk OEM runs.',
         icon: 'tabler:sparkles',
-        callToAction: { text: 'Browse 20+ Categories', href: getPermalink('/products') },
+        callToAction: { text: 'Browse 20 Categories', href: getPermalink('/products') },
       },
       {
         title: '3. You want private label or custom design',
@@ -194,7 +194,8 @@ const orgSchema = {
     items={[
       {
         title: '1. Submit your inquiry',
-        description: 'Share product links, images, target quantity, and customization needs. No upfront fee.',
+        description:
+          'Share product links, images, target quantity, and customization needs. No fee to request a quote.',
         icon: 'tabler:send',
       },
       {
@@ -253,14 +254,11 @@ const orgSchema = {
     ]}
     rows={[
       { label: 'Supplier Sourcing & Negotiation', values: [true, 'Use your own supplier'] },
-      { label: 'Service Fee', values: ['$0 (included in unit quote)', '5% of product value (min. $100)'] },
+      { label: 'Service Fee', values: ['$0 (all-in unit quote)', '5% of goods value (min. $100)'] },
       { label: 'Production Follow-Up', values: [true, true] },
+      { label: 'AQL 2.5 Warehouse Inspection', values: ['Included free', 'Included free'] },
       {
-        label: 'AQL 2.5 Warehouse Inspection',
-        values: ['Included free (at our warehouse)', 'Included free (at our warehouse)'],
-      },
-      {
-        label: 'Quality Issue Compensation',
+        label: 'Defect Liability',
         values: ['Replacement or compensation (per PI; 14-day claim)', 'Borne by you or supplier'],
       },
       { label: 'Free Warehousing', values: ['Up to 2 months', 'Up to 1 month'] },
@@ -346,7 +344,7 @@ const orgSchema = {
       {
         title: 'How do you charge for sourcing?',
         description:
-          'Pro Plan: $0 separate service fee when we find your supplier (our margin is built into the unit quote, with 2 months free warehousing and defect replacement or compensation per confirmed PI within 14 days of receipt). Basic Plan: 5% of product value (min. $100/order) when you use your own supplier.',
+          'The plan depends on who selects the supplier. Pro Plan ($0 separate commission; all-in unit quote) applies when DHD Sourcing selects the factory—including up to 2 months free warehousing and defect replacement or compensation per confirmed PI within 14 days. Basic Plan (5% of goods value, min. $100/order) applies when you specify your own factory.',
       },
       {
         title: 'Can I use my own Chinese supplier?',
@@ -356,12 +354,12 @@ const orgSchema = {
       {
         title: 'What quality inspection is included?',
         description:
-          'Standard AQL 2.5 sampling inspection is included free on both plans once cargo arrives at our consolidation warehouse. On-site factory inspections prior to dispatch, 1-by-1 full checks, and factory audits are quoted separately by project.',
+          'Free AQL 2.5 inspection takes place at our consolidation warehouse before international shipping. Many factories require full payment before releasing goods; if you need goods checked before the factory is paid, book an on-site factory inspection in advance (quoted separately).',
       },
       {
         title: 'How do I pay for orders and samples?',
         description:
-          'We support T/T bank wire transfer, Wise, and PayPal (for smaller sample orders). See our Payment Information page for full details.',
+          'We accept T/T bank wire (USD, EUR, or RMB), Wise, and PayPal (for samples and small initial orders). See our Payment Information page for details.',
       },
       {
         title: 'Is there a minimum order value?',

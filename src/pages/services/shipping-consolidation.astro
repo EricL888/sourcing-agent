@@ -87,7 +87,7 @@ const serviceSchema = {
       {
         title: '2. Staggered Factory Finish Dates',
         description:
-          'One supplier finishes in 7 days while another takes 30. Free storage (up to 2 months on Pro, 1 month on Basic) keeps everything staged cleanly.',
+          'One supplier finishes in 7 days while another takes 30. Free storage (up to 2 months on Pro, 1 month on Basic, starting from the first arrival) keeps everything staged cleanly.',
         icon: 'tabler:clock',
       },
       {
@@ -149,7 +149,7 @@ const serviceSchema = {
     rows={[
       { label: 'Export Packing List & Commercial Invoice', values: ['1 unified set', 'Separate per supplier'] },
       { label: 'Destination Clearance & Port Fees', values: ['Streamlined into 1 entry', 'Repeated per shipment'] },
-      { label: 'Free Holding Time Between Orders', values: ['1–2 months free', 'Rarely offered'] },
+      { label: 'Free Holding Time Between Orders', values: ['Up to 2 mo. (Pro) / 1 mo. (Basic)', 'Varies by factory'] },
       { label: 'Pre-Shipment QC Across All SKUs', values: ['Included (AQL 2.5 free)', false] },
       { label: 'Single Point of Contact & Updates', values: [true, false] },
     ]}
@@ -186,7 +186,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Not Sure Which Shipping Term Fits Best?"
-    description="Share your product details, approximate order size, and destination country—we will compare sea, air, express, and DDP options transparently under truthful customs declarations. Under DDP, the contracted forwarder handles import clearance as Importer of Record (IOR) unless you nominate your own; under EXW/FOB/CIF, you act as IOR. Pro Plan includes 2 months free warehousing; Basic Plan includes 1 month."
+    description="Share your product details, approximate order size, and destination country—we will compare sea, air, express, and DDP options transparently under truthful customs declarations. DDP availability and the Importer of Record (IOR) are confirmed in writing for each shipment before booking; under EXW/FOB/CIF, you act as IOR. Free warehousing (up to 2 months Pro / 1 month Basic) starts when the first shipment arrives."
   />
 
   <FAQs
@@ -197,7 +197,7 @@ const serviceSchema = {
       {
         title: 'How long can I store my goods for free in your warehouse?',
         description:
-          'Orders under the Pro Plan include up to 2 months of free storage, and orders under the Basic Plan include up to 1 month. If you need longer storage, extended rates are quoted clearly in advance.',
+          'Free storage (up to 2 months under Pro Plan; up to 1 month under Basic Plan) starts on the day the first shipment for your order reaches our warehouse. Any fee beyond the free period is quoted in writing before that period ends, based on volume and duration.',
       },
       {
         title: 'Can I consolidate goods from suppliers I already bought from myself?',
@@ -207,12 +207,12 @@ const serviceSchema = {
       {
         title: 'What is the difference between sea freight, air freight, express, and DDP?',
         description:
-          'Express courier is fastest for samples and light urgent parcels. Air freight balances speed and weight for mid-size restocks. Sea LCL/FCL offers the lowest cost per unit for bulk cargo. DDP bundles freight plus destination customs clearance and duties into one door-to-door quote using truthful product valuation (with the designated logistics partner acting as Importer of Record unless agreed otherwise).',
+          'Express courier is fastest for samples and light urgent parcels. Air freight balances speed and weight for mid-size restocks. Sea LCL/FCL offers the lowest cost per unit for bulk cargo. DDP bundles freight plus destination customs clearance and duties into one door-to-door quote using truthful product valuation (with DDP eligibility and the Importer of Record confirmed in writing before booking).',
       },
       {
-        title: 'How do 2026 US/EU customs changes and product compliance rules affect consolidation?',
+        title: 'How do US/EU parcel fee changes and product compliance rules affect consolidation?',
         description:
-          'With US $800 de minimis suspended (and scheduled for full repeal in July 2027) and the EU charging €3 duty per item (plus €2 handling fee from Nov 2026) on sub-€150 B2C parcels, consolidating inventory into bulk shipments avoids repeated per-parcel entry fees. Sellers remain responsible for destination product compliance (such as EU GPSR labeling, CE, FCC, or UL requirements).',
+          'With US $800 de minimis suspended (statutory repeal July 1, 2027) and the EU charging a €3 customs duty per item category up to €150 (since July 1, 2026) plus a €2 EU handling fee per item category regardless of value (since November 1, 2026), consolidating stock avoids repeated per-parcel B2C fees. Buyers remain responsible for destination compliance (such as EU GPSR, CE, FCC, or UL).',
       },
       {
         title: 'How are freight costs calculated and quoted?',

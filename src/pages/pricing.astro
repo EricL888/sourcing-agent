@@ -6,6 +6,7 @@ import Pricing from '~/components/widgets/Pricing.astro';
 import Comparison from '~/components/widgets/Comparison.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import Note from '~/components/widgets/Note.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 
@@ -22,7 +23,7 @@ const metadata = {
   <HeroText
     tagline="Transparent Pricing"
     title="Simple Plans for Every Stage of Importing"
-    subtitle="Pay $0 service fee when we source your supplier, or a flat 5% commission when you already have your own factory."
+    subtitle="All quotes are in USD unless agreed otherwise. Pay $0 separate service fee when we source your supplier, or 5% on goods value when you designate your own factory."
     callToAction={{ text: 'Get a Free Quote', href: getPermalink('/contact') }}
     callToAction2={{ text: 'Payment Methods', href: getPermalink('/payment') }}
   />
@@ -35,7 +36,7 @@ const metadata = {
         subtitle: 'We source and manage your factory',
         price: '$0',
         period: 'service fee',
-        note: 'Our margin is built into the unit quote',
+        note: 'All-in unit quote — no separate commission',
         hasRibbon: true,
         ribbonTitle: 'Popular',
         highlight: true,
@@ -55,13 +56,13 @@ const metadata = {
         title: 'Basic Plan',
         subtitle: 'We manage your existing supplier',
         price: '5%',
-        period: 'min. $100 / order',
-        note: 'Ideal for order follow-up, QC & consolidation',
+        period: 'of goods value (min. $100)',
+        note: 'For your designated Chinese supplier',
         items: [
           { description: 'Use your own existing Chinese factory' },
           { description: 'Production schedule follow-up' },
           { description: 'Free AQL 2.5 warehouse inspection' },
-          { description: 'Quality losses borne by you or your supplier' },
+          { description: 'Manufacturing defect liability stays with your factory' },
           { description: '1 month free warehousing in China' },
         ],
         callToAction: {
@@ -70,6 +71,12 @@ const metadata = {
         },
       },
     ]}
+  />
+
+  <Note
+    variant="info"
+    title="Which Plan Applies?"
+    description="The plan depends on who selects the supplier. If you send a link as a reference and DHD Sourcing selects the factory, the Pro Plan applies. If you require us to buy from a specific store or factory you designate, the Basic Plan applies. Your Proforma Invoice confirms the plan."
   />
 
   <Comparison
@@ -88,7 +95,7 @@ const metadata = {
       },
       { label: '1-by-1 Full Inspection', values: ['Optional add-on', 'Optional add-on'] },
       {
-        label: 'Defective Goods Compensation',
+        label: 'Defect Liability',
         values: ['Replacement or compensation (per PI; 14-day claim)', 'Client / supplier responsibility'],
       },
       { label: 'Free Warehousing', values: ['2 months', '1 month'] },
@@ -130,9 +137,9 @@ const metadata = {
     schema
     items={[
       {
-        title: 'Are there any hidden charges in the Pro Plan?',
+        title: 'What else will I pay besides the unit price?',
         description:
-          'No. You see the exact unit price, sample fee, and shipping cost upfront before placing any order.',
+          'Depending on your order: samples, international shipping, import duties (if not DDP), optional add-ons (such as on-site factory visits or 1-by-1 QC), extended storage beyond the free period, and the small-order handling fee if applicable. All costs are listed on your Proforma Invoice before you pay.',
       },
       {
         title: 'How does the Pro Plan unit price compare to buying directly on Alibaba?',
@@ -142,12 +149,12 @@ const metadata = {
       {
         title: 'Are 1-by-1 inspection and on-site factory visits free?',
         description:
-          'Standard AQL 2.5 inspection at our consolidation warehouse is free on both plans. On-site factory inspections before dispatch, 1-by-1 full checks, and factory audits are quoted separately based on location and SKU complexity.',
+          'Free AQL 2.5 inspection takes place at our warehouse before international shipping. Many factories require full payment before releasing goods; if you want cargo inspected before paying the factory, book an on-site factory inspection in advance (quoted separately alongside 1-by-1 checks and audits).',
       },
       {
         title: 'Is there a fee for small orders?',
         description:
-          'No extra fee when your order averages $500+ per SKU. If the average is below $500, a $25 handling fee applies to each SKU under $500.',
+          'Evaluated per order (including reorders): no handling fee when your order averages $500+ per SKU. If the order average is below $500, a $25 handling fee applies to each SKU under $500 (stacking with the Basic Plan $100 minimum).',
       },
     ]}
   >

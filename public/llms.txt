@@ -1,23 +1,24 @@
 # DHD Sourcing
 
-> China sourcing partner working across China’s major manufacturing regions, helping global e-commerce sellers, wholesalers, and brands source from verified factories, manage private label customization, run AQL 2.5 warehouse inspection, consolidate cargo, and ship worldwide.
+> China sourcing partner sourcing across Yiwu, Guangzhou, Shenzhen, Foshan, Ningbo, Shandong, and China's major industrial clusters, helping global e-commerce sellers, wholesalers, and brands verify suppliers, manage private label customization, run AQL 2.5 warehouse inspection, consolidate cargo, and ship worldwide.
 
 ## Key Information
 - Website: https://dhd-mfg.com
-- Founded: 2021 (20+ full-time specialists across China)
-- Operations: Direct factory sourcing, warehouse consolidation, and export logistics across China’s manufacturing regions
-- Working Hours: Mon–Sat, 9:00–18:00 CST (UTC+8)
+- Founded: 2021 (20+ full-time specialists)
+- Operations: Factory sourcing across China's industrial clusters, warehouse consolidation, and export logistics
+- Working Hours: Mon–Sat, 9:00–18:00 China Time (UTC+8)
 - Email: info@dhd-mfg.com
 - WhatsApp: +86 171 5607 6767
-- Pricing Plans:
-  - Pro Plan: $0 separate service fee when we source your supplier (margin included transparently in unit price, 2 months free warehousing, replacement or compensation per confirmed PI with claims within 14 days of receipt).
-  - Basic Plan: 5% of product value (minimum $100/order) for managing your existing Chinese supplier (1 month free warehousing, free AQL 2.5 warehouse inspection).
-  - Low-Value SKU Handling Fee (Both Plans): Evaluated by average order value across all SKUs. If the order average is $500+ per SKU (e.g., 4 SKUs totaling $2,000+), $0 extra fee applies. If the order average falls below $500 per SKU, a $25 handling fee applies to each individual SKU below $500.
+- Pricing Plans (all quotes in USD unless agreed otherwise):
+  - Plan Assignment: Reference link where DHD selects the supplier = Pro Plan; client requires buying from a specific designated store/factory = Basic Plan.
+  - Pro Plan: $0 separate commission (all-in unit quote, up to 2 months free warehousing from first arrival, defect replacement or compensation per confirmed PI within 14 days).
+  - Basic Plan: 5% of goods value only (minimum $100/order), up to 1 month free warehousing from first arrival, free AQL 2.5 warehouse inspection (manufacturing defect liability remains with the client's supplier).
+  - Low-Value SKU Handling Fee (Both Plans): Evaluated per order (including reorders). No handling fee when average goods value is $500+ per SKU; if the order average is below $500/SKU, $25 applies to each SKU under $500 (stacks with Basic $100 minimum).
 - Quality Control & Add-Ons:
-  - Free AQL 2.5 sampling inspection at our consolidation warehouse on both plans (photo & video report delivered within 24–48 hours).
-  - Optional on-site factory inspections prior to dispatch, 1-by-1 full inspection, factory audits, custom packaging/repacking, and Amazon FBA prep (essential since Amazon US ended official FBA prep/labeling on January 1, 2026) quoted transparently per SKU/project.
+  - Free AQL 2.5 sampling inspection (ISO 2859-1 / ANSI Z1.4) takes place at our consolidation warehouse before international shipping (photo & video report delivered within 24–48 hours).
+  - On-site pre-dispatch factory inspections (to inspect before the factory is paid), 1-by-1 full inspection, factory audits, custom packaging/repacking, and Amazon FBA prep (essential since Amazon US ended official FBA prep/labeling on January 1, 2026) quoted separately per project.
   - Studio product photography starting from $3/photo; bilingual NDA/NNN agreements supported upon request.
-- Payment Methods: T/T bank wire, Wise, and PayPal (for samples/smaller orders); 100% upfront for samples and typically 30%–50% deposit after sample/PI approval with remaining 50%–70% balance after inspection before dispatch.
+- Payment Methods: T/T bank wire (USD, EUR, or RMB), Wise, and PayPal (for samples and small initial orders); samples 100% upfront; bulk production typically 30%–50% deposit after sample/PI approval and remaining balance/freight per PI before international dispatch.
 
 ## Core Pages
 - [Home](https://dhd-mfg.com)

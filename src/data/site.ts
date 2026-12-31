@@ -11,9 +11,7 @@ export const COMPANY = {
   whatsapp: '+86 171 5607 6767',
   whatsappHref:
     'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.',
-  hq: 'Qingdao, Shandong, China',
-  offices: ['Yiwu', 'Guangzhou', 'Shenzhen', 'Foshan', 'Ningbo'],
-  hours: 'Mon–Sat, 9:00–18:00 CST (UTC+8)',
+  hours: 'Mon–Sat, 9:00–18:00 China Time (UTC+8)',
 } as const;
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -45,11 +43,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'qc',
-    title: 'Pre-Shipment AQL 2.5 Caught 12% Cosmetic Defects',
+    title: 'AQL 2.5 Sampling Caught 12% Cosmetic Defects',
     description:
-      'AQL 2.5 sampling inspection flagged finish scratches on 12% of sampled units; balance payment was held until the factory replaced the faulty units prior to loading.',
+      'AQL 2.5 sampling flagged finish scratches on 12% of sampled units (exceeding the acceptable limit); the factory sorted and replaced defective units across the batch, which passed re-inspection before loading.',
     tags: ['Quality Control', 'AQL 2.5'],
-    result: 'Faulty units replaced pre-shipment',
+    result: 'Batch passed re-inspection pre-shipment',
     linkText: 'View QC case',
     image: {
       src: '~/assets/images/site/case-inspection.jpg',

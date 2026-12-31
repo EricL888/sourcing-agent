@@ -7,13 +7,15 @@ export interface Props {
   title?: string;
   subtitle?: string;
   defaultService?: string;
+  submitLabel?: string;
 }
 
 const {
   id = 'inquiry',
   title = 'Send us your sourcing request',
   subtitle = 'Share your product details, target price, or supplier requirements. Our team in China will reply within 1 business day.',
-  defaultService = 'Find new suppliers (Pro Plan)',
+  defaultService = 'Not sure yet / General inquiry',
+  submitLabel = 'Submit Sourcing Request',
 } = Astro.props;
 
 const FORM_KEY = '4142ee29-8e27-4e13-b2f0-0e4649f619b4';
@@ -24,6 +26,7 @@ const field =
   'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-base text-default';
 
 const baseServiceOptions = [
+  { value: 'Not sure yet / General inquiry', label: 'Not sure yet / General inquiry' },
   { value: 'Find new suppliers (Pro Plan)', label: 'Find new suppliers (Pro Plan - $0 fee)' },
   { value: 'Manage my existing suppliers (Basic Plan)', label: 'Manage my existing suppliers (Basic Plan - 5%)' },
   { value: '1688 Sourcing', label: '1688.com Sourcing & Purchasing' },
@@ -150,7 +153,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         class="btn-primary w-full inline-flex items-center justify-center gap-2"
         type="submit"
         data-inquiry-submit
-        data-default-label="Submit Sourcing Request"
+        data-default-label={submitLabel}
       >
         <svg
           data-submit-spinner
@@ -167,7 +170,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
           ></path>
         </svg>
-        <span data-submit-label>Submit Sourcing Request</span>
+        <span data-submit-label>{submitLabel}</span>
       </button>
 
       <div
