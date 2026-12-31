@@ -59,7 +59,7 @@ const metadata = {
     subtitle="Buy from 1688 with confidence: we verify suppliers, pay in RMB, run warehouse AQL 2.5 checks, consolidate, and ship worldwide."
     actions={[
       { variant: 'primary', text: 'Send 1688 Links for a Quote', href: '#inquiry', icon: 'tabler:search' },
-      { text: 'Compare Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' },
+      { text: 'Compare Plans', href: getPermalink('/pricing') },
     ]}
     image={{
       src: '~/assets/images/site/1688-hero.jpg',
@@ -107,7 +107,11 @@ const metadata = {
         icon: 'tabler:package',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Steps
     title="How Our 1688 Purchasing Process Works"
@@ -145,7 +149,6 @@ const metadata = {
 
   <Comparison
     mode="versus"
-    tagline="Side-by-Side"
     title="Buying on 1688 Yourself vs. With DHD Sourcing"
     firstColumnLabel="1688 Purchasing Factor"
     columns={[
@@ -160,7 +163,11 @@ const metadata = {
       { label: 'Warehouse AQL 2.5 Inspection', values: ['Included free (at warehouse)', 'Must arrange separately'] },
       { label: 'Private Label, FNSKU & Repacking', values: [true, 'Varies by seller'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Features
     title="Who Uses Our 1688 Sourcing Service?"
@@ -217,7 +224,11 @@ const metadata = {
           'You pay DHD Sourcing in USD, EUR, or RMB via T/T bank transfer, Wise, or PayPal (for samples and small initial orders), and we settle with the 1688 suppliers in RMB.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"

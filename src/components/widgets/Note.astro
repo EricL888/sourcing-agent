@@ -25,7 +25,9 @@ const {
 ---
 
 <section class:list={['not-prose', variants[variant].classes]}>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 text-sm md:text-base text-center leading-relaxed font-normal">
+  <div
+    class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 text-sm md:text-base text-center leading-relaxed font-normal text-balance"
+  >
     <Icon name={icon} class="w-5 h-5 inline-block align-text-bottom mr-1.5 rtl:mr-0 rtl:ml-1.5" />
     {title && <span class="font-semibold mr-1 rtl:mr-0 rtl:ml-1" set:html={title} />}
     <Fragment set:html={description} />

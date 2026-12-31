@@ -56,7 +56,7 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="Global Logistics"
+    tagline="Global Logistics"
     title="Warehousing, Multi-Factory Consolidation & Worldwide Shipping"
     subtitle="Combine multi-factory orders in our warehouse, inspect together, and ship as one load with up to 2 months free storage."
     callToAction={{ text: 'Get a Freight Quote', href: '#inquiry', icon: 'tabler:truck' }}
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:article',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Logistics Deliverables"
@@ -139,7 +143,6 @@ const serviceSchema = {
 
   <Comparison
     mode="versus"
-    tagline="Side-by-Side"
     title="Consolidated Shipping (DHD) vs. Separate Direct Shipments"
     firstColumnLabel="Logistics Factor"
     columns={[
@@ -153,7 +156,11 @@ const serviceSchema = {
       { label: 'Warehouse AQL 2.5 Across All SKUs', values: ['Included free', 'Arranged per supplier'] },
       { label: 'Single Point of Contact & Updates', values: [true, 'Multiple contacts'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Consolidation Workflow"
@@ -190,7 +197,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Warehousing, Consolidation & Freight Questions"
     schema
     items={[
@@ -230,7 +236,11 @@ const serviceSchema = {
           'Estimated carrier transit times are indicative only. We monitor shipments closely, prepare complete export paperwork upfront, and keep you updated promptly if inspections, peak-season congestion, or rerouting occur.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -263,7 +273,11 @@ const serviceSchema = {
         href: getPermalink('/payment'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

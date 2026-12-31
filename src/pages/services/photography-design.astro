@@ -56,7 +56,7 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="Creative Studio"
+    tagline="Creative Studio"
     title="Product Photography, Video & Packaging Design in China"
     subtitle="Listing-ready product photos from $3 per image, plus print-ready packaging files, before your order leaves China."
     callToAction={{ text: 'Request Media & Design', href: '#inquiry', icon: 'tabler:camera' }}
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:sparkles',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Creative Deliverables"
@@ -139,7 +143,6 @@ const serviceSchema = {
 
   <Comparison
     mode="versus"
-    tagline="Side-by-Side"
     title="Shooting in China (DHD) vs. Overseas Photo Studio"
     firstColumnLabel="Creative Factor"
     columns={[
@@ -153,7 +156,11 @@ const serviceSchema = {
       { label: 'Ready Before Bulk Cargo Arrives', values: [true, 'Delayed until delivery'] },
       { label: 'Schedule Confirmation', values: ['Confirmed by SKU complexity', 'Varies by studio queue'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Creative Workflow"
@@ -190,7 +197,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Product Photography & Design Questions"
     schema
     items={[
@@ -225,7 +231,11 @@ const serviceSchema = {
           'Yes. Many clients combine our design service directly with Private Label & Custom Packaging so dielines, barcodes, and print specs match the factory smoothly from day one.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -258,7 +268,11 @@ const serviceSchema = {
         href: getPermalink('/services/dropshipping'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

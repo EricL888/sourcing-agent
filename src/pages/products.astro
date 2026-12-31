@@ -181,7 +181,7 @@ const productsSchema = {
   <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Products' }]} />
 
   <HeroText
-    badge="Industrial Cluster Coverage"
+    tagline="Industrial Cluster Coverage"
     title="Product Categories We Source from China"
     subtitle="Click a category to start your quote. We match your specs with specialized factories."
     callToAction={{ text: 'Browse 20 Categories', href: '#categories', icon: 'tabler:box' }}
@@ -257,7 +257,11 @@ const productsSchema = {
         callToAction: { text: 'Shipping & Consolidation', href: getPermalink('/services/shipping-consolidation') },
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features>
 
   <Note
     variant="info"
@@ -266,7 +270,6 @@ const productsSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Product Sourcing & Category Questions"
     schema
     items={[

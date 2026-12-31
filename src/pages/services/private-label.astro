@@ -56,7 +56,7 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="Brand Customization"
+    tagline="Brand Customization"
     title="Private Label & Custom Packaging Made Flexible"
     subtitle="Build your Amazon, Shopify, or retail brand with custom branding, printing, and repacking—starting with a small test batch."
     callToAction={{ text: 'Customize Your Product', href: '#inquiry', icon: 'tabler:tag' }}
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:rocket',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Brand Protection & Deliverables"
@@ -156,7 +160,11 @@ const serviceSchema = {
         values: ['Free warehouse AQL 2.5', 'Varies by factory'],
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Brand Launch Workflow"
@@ -192,7 +200,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Private Label & Custom Packaging Questions"
     schema
     items={[
@@ -227,7 +234,11 @@ const serviceSchema = {
           'Yes. You always approve final artwork proofs and physical pre-production samples before bulk printing runs begin, and our pre-shipment inspection double-checks finished packaging and barcodes.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -260,7 +271,11 @@ const serviceSchema = {
         href: getPermalink('/services/product-development'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

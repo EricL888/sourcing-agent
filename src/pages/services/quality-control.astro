@@ -56,7 +56,7 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="Risk Protection"
+    tagline="Risk Protection"
     title="China Quality Control & On-Site Factory Audits"
     subtitle="Catch defects before export: free AQL 2.5 check at our warehouse, or a paid factory check before you pay the balance."
     callToAction={{ text: 'Book an Inspection', href: '#inquiry', icon: 'tabler:shield-check' }}
@@ -97,7 +97,11 @@ const serviceSchema = {
         icon: 'tabler:building-factory',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Inspection Checklist"
@@ -151,7 +155,11 @@ const serviceSchema = {
       },
       { label: 'Best For', values: ['Standard repeat & bulk SKUs', 'High-value / strict FBA SKUs', 'Not recommended'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="How Inspection Works"
@@ -188,7 +196,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Quality Control & Factory Audit Questions"
     schema
     items={[
@@ -223,7 +230,11 @@ const serviceSchema = {
           'Yes. Whether you are checking a small initial launch or mixed cartons from multiple 1688 sellers arriving at our warehouse, send us your order details and we will recommend the right inspection level.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -256,7 +267,11 @@ const serviceSchema = {
         href: getPermalink('/services/shipping-consolidation'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

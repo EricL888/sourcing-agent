@@ -120,11 +120,11 @@ const catalogSchema = {
   <Breadcrumbs bar items={[{ text: 'Home', href: getPermalink('/') }, { text: 'Services' }]} />
 
   <HeroText
-    badge="One-Stop China Supply Chain"
+    tagline="One-Stop China Supply Chain"
     title="China Sourcing & Fulfillment Services"
     subtitle="From locating verified factories across China’s key industrial hubs to private label customization, AQL 2.5 inspection, warehousing, and worldwide shipping—work with one coordinated team for a single task or your entire supply chain."
     callToAction={{ text: 'Get a Free Quote', href: '#inquiry', icon: 'tabler:search' }}
-    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing') }}
   />
 
   <SocialProof
@@ -233,7 +233,6 @@ const catalogSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Common Questions About Our Services"
     schema
     items={[
@@ -263,7 +262,11 @@ const catalogSchema = {
           'You retain 100% ownership of your original designs, artwork, and custom specs. We support signing bilingual NDA/NNN agreements upon request before sharing confidential files with vetted factories.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"

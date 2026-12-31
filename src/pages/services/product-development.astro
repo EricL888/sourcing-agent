@@ -56,11 +56,11 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="OEM / ODM Manufacturing"
+    tagline="OEM / ODM Manufacturing"
     title="New Product Development & Custom Tooling in China"
     subtitle="Turn sketches, samples, or CAD files into production with bilingual NDA/NNN agreements and tooling reviews."
     callToAction={{ text: 'Discuss Your Project', href: '#inquiry', icon: 'tabler:wand' }}
-    callToAction2={{ text: 'View Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
+    callToAction2={{ text: 'View Pricing Plans', href: getPermalink('/pricing') }}
   />
 
   <SocialProof
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:building-factory',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Clear Deliverables"
@@ -163,7 +167,11 @@ const serviceSchema = {
       { label: 'Best For', values: ['Fast brand launches', 'Differentiated SKUs', 'Proprietary inventions'] },
       { label: 'Cost Transparency', values: ['Quoted per project', 'Quoted per project', 'Quoted per project'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Development Workflow"
@@ -200,7 +208,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Product Development & OEM/ODM Questions"
     schema
     items={[
@@ -235,7 +242,11 @@ const serviceSchema = {
           'We lock an approved golden sample as the reference benchmark and perform free AQL 2.5 pre-shipment inspection (or optional 1-by-1 full inspection) with photo and video reports delivered within 24–48 hours.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -268,7 +279,11 @@ const serviceSchema = {
         href: getPermalink('/privacy'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

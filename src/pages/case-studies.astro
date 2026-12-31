@@ -30,7 +30,11 @@ const metadata = {
     items={CASE_STUDIES.map(({ slug, ...rest }) => ({ ...rest, id: slug, href: undefined, linkText: undefined }))}
   />
 
-  <TestimonialsCarousel title="Client Reviews" testimonials={TESTIMONIALS} />
+  <TestimonialsCarousel title="Client Reviews" testimonials={TESTIMONIALS}>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </TestimonialsCarousel>
 
   <CallToAction
     title="Want results like these for your supply chain?"

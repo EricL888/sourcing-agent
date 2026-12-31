@@ -56,11 +56,11 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="Core Service"
+    tagline="Core Service"
     title="China Supplier Sourcing, Negotiation & Purchasing"
     subtitle="From test orders to bulk: we source verified factories, compare standardized quotes, and manage production."
     callToAction={{ text: 'Request Sourcing Quotes', href: '#inquiry', icon: 'tabler:search' }}
-    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing') }}
   />
 
   <SocialProof
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:coin',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Clear Deliverables"
@@ -139,7 +143,6 @@ const serviceSchema = {
 
   <Comparison
     mode="versus"
-    tagline="Side-by-Side"
     title="Sourcing With DHD Sourcing vs. DIY on Marketplaces"
     firstColumnLabel="Sourcing Factor"
     columns={[
@@ -154,7 +157,11 @@ const serviceSchema = {
       { label: 'Warehouse AQL 2.5 Check', values: ['Included free (at warehouse)', 'Must arrange separately'] },
       { label: 'Small Test Orders Welcome', values: ['Yes (flexible MOQs)', 'Often high MOQ'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Purchasing Workflow"
@@ -191,7 +198,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Supplier Sourcing & Purchasing Questions"
     schema
     items={[
@@ -226,7 +232,11 @@ const serviceSchema = {
           'Samples and courier shipping are paid 100% upfront. Bulk production typically starts with a 30%–50% deposit after sample and PI approval, with remaining balance and freight due per PI prior to international dispatch. We accept T/T bank wire (USD, EUR, or RMB), Wise, and PayPal (for samples and small initial orders).',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -259,7 +269,11 @@ const serviceSchema = {
         href: getPermalink('/blog/how-to-import-from-china'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

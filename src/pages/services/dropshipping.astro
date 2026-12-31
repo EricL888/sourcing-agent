@@ -56,7 +56,7 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="E-Commerce Fulfillment"
+    tagline="E-Commerce Fulfillment"
     title="Branded China Dropshipping & Order Fulfillment"
     subtitle="For new or growing Shopify and WooCommerce stores: factory sourcing, warehouse checks, custom packaging, and tracked shipping."
     callToAction={{ text: 'Get a Dropshipping Quote', href: '#inquiry', icon: 'tabler:world' }}
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:brand-whatsapp',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Included Capabilities"
@@ -139,7 +143,6 @@ const serviceSchema = {
 
   <Comparison
     mode="versus"
-    tagline="Side-by-Side"
     title="DHD Branded Fulfillment vs. Standard AliExpress"
     firstColumnLabel="Fulfillment Factor"
     columns={[
@@ -153,7 +156,11 @@ const serviceSchema = {
       { label: 'Multi-Item Orders in One Parcel', values: [true, 'Often split parcels'] },
       { label: 'New Stores & Small Test Orders Welcome', values: [true, true] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="Fulfillment Workflow"
@@ -190,7 +197,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Dropshipping Fulfillment Questions"
     schema
     items={[
@@ -230,7 +236,11 @@ const serviceSchema = {
           'Yes. Our creative studio offers white-background, detail, and lifestyle photography starting from $3/photo plus short demo videos—shot before stock is packed so you can launch ads faster.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -263,7 +273,11 @@ const serviceSchema = {
         href: getPermalink('/services/photography-design'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"

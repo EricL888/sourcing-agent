@@ -56,11 +56,11 @@ const serviceSchema = {
   />
 
   <HeroText
-    badge="For Amazon Sellers"
+    tagline="For Amazon Sellers"
     title="Amazon FBA Prep & Direct China-to-FBA Shipping"
     subtitle="Amazon US no longer preps FBA inventory. We apply FNSKU labels, polybag, bundle, and inspect in China to help avoid rejections."
     callToAction={{ text: 'Get FBA Prep Quote', href: '#inquiry', icon: 'tabler:brand-amazon' }}
-    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
+    callToAction2={{ text: 'Compare Pricing Plans', href: getPermalink('/pricing') }}
   />
 
   <SocialProof
@@ -103,7 +103,11 @@ const serviceSchema = {
         icon: 'tabler:list-check',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <Features
     tagline="Included Capabilities"
@@ -154,7 +158,11 @@ const serviceSchema = {
       { label: 'Free Consolidation Storage', values: ['Up to 2 mo. (Pro) / 1 mo. (Basic)', 'Varies by provider'] },
       { label: 'Prep Fee Structure', values: ['Quoted per SKU / project', 'Per-unit + receiving + storage'] },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Comparison>
 
   <Steps2
     tagline="China-to-FBA Workflow"
@@ -191,7 +199,6 @@ const serviceSchema = {
   />
 
   <FAQs
-    tagline="FAQ"
     title="Amazon FBA Prep & Shipping Questions"
     schema
     items={[
@@ -231,7 +238,11 @@ const serviceSchema = {
           'Yes. Our creative studio offers white-background, detail, and lifestyle photography starting from $3/photo so your Amazon listing assets are ready before your cargo even lands.',
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </FAQs>
 
   <InquiryForm
     id="inquiry"
@@ -264,7 +275,11 @@ const serviceSchema = {
         href: getPermalink('/services/photography-design'),
       },
     ]}
-  />
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#FFF9F2]/80 dark:bg-slate-900/35"></div>
+    </Fragment>
+  </Features2>
 
   <CallToAction
     layout="banner"
