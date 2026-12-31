@@ -19,7 +19,7 @@ const serviceSchema = {
   name: '1688 Sourcing Agent',
   serviceType: '1688.com Purchasing & Fulfillment',
   description:
-    'Trusted 1688 sourcing agent in China. Overcome language and Alipay barriers, verify real factories, inspect goods with AQL 2.5, consolidate orders, and ship globally.',
+    'Trusted 1688 sourcing agent in China. Overcome Chinese-language and supplier barriers, verify factories, inspect goods at our warehouse with AQL 2.5, consolidate orders, and ship globally.',
   url: new URL('/1688-agent', SITE?.site).toString(),
   provider: {
     '@type': 'Organization',
@@ -36,7 +36,7 @@ const serviceSchema = {
 };
 
 const metadata = {
-  title: '1688 Sourcing Agent — Buy Directly from 1688.com',
+  title: '1688 Sourcing Agent in China',
   description:
     'Trusted 1688 sourcing agent in China. Overcome language and Alipay barriers, verify real factories, inspect goods with AQL 2.5, consolidate orders, and ship globally.',
 };
@@ -85,13 +85,13 @@ const metadata = {
       {
         title: '1. Chinese-Only Interface & Communication',
         description:
-          'Most 1688 sellers do not speak English. We negotiate prices, MOQs, materials, and customization specs directly in Chinese.',
+          'Many 1688 sellers communicate only in Chinese. We negotiate prices, MOQs, materials, and customization specs directly.',
         icon: 'tabler:writing',
       },
       {
-        title: '2. Alipay & Domestic RMB Payment Limits',
+        title: '2. Domestic Payment & Seller Setup',
         description:
-          '1688 requires Chinese bank accounts or verified Alipay. Pay DHD Sourcing in USD or EUR via T/T, Wise, or PayPal, and we settle in RMB.',
+          'Payment and seller setup are built for domestic buyers. Cross-border options exist, though many sellers are not set up for them. Pay DHD Sourcing in USD, EUR, or RMB and we settle with sellers in RMB.',
         icon: 'tabler:coin',
       },
       {
@@ -154,11 +154,11 @@ const metadata = {
     ]}
     rows={[
       { label: 'English Support & Negotiation', values: [true, false] },
-      { label: 'International Payment (T/T, Wise, PayPal)', values: [true, 'RMB / Alipay only'] },
+      { label: 'International Payment (T/T, Wise, PayPal)', values: [true, 'RMB; limited cross-border options'] },
       { label: 'Real Factory Verification', values: [true, false] },
       { label: 'Multi-Supplier Consolidation', values: ['1–2 months free storage', false] },
       { label: 'Warehouse AQL 2.5 Inspection', values: ['Included free (at warehouse)', false] },
-      { label: 'Private Label, FNSKU & Repacking', values: [true, 'Limited / domestic cartons'] },
+      { label: 'Private Label, FNSKU & Repacking', values: [true, 'Varies by seller'] },
     ]}
   />
 
@@ -194,7 +194,7 @@ const metadata = {
       {
         title: 'How do your fees work for 1688 orders?',
         description:
-          'Choose our Pro Plan ($0 service fee when we source and quote the supplier, including 2 months free warehousing and quality compensation) or Basic Plan (5% of product value, minimum $100, when you provide exact 1688 links, with 1 month free warehousing).',
+          'The plan depends on who selects the supplier. If you share a 1688 link as a reference and ask DHD Sourcing to select the factory, the Pro Plan applies ($0 separate commission; all-in unit quote, up to 2 months free warehousing). If you require us to buy from a specific 1688 store you designate, the Basic Plan applies (5% of goods value, min. $100/order, up to 1 month free warehousing).',
       },
       {
         title: 'Is there a minimum order requirement?',
@@ -214,7 +214,7 @@ const metadata = {
       {
         title: 'How do I pay for 1688 orders without a Chinese bank account?',
         description:
-          'You pay DHD Sourcing in USD or EUR via T/T bank transfer, Wise, or PayPal (for samples), and we pay the 1688 suppliers in RMB.',
+          'You pay DHD Sourcing in USD, EUR, or RMB via T/T bank transfer, Wise, or PayPal (for samples and small initial orders), and we settle with the 1688 suppliers in RMB.',
       },
     ]}
   />

@@ -1,6 +1,0 @@
-services:
-  dhd-sourcing:
-    build: .
-    container_name: dhd-sourcing
-    ports:
-      - 8080:8080

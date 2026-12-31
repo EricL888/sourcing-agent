@@ -18,7 +18,7 @@ import { getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'China Quality Control, Inspection & Factory Audits',
   description:
-    'Protect your shipment before final balance. Free AQL 2.5 inspection, optional 1-by-1 full checks, and on-site factory audits with 24–48h reports.',
+    'Warehouse AQL 2.5 inspection before international shipping, optional on-site factory visits before final factory payment, 1-by-1 checks, and audits.',
 };
 
 const serviceSchema = {
@@ -58,7 +58,7 @@ const serviceSchema = {
   <HeroText
     badge="Risk Protection"
     title="China Quality Control & On-Site Factory Audits"
-    subtitle="Never wire your remaining 50%–70% balance blindly. Catch defects, wrong packaging, or missing items at our consolidation warehouse before export—with clear photo and video reports delivered within 24–48 hours."
+    subtitle="Catch defects, wrong packaging, or missing items before your cargo ships internationally. Standard AQL 2.5 inspection is free at our consolidation warehouse before export—or book a paid on-site factory inspection if you need cargo checked before the factory receives final payment."
     callToAction={{ text: 'Book an Inspection', href: '#inquiry', icon: 'tabler:shield-check' }}
     callToAction2={{ text: 'Read AQL 2.5 Guide', href: getPermalink('/blog/quality-control-inspection-guide') }}
   />
@@ -81,7 +81,7 @@ const serviceSchema = {
       {
         title: 'AQL 2.5 Warehouse Sampling (Free)',
         description:
-          'Included free on both Pro and Basic plans once goods arrive at our consolidation warehouse. Checks workmanship, specs, labeling, and export cartons.',
+          'Included free on both Pro and Basic plans at our consolidation warehouse before international shipping (using sampling plans such as ISO 2859-1 / ANSI Z1.4, typically Level II: Critical 0, Major 2.5, Minor 4.0).',
         icon: 'tabler:shield-check',
       },
       {
@@ -145,7 +145,10 @@ const serviceSchema = {
       { label: 'Units Checked', values: ['Statistical sample', '100% of units', 'None'] },
       { label: 'Report Delivery', values: ['24–48 hours', '24–48 hours after completion', false] },
       { label: 'Catches Batch-Level Defects Pre-Shipment', values: [true, true, false] },
-      { label: 'Minimizes Individual Defective Units', values: ['Low risk', 'Strictest protection', false] },
+      {
+        label: 'Minimizes Individual Defective Units',
+        values: ['Reduces risk; some defects may remain', 'Strictest protection', false],
+      },
       { label: 'Best For', values: ['Standard repeat & bulk SKUs', 'High-value / strict FBA SKUs', 'Not recommended'] },
     ]}
   />
@@ -171,9 +174,9 @@ const serviceSchema = {
           'We send a clear summary with defect counts, close-up photos, short functional videos, and carton verification.',
       },
       {
-        title: 'Approve Shipment or Request Rework',
+        title: 'Approve Export or Request Sorting / Replacement',
         description:
-          'Only pay the final balance and authorize dispatch once issues are resolved or sorted to your satisfaction.',
+          'For on-site factory inspections, authorize factory balance release once issues pass re-check. For warehouse checks before export, we hold shipping while coordinating sorting or replacement.',
       },
     ]}
   />
@@ -181,7 +184,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Clear Quality Accountability:"
-    description="Standard AQL 2.5 inspection is included free at our consolidation warehouse; on-site factory visits and 1-by-1 checks are quoted separately. Under our Pro Plan, verified manufacturing defects covered by the confirmed PI qualify for replacement or compensation (claims submitted within 14 calendar days of cargo receipt). Under the Basic Plan, defect liability remains with your chosen factory."
+    description="Free AQL 2.5 inspection takes place at our consolidation warehouse before international shipping (many factories require full payment before releasing cargo; book a paid on-site inspection if you need checks prior to factory payment). Re-inspections after rework, 1-by-1 checks, and audits are quoted separately. Under Pro Plan, verified defects per PI qualify for replacement/compensation (14-day claim); under Basic Plan, defect liability remains with your factory."
   />
 
   <FAQs
@@ -212,7 +215,7 @@ const serviceSchema = {
       {
         title: 'When is the best time to book a pre-shipment inspection?',
         description:
-          'Schedule the inspection once 100% of your goods are manufactured and at least 80% are packed into export cartons. Checking too early misses packaging and labeling errors.',
+          'For paid on-site factory inspections, schedule once 100% of units are manufactured and at least 80% are packed into export cartons. For free warehouse AQL 2.5 inspections, our team inspects once your order arrives at our consolidation warehouse before international shipping.',
       },
       {
         title: 'Can you inspect small orders or mixed-SKU wholesale boxes?',

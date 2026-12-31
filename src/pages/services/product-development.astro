@@ -18,7 +18,7 @@ import { getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'Product Development & OEM/ODM Manufacturing in China',
   description:
-    'Develop custom products in China from idea or CAD to 3D prototypes, tooling, and mass production with bilingual NDA/NNN agreements and regional teams.',
+    'Coordinate custom products in China from idea or CAD to prototypes, tooling, and mass production with bilingual NDA/NNN support and vetted factories.',
 };
 
 const serviceSchema = {
@@ -58,7 +58,7 @@ const serviceSchema = {
   <HeroText
     badge="OEM / ODM Manufacturing"
     title="New Product Development & Custom Tooling in China"
-    subtitle="Bring original product concepts from sketches, reference samples, or CAD files into scalable manufacturing—supported by bilingual NDA/NNN agreements and our regional engineering and sourcing teams across China."
+    subtitle="Bring original product concepts from sketches, reference samples, or CAD files into scalable manufacturing—supported by bilingual NDA/NNN agreements as our sourcing specialists coordinate feasibility and tooling reviews with factory engineers."
     callToAction={{ text: 'Discuss Your Project', href: '#inquiry', icon: 'tabler:wand' }}
     callToAction2={{ text: 'View Pricing Plans', href: getPermalink('/pricing'), icon: 'tabler:coin' }}
   />
@@ -68,7 +68,7 @@ const serviceSchema = {
       { value: 'NDA / NNN', label: 'Bilingual IP Protection', icon: 'tabler:lock-open' },
       { value: 'OEM / ODM', label: 'Custom & Modified Runs', icon: 'tabler:settings' },
       { value: 'Free AQL 2.5', label: 'Warehouse QC', icon: 'tabler:shield-check' },
-      { value: 'Multi-Hub', label: 'Factory Network', icon: 'tabler:building-factory' },
+      { value: 'Cluster Access', label: 'Factory Engineers', icon: 'tabler:building-factory' },
     ]}
   />
 
@@ -93,13 +93,13 @@ const serviceSchema = {
       {
         title: '3. Tolerance & Material Surprises',
         description:
-          '3D-printed or CNC prototypes validate ergonomics, fit, assembly, and finishes early so issues are fixed on paper rather than in mass production.',
+          '3D-printed or CNC prototypes validate ergonomics, fit, assembly, and finishes early so issues are fixed at the prototype stage, before mass production.',
         icon: 'tabler:settings',
       },
       {
         title: '4. Finding the Right Cluster Factory',
         description:
-          'Through our offices across China’s key manufacturing hubs, we match your product to factories with the exact machinery and materials it requires.',
+          'Across China’s specialized industrial clusters, we match your product to factories with the exact machinery and materials it requires.',
         icon: 'tabler:building-factory',
       },
     ]}
@@ -119,7 +119,7 @@ const serviceSchema = {
       {
         title: '3D / CNC Functional Prototypes',
         description:
-          'Produce and inspect physical prototypes through our local offices before committing to injection molds or die-casting tools.',
+          'Coordinate and inspect physical prototypes with vetted prototyping workshops before committing to injection molds or die-casting tools.',
         icon: 'tabler:box',
       },
       {
@@ -154,7 +154,11 @@ const serviceSchema = {
       { label: 'Upfront Tooling Cost', values: ['Minimal or none', 'Low to moderate', 'Quoted per mold project'] },
       {
         label: 'IP & Exclusivity',
-        values: ['Branded packaging/logo', 'Custom specs/finishes', '100% exclusive design'],
+        values: [
+          'Base design factory-owned; your branding is yours',
+          'Custom specs/finishes',
+          'Exclusive if agreed in tooling contract',
+        ],
       },
       { label: 'Best For', values: ['Fast brand launches', 'Differentiated SKUs', 'Proprietary inventions'] },
       { label: 'Cost Transparency', values: ['Quoted per project', 'Quoted per project', 'Quoted per project'] },
@@ -192,7 +196,7 @@ const serviceSchema = {
   <Note
     variant="info"
     title="Full IP Ownership & Transparent Quoting:"
-    description="You retain 100% ownership of your original designs, CAD drawings, logos, and custom specifications. Bilingual NDA/NNN agreements are available upon request. Because every development project is unique, prototyping, tooling, and pilot runs are quoted transparently per project before any work starts."
+    description="You retain 100% ownership of your original designs, CAD drawings, logos, and custom specifications. Bilingual NDA/NNN agreements are available upon request. Sample, prototype, and custom tooling fees are non-refundable once work begins; mold ownership, storage, and transfer rights are governed by your written tooling agreement or PI."
   />
 
   <FAQs
@@ -218,7 +222,7 @@ const serviceSchema = {
       {
         title: 'Who owns my custom design and specifications?',
         description:
-          'You retain full ownership of your original designs, logos, brand assets, and proprietary specifications submitted to DHD Sourcing, as stated in our Terms of Service.',
+          'You retain ownership of original designs, logos, CAD files, and proprietary specifications you provide. For ODM items, factories generally own the base design while you own your branding; for custom tooling/OEM molds, ownership, storage, and transfer terms are defined in your written tooling contract or PI.',
       },
       {
         title: 'Can I start with a smaller pilot run after sample approval?',
