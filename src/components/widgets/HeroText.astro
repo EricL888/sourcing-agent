@@ -27,7 +27,7 @@ const {
 <section class="relative md:-mt-[76px] not-prose">
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="pt-8 md:pt-16 pb-4 md:pb-6">
+    <div class="pt-6 md:pt-10 pb-3 md:pb-4">
       <div class="text-center max-w-5xl mx-auto">
         {
           badge && (
@@ -39,7 +39,7 @@ const {
         {
           tagline && (
             <p
-              class="text-base text-secondary dark:text-orange-300 font-bold tracking-wide uppercase mb-3"
+              class="text-xs sm:text-sm text-secondary dark:text-orange-300 font-bold tracking-wider uppercase mb-2.5"
               set:html={tagline}
             />
           )
@@ -53,7 +53,14 @@ const {
           )
         }
         <div class="max-w-3xl mx-auto">
-          {subtitle && <p class="text-xl text-muted mb-6 dark:text-slate-300" set:html={subtitle} />}
+          {
+            subtitle && (
+              <p
+                class="text-lg md:text-xl leading-relaxed text-muted mb-6 dark:text-slate-300 text-pretty"
+                set:html={subtitle}
+              />
+            )
+          }
           <div class="max-w-xs sm:max-w-none m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
             {
               callToAction && (

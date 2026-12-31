@@ -21,7 +21,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'Coordinated 3 suppliers for the product and custom rigid retail boxes, applied FNSKU barcodes in China, and shipped DDP to FBA—cutting unit price by 10% and total landed cost by 6%.',
     tags: ['Private Label', 'FBA Prep', 'DDP'],
-    result: '10% lower unit price · 6% lower landed cost',
+    result: '10% lower unit · 6% lower landed cost',
     linkText: 'View packaging case',
     image: {
       src: '~/assets/images/site/case-packaging.jpg',
@@ -45,9 +45,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'qc',
     title: 'AQL 2.5 Sampling Caught 12% Cosmetic Defects',
     description:
-      'AQL 2.5 sampling flagged finish scratches on 12% of sampled units (exceeding the acceptable limit); the factory sorted and replaced defective units across the batch, which passed re-inspection before loading.',
+      'AQL 2.5 sampling flagged scratches on 12% of sampled units; the factory sorted and replaced defective units before passing re-inspection.',
     tags: ['Quality Control', 'AQL 2.5'],
-    result: 'Batch passed re-inspection pre-shipment',
+    result: 'Passed re-inspection before loading',
     linkText: 'View QC case',
     image: {
       src: '~/assets/images/site/case-inspection.jpg',

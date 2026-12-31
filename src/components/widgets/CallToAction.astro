@@ -44,8 +44,11 @@ const {
       classes={{
         container: 'mb-0 md:mb-0',
         tagline: layout === 'banner' ? 'text-[#FFC478] dark:text-[#FFC478]' : '',
-        title: `text-4xl md:text-4xl font-bold tracking-tighter mb-4 font-heading ${layout === 'banner' ? 'text-white' : ''}`,
-        subtitle: layout === 'banner' ? 'text-xl text-white' : 'text-xl text-muted dark:text-slate-400',
+        title: `text-2xl sm:text-3xl md:text-4xl font-bold leading-tighter tracking-tight mb-4 font-heading text-balance ${layout === 'banner' ? 'text-white' : ''}`,
+        subtitle:
+          layout === 'banner'
+            ? 'text-base md:text-lg leading-relaxed text-white/90 text-pretty'
+            : 'text-base md:text-lg leading-relaxed text-muted dark:text-slate-400 text-pretty',
         ...((classes?.headline as Record<string, string>) ?? {}),
       }}
     />
