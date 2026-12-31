@@ -148,10 +148,10 @@ const serviceSchema = {
     ]}
     rows={[
       { label: 'Access to Domestic 1688 & Cluster Factories', values: [true, 'Varies by supplier'] },
-      { label: 'Standardized Multi-Factory Quote Check', values: [true, false] },
-      { label: 'Consolidated Sample Inspection & Forwarding', values: [true, false] },
-      { label: 'Local Production Milestone Follow-Up', values: [true, 'Email / chat only'] },
-      { label: 'Warehouse AQL 2.5 Check', values: ['Included free (at warehouse)', 'Extra cost / skipped'] },
+      { label: 'Standardized Multi-Factory Quote Check', values: [true, 'Self-managed'] },
+      { label: 'Consolidated Sample Inspection & Forwarding', values: [true, 'Separate per supplier'] },
+      { label: 'Local Production Milestone Follow-Up', values: [true, 'Self-managed'] },
+      { label: 'Warehouse AQL 2.5 Check', values: ['Included free (at warehouse)', 'Must arrange separately'] },
       { label: 'Small Test Orders Welcome', values: ['Yes (flexible MOQs)', 'Often high MOQ'] },
     ]}
   />
@@ -208,7 +208,7 @@ const serviceSchema = {
       {
         title: 'What is the difference between your Pro Plan and Basic Plan?',
         description:
-          'Under the Pro Plan ($0 service fee), DHD Sourcing finds and manages the supplier, includes 2 months of free warehousing, and covers verified manufacturing defects with replacement or compensation. Under the Basic Plan (5%, min. $100), you bring your own Chinese supplier and receive order follow-up, free AQL 2.5 inspection, and 1 month of free warehousing.',
+          'The plan depends on who selects the supplier. If you send a link as a reference and DHD Sourcing selects the factory, the Pro Plan applies ($0 separate commission; all-in unit quote, up to 2 months free warehousing from first arrival, and defect replacement or compensation per confirmed PI within 14 days). If you require us to buy from a specific supplier you designate, the Basic Plan applies (5% of goods value, min. $100/order, up to 1 month free warehousing, and free AQL 2.5 warehouse inspection).',
       },
       {
         title: 'Can we sign an NDA or NNN agreement before sharing product details?',
