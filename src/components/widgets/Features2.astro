@@ -25,7 +25,7 @@ const columnsClass = compact ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' : get
 
 const cardClass = compact
   ? 'relative flex min-w-0 flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm'
-  : 'relative flex min-w-0 flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm';
+  : 'relative flex min-w-0 flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -33,7 +33,7 @@ const cardClass = compact
 
   {
     items.length > 0 && (
-      <div class:list={['grid', compact ? 'gap-3 sm:gap-4' : 'gap-5 md:gap-6', columnsClass]}>
+      <div class:list={['grid', compact ? 'gap-3 sm:gap-4' : 'gap-3.5 sm:gap-5 md:gap-6', columnsClass]}>
         {items.map(({ title: itemTitle, description, icon, callToAction, href }) => {
           const Card = href ? 'a' : 'div';
           return (
@@ -47,7 +47,11 @@ const cardClass = compact
               {(icon || defaultIcon) && (
                 <Icon
                   name={icon || defaultIcon}
-                  class={compact ? 'mb-2.5 w-7 h-7 sm:w-8 sm:h-8 text-primary' : 'mb-4 w-10 h-10 text-primary'}
+                  class={
+                    compact
+                      ? 'mb-2.5 w-7 h-7 sm:w-8 sm:h-8 text-primary'
+                      : 'mb-2.5 w-8 h-8 sm:mb-4 sm:w-10 sm:h-10 text-primary'
+                  }
                 />
               )}
               <h3

@@ -18,7 +18,7 @@ const {
 
 {
   (title || subtitle || tagline) && (
-    <div class={twMerge('mb-6 md:mx-auto md:mb-8 text-center', containerClass)}>
+    <div class={twMerge('mb-4 sm:mb-6 md:mx-auto md:mb-8 text-center', containerClass)}>
       {tagline && (
         <p
           class="text-xs sm:text-sm text-secondary dark:text-orange-300 font-bold tracking-wider uppercase mb-2"
@@ -35,7 +35,7 @@ const {
         />
       )}
 
-      {subtitle && <p class={twMerge('mt-4 text-muted text-pretty', subtitleClass)} set:html={subtitle} />}
+      {subtitle && <p class={twMerge('mt-2.5 sm:mt-4 text-muted text-pretty', subtitleClass)} set:html={subtitle} />}
     </div>
   )
 }

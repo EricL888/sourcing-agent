@@ -13,7 +13,7 @@ export interface Props {
 const {
   id = 'inquiry',
   title = 'Send us your sourcing request',
-  subtitle = 'Share your product details, target price, or supplier requirements. Our team in China will reply within 1 business day.',
+  subtitle = 'Share your product details, target price, or supplier requirements. We reply within 1 business day.',
   defaultService = 'Not sure yet / General inquiry',
   submitLabel = 'Submit Sourcing Request',
 } = Astro.props;
@@ -23,7 +23,7 @@ const redirectUrl = String(getCanonical('/thank-you'));
 const nextPath = getPermalink('/thank-you');
 const sourcePage = Astro.url.pathname || '/';
 const field =
-  'w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-3 px-4 text-base text-default';
+  'w-full min-w-0 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 py-2.5 px-3 sm:py-3 sm:px-4 text-base text-default placeholder:text-sm sm:placeholder:text-base';
 
 const baseServiceOptions = [
   { value: 'Not sure yet / General inquiry', label: 'Not sure yet / General inquiry' },
@@ -44,17 +44,17 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
   : [{ value: defaultService, label: defaultService }, ...baseServiceOptions];
 ---
 
-<section id={id} class="mx-auto max-w-3xl px-4 py-8 md:py-10 scroll-mt-20">
-  <div class="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
-    <div class="mb-6 text-center">
+<section id={id} class="mx-auto max-w-3xl px-4 py-5 sm:py-8 md:py-9 scroll-mt-20">
+  <div class="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-8 shadow-sm">
+    <div class="mb-4 sm:mb-6 text-center">
       <h2 class="text-2xl md:text-3xl font-bold leading-tighter tracking-tight font-heading text-heading">{title}</h2>
-      {subtitle && <p class="mt-2 text-muted">{subtitle}</p>}
+      {subtitle && <p class="mt-1.5 sm:mt-2 text-sm sm:text-base text-muted text-pretty">{subtitle}</p>}
     </div>
 
     <form
       action="https://api.web3forms.com/submit"
       method="POST"
-      class="grid gap-4"
+      class="grid gap-2.5 sm:gap-4"
       data-inquiry-form
       data-next={nextPath}
     >
@@ -74,7 +74,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
       <input type="hidden" name="redirect" value={redirectUrl} />
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
         <input class={field} name="name" autocomplete="name" placeholder="Your Name *" aria-label="Name" required />
         <input
           class={field}
@@ -87,7 +87,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         />
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
         <input
           class={field}
           name="phone"
@@ -99,8 +99,8 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
           class={field}
           name="country"
           autocomplete="country-name"
-          placeholder="Destination Country"
-          aria-label="Country"
+          placeholder="Country"
+          aria-label="Destination Country"
         />
       </div>
 
@@ -114,43 +114,38 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         }
       </select>
 
-      <div class="grid gap-4 sm:grid-cols-2">
-        <input
-          class={field}
-          name="quantity"
-          placeholder="Target Quantity (Optional)"
-          aria-label="Target quantity (optional)"
-        />
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+        <input class={field} name="quantity" placeholder="Qty (Optional)" aria-label="Target quantity (optional)" />
         <input
           class={field}
           name="product_url"
           type="text"
           inputmode="url"
-          placeholder="Product Link / URL (Optional)"
+          placeholder="Product Link (Optional)"
           aria-label="Product link or URL (optional)"
         />
       </div>
 
       <div>
         <textarea
-          class={field}
+          class={`${field} min-h-[82px] sm:min-h-[112px]`}
           name="message"
-          rows="5"
+          rows="3"
           placeholder="Tell us what you want to source (product details, customization, target price, or timeline)..."
           aria-label="Details"
           required></textarea>
         <p class="mt-1.5 text-xs text-muted">
-          Have product photos or CAD spec files? Send them via{' '}
+          Have photos or CAD files? Send via{' '}
           <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">
             WhatsApp
           </a>{' '}
-          or email{' '}
+          or{' '}
           <a href={`mailto:${COMPANY.email}`} class="underline hover:text-primary">{COMPANY.email}</a>.
         </p>
       </div>
 
       <button
-        class="btn-primary w-full inline-flex items-center justify-center gap-2"
+        class="btn-primary w-full inline-flex items-center justify-center gap-2 !py-3 sm:!py-3.5"
         type="submit"
         data-inquiry-submit
         data-default-label={submitLabel}

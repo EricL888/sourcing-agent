@@ -28,15 +28,15 @@ const columnsClass = getColumnsClass(columns);
 
   {
     items.length > 0 && (
-      <div class:list={['grid mx-auto gap-5 md:gap-6', columnsClass]}>
+      <div class:list={['grid mx-auto gap-3.5 sm:gap-5 md:gap-6', columnsClass]}>
         {items.map(({ title: itemTitle, description, icon, callToAction }) => (
-          <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm transition hover:border-[#FFA64D]/70 hover:shadow-md">
-            <div class="flex flex-row gap-4 flex-1">
+          <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm transition hover:border-[#FFA64D]/70 hover:shadow-md">
+            <div class="flex flex-row gap-3 sm:gap-4 flex-1">
               {(icon || defaultIcon) && (
                 <div class="shrink-0">
                   <Icon
                     name={icon || defaultIcon}
-                    class="w-11 h-11 p-2.5 text-[#0F1E36] bg-gradient-to-br from-[#FFC478] via-[#FFA64D] to-[#FF8F2E] shadow-[0_3px_10px_rgba(255,143,46,0.28),inset_0_1px_0_rgba(255,255,255,0.62)] rounded-full"
+                    class="w-9 h-9 p-2 sm:w-11 sm:h-11 sm:p-2.5 text-[#0F1E36] bg-gradient-to-br from-[#FFC478] via-[#FFA64D] to-[#FF8F2E] shadow-[0_3px_10px_rgba(255,143,46,0.28),inset_0_1px_0_rgba(255,255,255,0.62)] rounded-full"
                   />
                 </div>
               )}

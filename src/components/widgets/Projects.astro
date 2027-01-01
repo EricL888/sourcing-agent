@@ -30,7 +30,7 @@ const columnsClass = getColumnsClass(columns, '');
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
-  <ul class:list={['grid gap-6 md:gap-8 list-none', columnsClass]}>
+  <ul class:list={['grid gap-4 sm:gap-6 md:gap-8 list-none', columnsClass]}>
     {
       items.map(({ id: itemId, title: itemTitle, description, image, tags, href, result, linkText }) => {
         const Card = href ? 'a' : 'div';
@@ -66,7 +66,7 @@ const columnsClass = getColumnsClass(columns, '');
                     />
                   </div>
                 ))}
-              <div class="flex flex-1 flex-col p-6">
+              <div class="flex flex-1 flex-col p-4 sm:p-6">
                 {tags && tags.length > 0 && (
                   <ul class="mb-3 flex flex-wrap gap-1.5 list-none">
                     {tags.map((tag) => (
