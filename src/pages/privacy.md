@@ -14,7 +14,7 @@ We collect only the information needed to respond to inquiries and provide our s
 
 - **Contact details**: name, company name, email address, phone/WhatsApp number, and country.
 - **Inquiry and order details**: product requirements, links, quantities, specifications, shipping information, and supplier details you choose to share.
-- **Technical and referral data**: browser/device type, pages visited, entry page, referring website or campaign tags (if present), and approximate country/region derived from network connection metadata.
+- **Usage data**: browser/device type, pages visited, general referral information, and approximate country or region.
 
 ## 2. How We Use Information & Legal Basis
 
@@ -32,11 +32,9 @@ We do not sell, rent, or trade your personal information. We share information o
 - **Supply chain partners**: factories, packaging suppliers, inspection teams, freight forwarders, and customs brokers needed to execute your order;
 - **Authorities**: where required by law, customs regulations, or valid legal process.
 
-## 5. Cookies, Browser Storage & Analytics
+## 5. Cookies & Analytics
 
-We use essential browser storage (`sessionStorage` and `localStorage`) to remember your display and privacy preferences, support multi-page navigation, and maintain visit-level referral context so inquiries can be routed and attributed properly.
-
-Where required by applicable law, we request your consent before enabling Google Analytics or retaining multi-visit referral context in browser storage for a limited period (up to 90 days). Network-level country detection is used to apply regional consent rules and provide general country context when an inquiry is submitted. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
+We use essential browser storage to remember your preferences and support basic site functionality and inquiry attribution. Where required by law, we ask for your consent before using Google Analytics or retaining optional referral information across visits for a limited period. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
 
 ## 6. Security, Retention & International Transfers
 
