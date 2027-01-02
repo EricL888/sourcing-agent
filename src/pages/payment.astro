@@ -7,6 +7,7 @@ import Steps from '~/components/widgets/Steps.astro';
 import Note from '~/components/widgets/Note.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { COMPANY } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -51,7 +52,7 @@ const metadata = {
   <Note
     variant="warning"
     title="Official Payment Security Notice:"
-    description="Official payment details are only issued on a signed Proforma Invoice from an @dhd-mfg.com email address. Never transfer funds based on unverified messages or sudden account change requests—always confirm with us on WhatsApp (+86 171 5607 6767) before sending funds."
+    description={`Official payment details are only issued on a signed Proforma Invoice from an @dhd-mfg.com email address. Never transfer funds based on unverified messages or sudden account change requests—always confirm with us on WhatsApp (${COMPANY.whatsapp}) before sending funds.`}
   />
 
   <Steps

@@ -1,3 +1,4 @@
+import { COMPANY } from './data/site';
 import { getBlogPermalink, getPermalink } from './utils/permalinks';
 
 export const headerData = {
@@ -74,9 +75,9 @@ export const footerData = {
     {
       ariaLabel: 'WhatsApp',
       icon: 'tabler:brand-whatsapp',
-      href: 'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.',
+      href: COMPANY.whatsappHref,
     },
-    { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:info@dhd-mfg.com' },
+    { ariaLabel: 'Email', icon: 'tabler:mail', href: `mailto:${COMPANY.email}` },
   ],
-  footNote: `Copyright © ${new Date().getFullYear()} DHD Sourcing. All rights reserved.`,
+  footNote: `Copyright © ${new Date().getFullYear()} ${COMPANY.brand}. All rights reserved.`,
 };

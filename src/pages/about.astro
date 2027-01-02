@@ -7,6 +7,7 @@ import Content from '~/components/widgets/Content.astro';
 import Timeline from '~/components/widgets/Timeline.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import { COMPANY } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -113,7 +114,7 @@ const metadata = {
       },
       {
         title: 'Fast Local Communication',
-        description: 'Direct access via email and WhatsApp (+86 171 5607 6767) with English-speaking agents.',
+        description: `Direct access via email and WhatsApp (${COMPANY.whatsapp}) with English-speaking agents.`,
         icon: 'tabler:brand-whatsapp',
       },
     ]}

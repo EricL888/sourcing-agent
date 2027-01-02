@@ -6,12 +6,12 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import { SITE } from 'site:config';
+import { COMPANY } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Contact Us',
-  description:
-    'Contact DHD Sourcing via inquiry form, email (info@dhd-mfg.com), or WhatsApp (+86 171 5607 6767). Local teams across China, replies within 1 business day.',
+  description: `Contact ${COMPANY.brand} via inquiry form, email (${COMPANY.email}), or WhatsApp (${COMPANY.whatsapp}). Local teams across China, replies within 1 business day.`,
 };
 
 const contactSchema = {
@@ -22,22 +22,19 @@ const contactSchema = {
   description: metadata.description,
   mainEntity: {
     '@type': 'Organization',
-    name: SITE?.name || 'DHD Sourcing',
+    name: SITE?.name || COMPANY.brand,
     url: SITE?.site,
-    email: 'info@dhd-mfg.com',
-    telephone: '+86-171-5607-6767',
+    email: COMPANY.email,
+    telephone: COMPANY.whatsappTel,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      email: 'info@dhd-mfg.com',
-      telephone: '+86-171-5607-6767',
+      email: COMPANY.email,
+      telephone: COMPANY.whatsappTel,
       availableLanguage: ['English', 'Chinese'],
     },
   },
 };
-
-const waHref =
-  'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.';
 ---
 
 <Layout metadata={metadata}>
@@ -57,15 +54,15 @@ const waHref =
     items={[
       {
         title: 'Email',
-        description: 'info@dhd-mfg.com',
+        description: COMPANY.email,
         icon: 'tabler:mail',
-        href: 'mailto:info@dhd-mfg.com',
+        href: `mailto:${COMPANY.email}`,
       },
       {
         title: 'WhatsApp',
-        description: '+86 171 5607 6767',
+        description: COMPANY.whatsapp,
         icon: 'tabler:brand-whatsapp',
-        href: waHref,
+        href: COMPANY.whatsappHref,
       },
       {
         title: 'Sourcing Network',
@@ -74,7 +71,7 @@ const waHref =
       },
       {
         title: 'Working Hours',
-        description: 'Mon–Sat, 9:00–18:00 China Time (UTC+8)',
+        description: COMPANY.hours,
         icon: 'tabler:clock',
       },
     ]}

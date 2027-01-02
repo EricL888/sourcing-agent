@@ -11,6 +11,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'site:config';
+import { getOrgProvider } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const serviceSchema = {
@@ -21,17 +22,7 @@ const serviceSchema = {
   description:
     'Trusted 1688 sourcing agent in China. Overcome Chinese-language and supplier barriers, verify factories, inspect goods at our warehouse with AQL 2.5, consolidate orders, and ship globally.',
   url: new URL('/1688-agent', SITE?.site).toString(),
-  provider: {
-    '@type': 'Organization',
-    name: SITE?.name || 'DHD Sourcing',
-    url: SITE?.site,
-    email: 'info@dhd-mfg.com',
-    telephone: '+86-171-5607-6767',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'CN',
-    },
-  },
+  provider: getOrgProvider(SITE?.site, SITE?.name),
   areaServed: 'Worldwide',
 };
 

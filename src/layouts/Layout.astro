@@ -14,6 +14,7 @@ import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import Intersect from '~/components/common/Intersect.astro';
 import CookieBanner from '~/components/common/CookieBanner.astro';
+import { COMPANY } from '~/data/site';
 
 // Comment the line below to disable View Transitions
 import { ClientRouter } from 'astro:transitions';
@@ -53,8 +54,10 @@ const { language, textDirection } = I18N;
     <Intersect />
     <CookieBanner />
     <a
-      href="https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China."
+      href={COMPANY.whatsappHref}
       data-wa-float
+      data-wa-base={COMPANY.whatsappBase}
+      data-brand={COMPANY.brand}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
@@ -107,10 +110,10 @@ const { language, textDirection } = I18N;
 
   const trackGlobalContext = () => {
     const wa = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
-    if (wa) {
+    if (wa?.dataset.waBase) {
       const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
-      const msg = `Hi DHD Sourcing, I'm interested in sourcing products from China.${path}`;
-      wa.href = `https://wa.me/8617156076767?text=${encodeURIComponent(msg)}`;
+      const msg = `Hi ${wa.dataset.brand || 'DHD Sourcing'}, I'm interested in sourcing products from China.${path}`;
+      wa.href = `${wa.dataset.waBase}?text=${encodeURIComponent(msg)}`;
     }
 
     trackNavigationContext();

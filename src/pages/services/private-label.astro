@@ -13,6 +13,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import InquiryForm from '~/components/InquiryForm.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { SITE } from 'site:config';
+import { getOrgProvider } from '~/data/site';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -28,17 +29,7 @@ const serviceSchema = {
   serviceType: 'Private Label Manufacturing & Packaging',
   description: metadata.description,
   url: new URL('/services/private-label', SITE?.site).toString(),
-  provider: {
-    '@type': 'Organization',
-    name: SITE?.name || 'DHD Sourcing',
-    url: SITE?.site,
-    email: 'info@dhd-mfg.com',
-    telephone: '+86-171-5607-6767',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'CN',
-    },
-  },
+  provider: getOrgProvider(SITE?.site, SITE?.name),
   areaServed: 'Worldwide',
 };
 ---

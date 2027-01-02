@@ -9,10 +9,24 @@ export const COMPANY = {
   foundingDate: '2021',
   email: 'info@dhd-mfg.com',
   whatsapp: '+86 171 5607 6767',
+  whatsappTel: '+86-171-5607-6767',
+  whatsappBase: 'https://wa.me/8617156076767',
   whatsappHref:
     'https://wa.me/8617156076767?text=Hi%20DHD%20Sourcing%2C%20I%27m%20interested%20in%20sourcing%20products%20from%20China.',
   hours: 'Mon–Sat, 9:00–18:00 China Time (UTC+8)',
 } as const;
+
+export const getOrgProvider = (site?: string, name?: string) => ({
+  '@type': 'Organization',
+  name: name || COMPANY.brand,
+  url: site,
+  email: COMPANY.email,
+  telephone: COMPANY.whatsappTel,
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'CN',
+  },
+});
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
