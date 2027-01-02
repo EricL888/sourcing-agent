@@ -225,6 +225,7 @@ const persistKey = `header-v2-${Array.from(
   class AwHeader extends HTMLElement {
     private controller?: AbortController;
     private onPageLoad = () => {
+      this.closeMenu();
       this.updateActiveLinks();
       this.closeOpenDropdown();
     };
@@ -242,39 +243,21 @@ const persistKey = `header-v2-${Array.from(
       this.updateActiveLinks();
       document.addEventListener('astro:page-load', this.onPageLoad, { signal });
 
-      const closeMobileDropdowns = () => {
-        this.querySelectorAll<HTMLElement>('[data-aw-dropdown-menu]').forEach((menu) => {
-          menu.classList.add('hidden');
-        });
-        this.querySelectorAll<HTMLButtonElement>('[data-aw-dropdown-toggle]').forEach((btn) => {
-          btn.setAttribute('aria-expanded', 'false');
-          btn.querySelector('[data-aw-dropdown-chevron]')?.classList.remove('rotate-180');
-        });
-      };
-
-      const closeMenu = () => {
-        toggle?.classList.remove('expanded');
-        toggle?.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('overflow-hidden');
-        header?.classList.remove('h-dvh', 'expanded', 'bg-page');
-        nav?.classList.add('hidden');
-        lastChild?.classList.add('hidden');
-        closeMobileDropdowns();
-      };
-
       // Mobile menu toggle.
       toggle?.addEventListener(
         'click',
         () => {
-          const expanded = toggle.classList.toggle('expanded');
-          toggle.setAttribute('aria-expanded', String(expanded));
-          document.body.classList.toggle('overflow-hidden');
-          header?.classList.toggle('h-dvh');
-          header?.classList.toggle('expanded');
-          header?.classList.toggle('bg-page');
-          nav?.classList.toggle('hidden');
-          lastChild?.classList.toggle('hidden');
-          if (!expanded) closeMobileDropdowns();
+          const expanded = !toggle.classList.contains('expanded');
+          if (expanded) {
+            toggle.classList.add('expanded');
+            toggle.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('overflow-hidden');
+            header?.classList.add('h-dvh', 'expanded', 'bg-page');
+            nav?.classList.remove('hidden');
+            lastChild?.classList.remove('hidden');
+          } else {
+            this.closeMenu();
+          }
         },
         { signal }
       );
@@ -292,7 +275,7 @@ const persistKey = `header-v2-${Array.from(
             const chevron = dropdownBtn.querySelector<HTMLElement>('[data-aw-dropdown-chevron]');
             const isOpening = menu?.classList.contains('hidden');
 
-            closeMobileDropdowns();
+            this.closeMobileDropdowns();
             if (isOpening && menu) {
               menu.classList.remove('hidden');
               dropdownBtn.setAttribute('aria-expanded', 'true');
@@ -305,7 +288,22 @@ const persistKey = `header-v2-${Array.from(
           if (dropdownLink) dropdownLink.blur();
 
           if (target?.closest('a[href]')) {
-            closeMenu();
+            this.closeMenu();
+          }
+        },
+        { signal }
+      );
+
+      // Close mobile menu or focused desktop dropdown on Escape.
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key !== 'Escape') return;
+          if (header?.classList.contains('expanded')) {
+            this.closeMenu();
+            toggle?.focus();
+          } else {
+            this.closeOpenDropdown();
           }
         },
         { signal }
@@ -313,7 +311,7 @@ const persistKey = `header-v2-${Array.from(
 
       // Close it when leaving the mobile/tablet breakpoint (desktop nav starts at `lg`).
       const mql = window.matchMedia('(max-width: 1023px)');
-      mql.addEventListener('change', closeMenu, { signal });
+      mql.addEventListener('change', () => this.closeMenu(), { signal });
 
       // Sticky header: toggle the `scroll` class past a small threshold.
       if (header?.hasAttribute('data-aw-sticky-header')) {
@@ -339,6 +337,31 @@ const persistKey = `header-v2-${Array.from(
     disconnectedCallback() {
       this.controller?.abort();
       this.controller = undefined;
+    }
+
+    private closeMobileDropdowns() {
+      this.querySelectorAll<HTMLElement>('[data-aw-dropdown-menu]').forEach((menu) => {
+        menu.classList.add('hidden');
+      });
+      this.querySelectorAll<HTMLButtonElement>('[data-aw-dropdown-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('[data-aw-dropdown-chevron]')?.classList.remove('rotate-180');
+      });
+    }
+
+    private closeMenu() {
+      const header = this.querySelector<HTMLElement>('#header');
+      const toggle = this.querySelector<HTMLElement>('[data-aw-toggle-menu]');
+      const nav = this.querySelector<HTMLElement>('#header nav');
+      const lastChild = this.querySelector<HTMLElement>('#header > div > div:last-child');
+
+      toggle?.classList.remove('expanded');
+      toggle?.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('overflow-hidden');
+      header?.classList.remove('h-dvh', 'expanded', 'bg-page');
+      nav?.classList.add('hidden');
+      lastChild?.classList.add('hidden');
+      this.closeMobileDropdowns();
     }
 
     private closeOpenDropdown() {
