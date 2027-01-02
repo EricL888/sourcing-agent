@@ -190,59 +190,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
 </section>
 
 <script>
-  const ATTR_KEY = 'dhd_attribution_v1';
-  const CLICK_KEYS = ['gclid', 'fbclid', 'msclkid', 'ttclid'] as const;
-  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
-
-  type Attribution = {
-    first_landing_page: string;
-    first_referrer: string;
-    utm_source: string;
-    utm_medium: string;
-    utm_campaign: string;
-    utm_term: string;
-    utm_content: string;
-    ad_click_id: string;
-  };
-
-  const captureAttribution = (): Attribution => {
-    const fallback: Attribution = {
-      first_landing_page: `${location.pathname}${location.search}`,
-      first_referrer: document.referrer || '',
-      utm_source: '',
-      utm_medium: '',
-      utm_campaign: '',
-      utm_term: '',
-      utm_content: '',
-      ad_click_id: '',
-    };
-
-    try {
-      const raw = sessionStorage.getItem(ATTR_KEY);
-      const saved: Attribution = raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
-      const params = new URLSearchParams(location.search);
-
-      const hasNewUtm = UTM_KEYS.some((k) => Boolean(params.get(k)));
-      if (hasNewUtm) {
-        UTM_KEYS.forEach((k) => {
-          saved[k] = params.get(k) || '';
-        });
-      }
-
-      for (const ck of CLICK_KEYS) {
-        const val = params.get(ck);
-        if (val) {
-          saved.ad_click_id = `${ck}:${val}`;
-          break;
-        }
-      }
-
-      sessionStorage.setItem(ATTR_KEY, JSON.stringify(saved));
-      return saved;
-    } catch {
-      return fallback;
-    }
-  };
+  import { captureAttribution, getCurrentRoute, getPreviousPage, recordCurrentRoute } from '~/utils/attribution';
 
   const setFormSubmitting = (form: HTMLFormElement, isSubmitting: boolean) => {
     const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
@@ -265,14 +213,6 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     }
   };
 
-  const getPreviousPage = () => {
-    try {
-      return sessionStorage.getItem('dhd_prev_page') || document.referrer || '';
-    } catch {
-      return document.referrer || '';
-    }
-  };
-
   const fillHiddenFields = (form: HTMLFormElement) => {
     const attr = captureAttribution();
     const setVal = (selector: string, val: string) => {
@@ -280,7 +220,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
       if (el) el.value = val;
     };
 
-    setVal('[data-inquiry-source]', `${location.pathname}${location.search}`);
+    setVal('[data-inquiry-source]', getCurrentRoute());
     setVal('[data-inquiry-prev]', getPreviousPage());
     setVal('[data-inquiry-first-landing]', attr.first_landing_page);
     setVal('[data-inquiry-first-referrer]', attr.first_referrer);
@@ -378,18 +318,7 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
   });
 
   const syncAndResetForms = () => {
-    captureAttribution();
-
-    const currentRoute = `${location.pathname}${location.search}`;
-    try {
-      const storedCurrent = sessionStorage.getItem('dhd_curr_page');
-      if (storedCurrent && storedCurrent !== currentRoute) {
-        sessionStorage.setItem('dhd_prev_page', storedCurrent);
-      }
-      sessionStorage.setItem('dhd_curr_page', currentRoute);
-    } catch {
-      // ignore storage errors
-    }
+    recordCurrentRoute();
 
     const params = new URLSearchParams(location.search);
     const wanted = params.get('service');
