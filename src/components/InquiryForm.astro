@@ -71,6 +71,8 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
       <input type="hidden" name="utm_term" value="" data-inquiry-utm-term />
       <input type="hidden" name="utm_content" value="" data-inquiry-utm-content />
       <input type="hidden" name="ad_click_id" value="" data-inquiry-click-id />
+      <input type="hidden" name="first_seen_at" value="" data-inquiry-first-seen />
+      <input type="hidden" name="detected_country" value="" data-inquiry-detected-country />
       <input type="hidden" name="redirect" value={redirectUrl} />
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -190,7 +192,14 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
 </section>
 
 <script>
-  import { captureAttribution, getCurrentRoute, getPreviousPage, recordCurrentRoute } from '~/utils/attribution';
+  import {
+    captureAttribution,
+    getCachedVisitorCountry,
+    getCurrentRoute,
+    getPreviousPage,
+    getVisitorCountry,
+    recordCurrentRoute,
+  } from '~/utils/attribution';
 
   const setFormSubmitting = (form: HTMLFormElement, isSubmitting: boolean) => {
     const btn = form.querySelector<HTMLButtonElement>('[data-inquiry-submit]');
@@ -230,6 +239,8 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     setVal('[data-inquiry-utm-term]', attr.utm_term);
     setVal('[data-inquiry-utm-content]', attr.utm_content);
     setVal('[data-inquiry-click-id]', attr.ad_click_id);
+    setVal('[data-inquiry-first-seen]', attr.first_seen_at);
+    setVal('[data-inquiry-detected-country]', getCachedVisitorCountry());
   };
 
   document.addEventListener('click', (e) => {
@@ -274,6 +285,8 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         'utm_term',
         'utm_content',
         'ad_click_id',
+        'first_seen_at',
+        'detected_country',
       ]);
       const payload: Record<string, FormDataEntryValue> = {};
       formData.forEach((value, key) => {
@@ -324,7 +337,8 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
     const wanted = params.get('service');
     const category = params.get('category');
 
-    document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]').forEach((form) => {
+    const forms = document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]');
+    forms.forEach((form) => {
       delete form.dataset.submitting;
       setFormSubmitting(form, false);
 
@@ -343,6 +357,16 @@ const serviceOptions = baseServiceOptions.some((opt) => opt.value === defaultSer
         textarea.value = `Product category: ${category}\n`;
       }
     });
+
+    if (forms.length > 0 && !getCachedVisitorCountry()) {
+      getVisitorCountry().then((country) => {
+        if (!country) return;
+        forms.forEach((form) => {
+          const el = form.querySelector<HTMLInputElement>('[data-inquiry-detected-country]');
+          if (el) el.value = country;
+        });
+      });
+    }
   };
 
   document.addEventListener('astro:page-load', syncAndResetForms);

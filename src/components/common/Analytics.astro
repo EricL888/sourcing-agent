@@ -9,6 +9,39 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
     if (window.__dhdConsent) return;
 
     const ADS_ENABLED = false; // 后期投放 Google/Meta 广告时改为 true
+    const GEO_KEY = 'dhd_geo';
+    let geoPromise = null;
+
+    function fetchGeo() {
+      try {
+        const cached = sessionStorage.getItem(GEO_KEY);
+        if (cached && /^[A-Z]{2}$/.test(cached)) return Promise.resolve(cached);
+      } catch {
+        // ignore storage errors
+      }
+      if (!geoPromise) {
+        geoPromise = fetch('/geo', { cache: 'no-store' })
+          .then(function (r) {
+            return r.ok ? r.text() : 'XX';
+          })
+          .catch(function () {
+            return 'XX';
+          })
+          .then(function (country) {
+            const raw = String(country || 'XX')
+              .trim()
+              .toUpperCase();
+            const code = /^[A-Z]{2}$/.test(raw) ? raw : 'XX';
+            try {
+              sessionStorage.setItem(GEO_KEY, code);
+            } catch {
+              // ignore storage errors
+            }
+            return code;
+          });
+      }
+      return geoPromise;
+    }
 
     if (!id) {
       window.__dhdConsent = {
@@ -16,6 +49,10 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
         choice: function () {
           return null;
         },
+        isPersistentAllowed: function () {
+          return false;
+        },
+        geo: fetchGeo,
         set: function () {},
         trackEvent: function (_name, _params, cb) {
           if (typeof cb === 'function') cb();
@@ -136,34 +173,42 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
     }
 
     const saved = choice();
+    let autoGranted = false;
     let ready = Promise.resolve(false);
     if (saved === 'granted') {
       load();
     } else if (!saved && !navigator.globalPrivacyControl) {
-      ready = fetch('/geo', { cache: 'no-store' })
-        .then(function (r) {
-          return r.ok ? r.text() : 'XX';
-        })
-        .catch(function () {
-          return 'XX';
-        })
-        .then(function (country) {
-          const code = String(country || 'XX')
-            .trim()
-            .toUpperCase();
-          if (REGIONS.indexOf(code) !== -1) return true;
-          if (!choice()) load();
-          return false;
-        });
+      ready = fetchGeo().then(function (code) {
+        if (REGIONS.indexOf(code) !== -1) return true;
+        if (!choice()) {
+          autoGranted = true;
+          load();
+        }
+        return false;
+      });
     }
 
     window.__dhdConsent = {
       ready: ready,
       choice: choice,
+      isPersistentAllowed: function () {
+        const c = choice();
+        return c === 'granted' || (c === null && autoGranted);
+      },
+      geo: fetchGeo,
       set: function (v) {
         save(v);
-        if (v === 'granted') load();
-        else stop();
+        if (v === 'granted') {
+          load();
+        } else {
+          autoGranted = false;
+          stop();
+        }
+        try {
+          document.dispatchEvent(new CustomEvent('dhd:consent-change', { detail: { value: v } }));
+        } catch {
+          // ignore event errors
+        }
       },
       trackEvent: function (name, params, cb) {
         if (isDisabled()) {

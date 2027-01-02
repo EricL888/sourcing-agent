@@ -106,14 +106,21 @@ const { language, textDirection } = I18N;
 </html>
 
 <script>
-  import { trackNavigationContext } from '~/utils/attribution';
+  import { initAttributionLifecycle, trackNavigationContext } from '~/utils/attribution';
+
+  initAttributionLifecycle();
 
   const trackGlobalContext = () => {
-    const wa = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
-    if (wa?.dataset.waBase) {
+    const waFloat = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
+    if (waFloat?.dataset.waBase) {
+      const brand = waFloat.dataset.brand || 'DHD Sourcing';
       const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
-      const msg = `Hi ${wa.dataset.brand || 'DHD Sourcing'}, I'm interested in sourcing products from China.${path}`;
-      wa.href = `${wa.dataset.waBase}?text=${encodeURIComponent(msg)}`;
+      const msg = `Hi ${brand}, I'm interested in sourcing products from China.${path}`;
+      const hrefWithPage = `${waFloat.dataset.waBase}?text=${encodeURIComponent(msg)}`;
+
+      document.querySelectorAll<HTMLAnchorElement>(`a[href^="${waFloat.dataset.waBase}"]`).forEach((link) => {
+        link.href = hrefWithPage;
+      });
     }
 
     trackNavigationContext();

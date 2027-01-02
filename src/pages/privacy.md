@@ -4,7 +4,7 @@ description: 'How DHD Sourcing collects, uses, and protects inquiry and business
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 30, 2026
+_Last updated_: January 2, 2027
 
 DHD Sourcing ("we", "our", or "us") respects the privacy and commercial confidentiality of businesses and individuals visiting our website or using our sourcing and logistics services. This policy explains what information we collect and how we handle it.
 
@@ -14,7 +14,7 @@ We collect only the information needed to respond to inquiries and provide our s
 
 - **Contact details**: name, company name, email address, phone/WhatsApp number, and country.
 - **Inquiry and order details**: product requirements, links, quantities, specifications, shipping information, and supplier details you choose to share.
-- **Basic usage data**: browser/device type, pages visited, and referral or campaign source data.
+- **Technical and referral data**: browser/device type, pages visited, entry page, referring website or campaign tags (if present), and approximate country/region derived from network connection metadata.
 
 ## 2. How We Use Information & Legal Basis
 
@@ -32,9 +32,11 @@ We do not sell, rent, or trade your personal information. We share information o
 - **Supply chain partners**: factories, packaging suppliers, inspection teams, freight forwarders, and customs brokers needed to execute your order;
 - **Authorities**: where required by law, customs regulations, or valid legal process.
 
-## 5. Cookies & Analytics
+## 5. Cookies, Browser Storage & Analytics
 
-We use essential browser storage required for core site functionality and to remember your preferences. Where required by law, we ask for your consent before using Google Analytics to measure site visits and inquiries. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
+We use essential browser storage (`sessionStorage` and `localStorage`) to remember your display and privacy preferences, support multi-page navigation, and maintain visit-level referral context so inquiries can be routed and attributed properly.
+
+Where required by applicable law, we request your consent before enabling Google Analytics or retaining multi-visit referral context in browser storage for a limited period (up to 90 days). Network-level country detection is used to apply regional consent rules and provide general country context when an inquiry is submitted. You can update or withdraw your choice at any time via **Privacy choices** in the website footer.
 
 ## 6. Security, Retention & International Transfers
 
