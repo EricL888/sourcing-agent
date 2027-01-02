@@ -57,7 +57,6 @@ const { language, textDirection } = I18N;
       href={COMPANY.whatsappHref}
       data-wa-float
       data-wa-base={COMPANY.whatsappBase}
-      data-brand={COMPANY.brand}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
@@ -107,15 +106,14 @@ const { language, textDirection } = I18N;
 
 <script>
   import { initAttributionLifecycle, trackNavigationContext } from '~/utils/attribution';
+  import { getWhatsappMessage } from '~/utils/whatsapp';
 
   initAttributionLifecycle();
 
   const trackGlobalContext = () => {
     const waFloat = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
     if (waFloat?.dataset.waBase) {
-      const brand = waFloat.dataset.brand || 'DHD Sourcing';
-      const path = location.pathname === '/' ? '' : ` (Page: ${location.pathname})`;
-      const msg = `Hi ${brand}, I'm interested in sourcing products from China.${path}`;
+      const msg = getWhatsappMessage(location.pathname);
       const hrefWithPage = `${waFloat.dataset.waBase}?text=${encodeURIComponent(msg)}`;
 
       document.querySelectorAll<HTMLAnchorElement>(`a[href^="${waFloat.dataset.waBase}"]`).forEach((link) => {

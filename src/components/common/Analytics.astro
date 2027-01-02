@@ -242,6 +242,13 @@ const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.go
       if (type) {
         window.gtag('event', type, {
           link_url: href,
+          link_position: a.closest('[data-wa-float]')
+            ? 'float_button'
+            : a.closest('footer')
+              ? 'footer'
+              : a.closest('[data-inquiry-form]')
+                ? 'inquiry_form'
+                : 'page_content',
           page_path: location.pathname,
         });
       }
